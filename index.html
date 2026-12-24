@@ -638,28 +638,8 @@
           <p class="text-xs sm:text-sm text-gray-500">ร่วมแบ่งปันน้ำใจแก่ผู้สูงอายุ ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</p>
         </div>
 
-        <!-- Item Donation Choices -->
-        <div class="space-y-2">
-          <label class="block text-sm font-semibold text-gray-800">ความประสงค์ในการร่วมบริจาคสิ่งของ</label>
-          <p id="itemHint" class="text-xs sm:text-sm text-gray-600">ศูนย์ฯ ต้องการสิ่งของ 13 รายการ เช่น สบู่ ขนม หลอดไฟ เลือกร่วมบริจาคเพื่อดูรายการทั้งหมด</p>
-          <div class="space-y-2">
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="ไม่ร่วมบริจาคสิ่งของ" checked class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">ไม่ร่วมบริจาคสิ่งของ</span>
-            </label>
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
-            </label>
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
-            </label>
-          </div>
-        </div>
-
         <!-- Center Info & 13 Items -->
-        <div id="centreInfo" class="hidden bg-[#f4f9f6] border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-gray-800 leading-relaxed">
+        <div class="bg-[#f4f9f6] border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-gray-800 leading-relaxed">
           <div class="font-display font-bold text-sm sm:text-base text-forest-dark">
             ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จังหวัดพระนครศรีอยุธยา
           </div>
@@ -693,16 +673,22 @@
           </div>
         </div>
 
-        <!-- What is being donated -->
-        <div id="itemDetailSection" class="hidden space-y-2.5">
-          <div class="text-sm font-semibold text-gray-800">สิ่งของที่จะบริจาคและจำนวน <span class="text-red-600">*</span></div>
-          <div id="itemRows" class="space-y-2.5"></div>
-          <button type="button" id="btnAddItem"
-            class="btn-action bg-white hover:bg-gray-50 border border-forest-dark text-forest-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
-            + เพิ่มรายการ
-          </button>
-        </div>
-
+        <!-- Item Donation Choices -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">ความประสงค์ในการร่วมบริจาคสิ่งของ</label>
+          <div class="space-y-2">
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="ไม่ร่วมบริจาคสิ่งของ" checked class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">ไม่ร่วมบริจาคสิ่งของ</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
+            </label>
         <!-- Advance Shipping Address Box -->
         <div id="shipBox" class="hidden bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -719,6 +705,18 @@
             <div>ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170</div>
             <div class="text-forest-dark font-semibold">(ให้ถึงภายในวันพุธที่ 20 มกราคม 2570)</div>
           </div>
+        </div>
+          </div>
+        </div>
+
+        <!-- What is being donated -->
+        <div id="itemDetailSection" class="hidden space-y-2.5">
+          <div class="text-sm font-semibold text-gray-800">สิ่งของที่จะบริจาคและจำนวน <span class="text-red-600">*</span></div>
+          <div id="itemRows" class="space-y-2.5"></div>
+          <button type="button" id="btnAddItem"
+            class="btn-action bg-white hover:bg-gray-50 border border-forest-dark text-forest-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+            + เพิ่มรายการ
+          </button>
         </div>
 
         <!-- High-Contrast Pre-submission Review Box -->
@@ -1127,8 +1125,6 @@
       function syncItemSection() {
         const show = isDonatingItems();
         $("itemDetailSection").classList.toggle("hidden", !show);
-        $("centreInfo").classList.toggle("hidden", !show);
-        $("itemHint").classList.toggle("hidden", show);
         $("shipBox").classList.toggle("hidden", !document.querySelector('input[name="itemDonation"][value^="จัดส่ง"]:checked'));
         if (show && !$("itemRows").children.length) addItemRow();
         $("btnAddItem").classList.toggle("hidden", $("itemRows").children.length >= MAX_ITEM_ROWS);
