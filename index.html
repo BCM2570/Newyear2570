@@ -1,6 +1,27 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
+  <script>
+    if (/\bLine\//i.test(navigator.userAgent) && !/openExternalBrowser/.test(location.search)) {
+      location.replace(location.pathname + (location.search ? location.search + "&" : "?") + "openExternalBrowser=1" + location.hash);
+    }
+    // How much this browser enlarges text beyond what the page asks for (1 = not at all)
+    function fitText() {
+      const el = document.createElement("span");
+      el.textContent = "0000000000";
+      const ready = document.fonts && document.fonts.check && Array.from(document.fonts).some((f) => /Prompt/.test(f.family) && f.status === "loaded");
+      el.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:0;font:400 100px " + (ready ? "Prompt" : "Roboto,Arial,sans-serif");
+      (document.body || document.documentElement).appendChild(el);
+      const f = el.getBoundingClientRect().width / (ready ? 672 : 560);
+      el.remove();
+      const root = document.documentElement, big = f > 1.12 && f < 4;
+      root.classList.toggle("bigtext", big);
+      root.style.setProperty("--k1", big ? (1 / f).toFixed(4) : "1");
+      root.style.setProperty("--k", big ? Math.min(1, 1.08 / f).toFixed(4) : "1");
+    }
+    document.addEventListener("DOMContentLoaded", () => { fitText(); if (document.fonts) document.fonts.ready.then(fitText); });
+    window.addEventListener("load", fitText);
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ฟอร์มลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570</title>
@@ -77,32 +98,52 @@
       accent-color: #14452f;
     }
 
+    /* Phones set to large text: some browsers (LINE) enlarge words but not boxes, so ease the sizes back */
+    html.bigtext .text-xs { font-size: calc(12px * var(--k)); }
+    html.bigtext .text-sm { font-size: calc(14px * var(--k)); }
+    html.bigtext .text-base { font-size: calc(16px * var(--k)); }
+    html.bigtext .text-lg { font-size: calc(18px * var(--k)); }
+    html.bigtext .text-xl { font-size: calc(20px * var(--k)); }
+    html.bigtext .text-2xl { font-size: calc(24px * var(--k)); }
+    html.bigtext .text-3xl { font-size: calc(30px * var(--k)); }
+    html.bigtext [class*="text-[11px]"] { font-size: calc(12px * var(--k)); }
+    html.bigtext .text-xs { line-height: 1.6; }
+    .hero { --k: var(--k1, 1); }
     /* Phones: bigger text, 16px fields (iOS zooms in on anything smaller), one-row steps */
     h2 { text-wrap: balance; }
     @media (max-width: 639px) {
-      .text-xs.sm\:text-sm { font-size: 15px; line-height: 1.65; }
-      .text-sm.sm\:text-base { font-size: 16px; line-height: 1.55; }
-      label.text-sm, .choice-card .text-sm { font-size: 16px; line-height: 1.5; }
-      .btn-action.w-full { font-size: 17px; }
-      .step-tabs { font-size: 14px !important; line-height: 1.4 !important; }
+      .text-xs.sm\:text-sm { font-size: calc(14px * var(--k, 1)); line-height: 1.65; }
+      .text-sm.sm\:text-base { font-size: calc(15px * var(--k, 1)); line-height: 1.55; }
+      label.text-sm, .choice-card .text-sm { font-size: calc(15px * var(--k, 1)); line-height: 1.5; }
+      .btn-action.w-full { font-size: calc(16px * var(--k, 1)); }
+      h2.text-xl { font-size: calc(19px * var(--k, 1)); }
+      .step-tabs { font-size: calc(13.5px * var(--k, 1)) !important; line-height: 1.4 !important; }
       .step-tabs button { padding: 9px 4px; }
       .step-tabs .long { display: none; }
-      footer { font-size: 13px; }
+      footer { font-size: calc(13px * var(--k, 1)); }
     }
+    .ss-grid { display: grid; gap: 12px; }
+    /* Tablets and computers */
+    @media (min-width: 640px) {
+      .text-xs.sm\:text-sm { font-size: calc(15px * var(--k, 1)); }
+      label.text-sm, .choice-card .text-sm { font-size: calc(16px * var(--k, 1)); }
+      .btn-action.w-full { font-size: calc(16px * var(--k, 1)); }
+    }
+    @media (min-width: 1000px) { .ss-grid { grid-template-columns: repeat(3, 1fr); } .ss-top { padding: 12px 14px; } }
     .ss { --c: #256648; --t: #e6f2ea; display: block; border: 2px solid var(--t); border-radius: 18px; background: #fff; overflow: hidden; cursor: pointer; }
-    .ss-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--t); color: var(--c); font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.4; }
+    .ss-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--t); color: var(--c); font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; font-size: calc(16px * var(--k, 1)); line-height: 1.4; flex-wrap: wrap; }
     .ss-top input { width: 24px; height: 24px; flex: none; }
-    .ss-top b { margin-left: auto; font-weight: 700; font-size: 18px; white-space: nowrap; }
-    .ss-body { display: block; padding: 12px 16px 15px; font-size: 15px; line-height: 1.65; color: #3d4b44; }
+    .ss-top b { margin-left: auto; font-weight: 700; font-size: calc(17px * var(--k, 1)); white-space: nowrap; }
+    .ss-body { display: block; padding: 12px 16px 15px; font-size: calc(14.5px * var(--k, 1)); line-height: 1.65; color: #3d4b44; }
     .ss-body > * { display: block; }
-    .ss-place { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.45; color: var(--c); }
-    .ss-what { font-weight: 700; font-size: 16px; color: #1f3d2f; }
+    .ss-what { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 700; font-size: calc(18px * var(--k, 1)); line-height: 1.45; color: var(--c); text-wrap: balance; }
+    .ss-place { margin-top: 2px; font-weight: 700; font-size: calc(15.5px * var(--k, 1)); color: #1f3d2f; }
     .ss-dress { margin-top: 4px; font-weight: 700; color: var(--c); }
     .ss-fee { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
     .ss:has(input:checked) { border-color: var(--c); }
     .ss:has(input:checked) .ss-top { background: var(--c); color: #fff; }
     .ss:focus-within { outline: 3px solid rgba(37,102,72,.3); outline-offset: 2px; }
-    @media (max-width: 359px) { .ss-top { gap: 8px; padding: 11px 12px; font-size: 15px; white-space: nowrap; } .ss-top b { font-size: 16px; } }
+    @media (max-width: 359px) { .ss-top { gap: 8px; padding: 11px 12px; font-size: calc(15px * var(--k, 1)); white-space: nowrap; } .ss-top b { font-size: calc(16px * var(--k, 1)); } }
     .items13 summary { padding: 10px 14px; border-radius: 12px; border: 1px solid #a7d7bd; background: #fff; font-weight: 700; color: #14452f; cursor: pointer; }
     .items13 ol { margin-top: 10px; }
     .choice-card {
@@ -127,49 +168,58 @@
     .hero-top { display: flex; align-items: center; gap: 1.8cqw; padding: 5cqw 4.5cqw 0 4.9cqw; }
     .hero-logos { display: flex; gap: 1cqw; flex: none; }
     .hero-logos img { width: clamp(46px, 8.8cqw, 88px); height: auto; }
-    .hero p { margin: 0; min-width: 0; font-size: clamp(12.5px, 2.15cqw, 21px); line-height: 1.5; }
-    .hero p b { display: block; font-weight: 500; font-size: clamp(14.5px, 3cqw, 30px); line-height: 1.5; }
+    .hero p { margin: 0; min-width: 0; font-size: calc(clamp(12.5px, 2.15cqw, 21px) * var(--k, 1)); line-height: 1.5; }
+    .hero p b { display: block; font-weight: 500; font-size: calc(clamp(14.5px, 3cqw, 30px) * var(--k, 1)); line-height: 1.5; }
     .hero p i { font-style: normal; display: inline-block; }
     .hero-main { display: flex; align-items: center; justify-content: space-between; gap: 3cqw; padding: 0 3.9cqw 4cqw 4.9cqw; }
-    .hero h1 { margin: 0; font-family: inherit; font-weight: 700; font-size: 14.2cqw; letter-spacing: -.01em; line-height: 1.38; white-space: nowrap; color: #234b37; }
+    .hero h1 { margin: 0; font-family: inherit; font-weight: 700; font-size: calc(14.2cqw * var(--k, 1)); letter-spacing: -.01em; line-height: 1.38; white-space: nowrap; color: #234b37; }
     .hero h1 span { display: block; font-weight: 700; font-size: .5em; line-height: 1.2; margin-top: -.12em; color: #a3305f; }
-    .hero-date { flex: none; width: 28cqw; aspect-ratio: 1; border-radius: 50%; background: #234b37; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: clamp(10.5px, 2.75cqw, 27px); font-weight: 500; line-height: 1.35; white-space: nowrap; }
-    .hero-date b { font-size: 10.4cqw; font-weight: 700; line-height: 1.22; }
+    .hero-date { flex: none; width: 28cqw; aspect-ratio: 1; border-radius: 50%; background: #234b37; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: calc(clamp(10.5px, 2.75cqw, 27px) * var(--k, 1)); font-weight: 500; line-height: 1.35; white-space: nowrap; }
+    .hero-date b { font-size: calc(10.4cqw * var(--k, 1)); font-weight: 700; line-height: 1.22; }
 
     /* Reminder card */
     #cardPage { display: none; }
     body.card-open #cardPage { display: block; }
     body.card-open .hero, body.card-open #progressSection, body.card-open #step1, body.card-open #step2, body.card-open #step3,
     body.card-open #closedNotice, body.card-open #confirmationCard, body.card-open #staffView, body.card-open #btnOpenStaff { display: none !important; }
-    .rc { position: relative; max-width: 480px; margin: 0 auto; border-radius: 24px; background: #fbeaf0; color: #1f3d2f; font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-size: 17px; line-height: 1.6; overflow: hidden; }
+    .rc { position: relative; max-width: 480px; margin: 0 auto; border-radius: 24px; background: #fbeaf0; color: #1f3d2f; font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-size: calc(17px * var(--k, 1)); line-height: 1.6; overflow: hidden; }
     .rc-head { padding: 48px 14px 54px; background: linear-gradient(160deg, #b23c6c, #83214b); color: #fff; text-align: center; }
     .rc-head img { display: inline-block; width: 66px; height: 66px; margin: 0 4px 8px; padding: 3px; border-radius: 50%; background: #fff; }
-    .rc h2 { margin: 0; font-family: inherit; font-weight: 700; font-size: clamp(22px, 6.9vw, 32px); line-height: 1.4; color: #fff; white-space: nowrap; }
-    .rc-date { display: inline-block; margin-top: 10px; padding: 7px 22px; border-radius: 99px; background: #fff; color: #8f2751; font-weight: 700; font-size: 19px; }
-    .rc-num { position: absolute; top: 12px; right: 12px; padding: 2px 12px; border-radius: 99px; background: #fff; color: #8f2751; font-weight: 600; font-size: 15px; }
+    .rc h2 { margin: 0; font-family: inherit; font-weight: 700; font-size: calc(clamp(22px, 6.9vw, 32px) * var(--k, 1)); line-height: 1.4; color: #fff; white-space: nowrap; }
+    .rc-date { display: inline-block; margin-top: 10px; padding: 7px 22px; border-radius: 99px; background: #fff; color: #8f2751; font-weight: 700; font-size: calc(19px * var(--k, 1)); }
+    .rc-num { position: absolute; top: 12px; right: 12px; padding: 2px 12px; border-radius: 99px; background: #fff; color: #8f2751; font-weight: 600; font-size: calc(15px * var(--k, 1)); }
     .rc-person { position: relative; margin: -36px 14px 0; border-radius: 18px; background: #fff; text-align: center; overflow: hidden; box-shadow: 0 4px 14px rgba(131,33,75,.16); }
-    .rc-name { padding: 12px 14px 10px; font-weight: 700; font-size: 25px; line-height: 1.45; overflow-wrap: anywhere; }
-    .rc-show { padding: 8px 10px; background: #fdecc4; color: #6b4200; font-weight: 600; font-size: 16px; }
+    .rc-name { padding: 12px 14px 10px; font-weight: 700; font-size: calc(25px * var(--k, 1)); line-height: 1.45; overflow-wrap: anywhere; }
+    .rc-show { padding: 8px 10px; background: #fdecc4; color: #6b4200; font-weight: 600; font-size: calc(16px * var(--k, 1)); }
     .rc-box { margin: 14px 14px 0; border-radius: 18px; background: #fff; overflow: hidden; }
     .rc-top { display: flex; align-items: center; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; padding: 9px 16px; color: #fff; }
-    .rc-part { font-weight: 600; font-size: 19px; }
-    .rc-time { font-weight: 700; font-size: 23px; line-height: 1.4; white-space: nowrap; }
+    .rc-part { font-weight: 600; font-size: calc(19px * var(--k, 1)); }
+    .rc-time { font-weight: 700; font-size: calc(23px * var(--k, 1)); line-height: 1.4; white-space: nowrap; }
     .rc-body { padding: 12px 16px 16px; }
-    .rc-place { font-weight: 700; font-size: clamp(21px, 6.3vw, 28px); line-height: 1.4; }
-    .rc-what { margin-top: 2px; font-weight: 600; font-size: clamp(16px, 4.25vw, 19px); text-wrap: balance; }
+    .rc-place { font-weight: 700; font-size: calc(clamp(21px, 6.3vw, 28px) * var(--k, 1)); line-height: 1.4; }
+    .rc-what { margin-top: 2px; font-weight: 600; font-size: calc(clamp(16px, 4.25vw, 19px) * var(--k, 1)); text-wrap: balance; }
     .rc-where { margin-top: 4px; color: #3d4b44; }
     .rc-dress { display: inline-block; margin-top: 10px; padding: 5px 14px; border-radius: 10px; font-weight: 600; }
     .rc-map { display: block; width: 100%; height: auto; margin-top: 14px; border-radius: 12px; border: 1px solid #e3e3df; }
-    .rc-foot { padding: 16px 14px 18px; text-align: center; font-size: 15px; }
+    .rc-foot { padding: 16px 14px 18px; text-align: center; font-size: calc(15px * var(--k, 1)); }
     .monk-free { margin-top: 6px; padding: 7px 12px; border-radius: 10px; background: #e6f2ea; color: #14452f; font-weight: 700; }
+    .cf-head { max-width: 480px; margin: 0 auto; text-align: center; font-family: 'Prompt', 'Noto Sans Thai', sans-serif; }
+    .cf-head svg { display: block; width: 64px; height: 64px; margin: 0 auto 10px; }
+    #confirmHeading { font-weight: 700; font-size: calc(26px * var(--k, 1)); line-height: 1.4; color: #14452f; text-wrap: balance; }
+    #confirmStatusNote { margin-top: 2px; font-size: calc(16px * var(--k, 1)); line-height: 1.6; color: #3d4b44; text-wrap: balance; }
+    .cf-warn #confirmStatusNote { margin-top: 10px; padding: 12px 16px; border-radius: 14px; background: #fdecc4; color: #6b4200; font-weight: 600; }
+    .cf-warn svg { display: none; }
+    .rc-first { margin: 18px auto 16px !important; }
+    .rc-how { margin: 0; text-align: center; font: 500 calc(15px * var(--k, 1))/1.6 'Prompt', 'Noto Sans Thai', sans-serif; color: #3d4b44; }
+    .cf-more { max-width: 480px; margin: 18px auto 0; padding: 12px 18px; border-radius: 16px; background: #fff; border: 1px solid #d9e2dc; }
     .rc-actions { max-width: 480px; margin: 14px auto 0; display: grid; gap: 10px; }
-    .rc-actions button, .rc-form { display: block; width: 100%; padding: 14px 16px; border-radius: 14px; font: 600 17px/1.4 'Prompt', 'Noto Sans Thai', sans-serif; text-align: center; cursor: pointer; }
+    .rc-actions button, .rc-form { display: block; width: 100%; padding: 14px 16px; border-radius: 14px; font: 600 calc(17px * var(--k, 1))/1.4 'Prompt', 'Noto Sans Thai', sans-serif; text-align: center; cursor: pointer; }
     .rc-save { border: 0; background: #d49b27; color: #1a1a1a; }
     .rc-link, .rc-form { border: 1.5px solid #234b37; background: #fff; color: #234b37; text-decoration: none; }
     .rc-form { max-width: 480px; margin: 10px auto 0; }
     .rc-shot { display: block; width: 100%; max-width: 480px; height: auto; margin: 0 auto; border-radius: 18px; box-shadow: 0 4px 18px rgba(31,61,47,.18); }
-    .rc-hint { margin: 10px 0 0; text-align: center; font: 500 15px/1.6 'Prompt', 'Noto Sans Thai', sans-serif; color: #234b37; }
-    .rc-wait { max-width: 480px; margin: 0 auto; padding: 120px 16px; border-radius: 18px; background: #fbeaf0; text-align: center; font: 600 17px/1.6 'Prompt', 'Noto Sans Thai', sans-serif; color: #8f2751; }
+    .rc-hint { margin: 10px 0 0; text-align: center; font: 500 calc(15px * var(--k, 1))/1.6 'Prompt', 'Noto Sans Thai', sans-serif; color: #234b37; }
+    .rc-wait { max-width: 480px; margin: 0 auto; padding: 120px 16px; border-radius: 18px; background: #fbeaf0; text-align: center; font: 600 calc(17px * var(--k, 1))/1.6 'Prompt', 'Noto Sans Thai', sans-serif; color: #8f2751; }
 
     /* Printable reports */
     #reportView { display: none; }
@@ -178,37 +228,43 @@
     .rp-bar { position: sticky; top: 0; z-index: 20; background: #14452f; padding: 12px 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .rp-bar button { font: 700 15px 'Noto Sans Thai', 'Sarabun', sans-serif; padding: 11px 20px; border-radius: 12px; border: 0; cursor: pointer; background: #fff; color: #14452f; }
     .rp-bar button.main { background: #d49b27; color: #1a1a1a; }
-    .rp { background: #fff; max-width: 820px; margin: 20px auto; padding: 44px 48px; color: #1f2933; font: 16px/1.55 'Sarabun', 'Noto Sans Thai', sans-serif; overflow-wrap: break-word; }
-    .rp header { display: grid; grid-template-columns: 76px 1fr 76px; gap: 16px; align-items: center; text-align: center; padding-bottom: 16px; border-bottom: 3px solid #d49b27; }
-    .rp header img { width: 76px; height: 76px; }
-    .rp h1 { font-size: 25px; line-height: 1.35; font-weight: 800; color: #14452f; margin: 0; }
-    .rp h2 { font-size: 18px; font-weight: 700; color: #14452f; margin: 26px 0 8px; break-after: avoid; }
-    .rp .sub { font-size: 14.5px; color: #46525c; }
-    .rp .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0 24px; margin-top: 20px; }
-    .rp .facts div { break-inside: avoid; padding: 4px 0; }
-    .rp .facts b { display: block; font: 800 29px/1.3 'Noto Sans Thai', 'Sarabun', sans-serif; color: #14452f; }
-    .rp .facts span { font-size: 14.5px; color: #46525c; }
-    .rp table { width: 100%; border-collapse: collapse; font-size: 15px; }
-    .rp th { text-align: left; font-weight: 700; color: #14452f; border-bottom: 2px solid #14452f; padding: 7px 8px; vertical-align: bottom; }
-    .rp td { border-bottom: 1px solid #cfd8d2; padding: 8px; vertical-align: top; }
-    .rp tr { break-inside: avoid; }
+    .rp-bar button:disabled { opacity: .55; cursor: default; }
+    .rp-status { width: 100%; text-align: center; font: 600 15px/1.5 'Noto Sans Thai', 'Sarabun', sans-serif; color: #fff; }
+    #reportPages { padding: 18px 12px 40px; background: #dfe6e1; min-height: 100vh; }
+    #reportPages img { display: block; width: 100%; max-width: 794px; height: auto; margin: 0 auto 16px; background: #fff; box-shadow: 0 2px 12px rgba(0,0,0,.16); }
+    .rp { position: absolute; left: -12000px; top: 0; width: 794px; color: #1f2933; font: 15px/1.55 'Sarabun', 'Noto Sans Thai', sans-serif; overflow-wrap: break-word; }
+    .rp .a4 { position: relative; width: 794px; height: 1123px; padding: 44px 48px 0; background: #fff; overflow: hidden; }
+    .rp .a4 > .in { width: 698px; display: flow-root; }
+    .rp header { display: grid; grid-template-columns: 74px 1fr 74px; gap: 14px; align-items: center; text-align: center; padding: 14px 16px; background: #fbeaf0; border-radius: 16px; }
+    .rp header img { width: 74px; height: 74px; }
+    .rp h1 { font: 700 25px/1.4 'Prompt', 'Noto Sans Thai', sans-serif; color: #8f2751; margin: 0; }
+    .rp header .sub { font-size: 14.5px; line-height: 1.5; color: #1f3d2f; }
+    .rp h2 { font: 600 17px/1.5 'Prompt', 'Noto Sans Thai', sans-serif; color: #14452f; margin: 22px 0 8px; }
+    .rp p { margin: 8px 0; }
+    .rp header + .scroll { margin-top: 16px; }
+    .rp .sub { font-size: 13px; color: #46525c; }
+    .rp .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
+    .rp .facts div { padding: 10px 14px 11px; background: #eef6f1; border-radius: 12px; }
+    .rp .facts b { display: block; font: 700 27px/1.35 'Prompt', 'Noto Sans Thai', sans-serif; color: #14452f; }
+    .rp .facts span { display: block; font-size: 13.5px; line-height: 1.45; color: #3d4b44; }
+    .rp table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+    .rp th { text-align: left; font: 600 13.5px/1.45 'Prompt', 'Noto Sans Thai', sans-serif; color: #fff; background: #14452f; padding: 8px 9px; vertical-align: middle; }
+    .rp td { border-bottom: 1px solid #d5ddd8; padding: 8px 9px; vertical-align: top; }
+    .rp tr.alt td { background: #f5f9f6; }
     .rp .n { text-align: right; white-space: nowrap; }
-    .rp tr.total td { font-weight: 700; border-top: 2px solid #14452f; border-bottom: 0; }
+    .rp tr.total td { font-weight: 700; background: #fdecc4; border-bottom: 0; }
     .rp .sign td { height: 46px; vertical-align: middle; }
     .rp .box { display: inline-block; width: 17px; height: 17px; border: 1.5px solid #14452f; border-radius: 3px; }
     .rp .none { color: #6b5a33; }
-    .rp .note { margin-top: 22px; font-size: 14px; color: #46525c; }
-    .rp .page { padding-top: 10px; }
-    .rp .page + .page { break-before: page; margin-top: 44px; }
-    @media (max-width: 640px) { .rp header { grid-template-columns: 48px 1fr 48px; gap: 10px; } .rp header img { width: 48px; height: 48px; } .rp h1 { font-size: 21px; } .rp { margin: 0; padding: 24px 16px; } .rp .scroll { overflow-x: auto; } }
-    @page { size: A4; margin: 14mm; }
+    .rp .note { margin-top: 16px; font-size: 13px; line-height: 1.55; color: #46525c; }
+    .rp .pg { position: absolute; left: 48px; right: 48px; bottom: 26px; padding-top: 8px; border-top: 1px solid #d5ddd8; display: flex; justify-content: space-between; font-size: 12.5px; color: #5b6770; }
+    @page { size: A4; margin: 0; }
     @media print {
       body { background: #fff !important; display: block !important; }
-      .rp-bar, #noticeModal, #pinModal { display: none !important; }
-      .rp { margin: 0; padding: 0; max-width: none; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .rp table { font-size: 11pt; }
-      .rp .scroll { overflow: visible; }
-      .rp .page + .page { margin-top: 0; }
+      .rp-bar, .rp, #noticeModal, #pinModal { display: none !important; }
+      #reportPages { padding: 0; background: #fff; }
+      #reportPages img { width: 210mm; max-width: none; height: 296.5mm; margin: 0; box-shadow: none; break-after: page; }
+      #reportPages img:last-child { break-after: auto; }
     }
   </style>
 </head>
@@ -250,7 +306,7 @@
         <div id="pageCard"></div>
           <div class="rc-actions">
             <button type="button" class="rc-save" data-card-save>บันทึกการ์ดลงเครื่อง</button>
-            <button type="button" class="rc-link" data-card-link>คัดลอกลิงก์การ์ด</button>
+            <p class="rc-how"></p>
           </div>
         <a id="cardToForm" href="#" class="rc-form">ไปหน้าลงทะเบียน</a>
       </section>
@@ -376,18 +432,18 @@
             <label class="block text-sm font-semibold text-gray-800">
               ช่วงเวลาที่เข้าร่วมงาน <span class="text-red-600">*</span> <span class="font-normal text-gray-600">แตะเลือกได้หลายช่วง</span>
             </label>
-            <div class="space-y-2.5">
+            <div class="ss-grid">
               <label class="ss" style="--c:#9a5a00;--t:#fdf1da">
                 <span class="ss-top"><input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." />ช่วงเช้า<b>09.00-12.00 น.</b></span>
-                <span class="ss-body"><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
+                <span class="ss-body"><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
               </label>
               <label class="ss" style="--c:#256648;--t:#e6f2ea">
                 <span class="ss-top"><input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" />ช่วงบ่าย<b>14.00-16.00 น.</b></span>
-                <span class="ss-body"><span class="ss-place">ศูนย์ฯ วาสนะเวศม์</span><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span>ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ 200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
+                <span class="ss-body"><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span class="ss-place">ศูนย์ฯ วาสนะเวศม์</span><span>ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ 200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
               </label>
               <label class="ss" style="--c:#6d2d72;--t:#f4e8f5">
                 <span class="ss-top"><input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" />ช่วงเย็น<b>18.00-23.30 น.</b></span>
-                <span class="ss-body"><span class="ss-place">สวนอาหารภูตะวัน</span><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span>ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span><span class="ss-dress">การแต่งกาย: ฟรีสไตล์</span><span class="ss-fee">ค่าร่วมงาน 700 บาท<br>ไม่เก็บเงิน: พระภิกษุ สามเณร แม่ชี คณาจารย์ และเจ้าหน้าที่</span></span>
+                <span class="ss-body"><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span class="ss-place">สวนอาหารภูตะวัน</span><span>ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span><span class="ss-dress">การแต่งกาย: ฟรีสไตล์</span><span class="ss-fee">ค่าร่วมงาน 700 บาท<br>ไม่เก็บเงิน: พระภิกษุ สามเณร แม่ชี คณาจารย์ และเจ้าหน้าที่</span></span>
               </label>
             </div>
           </div>
@@ -722,22 +778,21 @@
       <!-- Confirmation page (replaces the form after a successful submit) -->
       <section>
         <!-- Instant Confirmation Card -->
-        <div id="confirmationCard" class="hidden bg-forest-soft border-2 border-forest-dark rounded-2xl p-4 sm:p-6 space-y-3 mt-0">
-          <div id="confirmHeading" class="font-display font-extrabold text-lg sm:text-xl text-forest-dark">
-            ลงทะเบียนสำเร็จแล้ว
-          </div>
-          <div id="confirmStatusNote" class="rounded-xl bg-reunion-goldSoft border border-reunion-goldBorder px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-amber-950">
-            แคปหน้าจอนี้เก็บไว้เป็นหลักฐานการลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570 ได้เลยครับ
+        <div id="confirmationCard" class="hidden">
+          <div class="cf-head">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#1d6443"/><path d="M14 25l7 7 14-15" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div id="confirmHeading">ลงทะเบียนสำเร็จ</div>
+            <div id="confirmStatusNote"></div>
           </div>
           <!-- Reminder card, made for this person -->
           <div id="reminderWrap" class="hidden">
+            <div class="rc-actions rc-first">
+              <button type="button" class="rc-save" data-card-save>บันทึกการ์ดลงเครื่อง</button>
+              <p class="rc-how"></p>
+            </div>
             <div id="reminderCard"></div>
-          <div class="rc-actions">
-            <button type="button" class="rc-save" data-card-save>บันทึกการ์ดลงเครื่อง</button>
-            <button type="button" class="rc-link" data-card-link>คัดลอกลิงก์การ์ด</button>
           </div>
-          </div>
-          <details class="bg-white rounded-2xl px-4 py-3">
+          <details class="cf-more">
             <summary class="font-display font-bold text-sm text-forest-dark cursor-pointer py-1">รายละเอียดการลงทะเบียน</summary>
           <div class="divide-y divide-emerald-200/80 text-xs sm:text-sm text-gray-800">
             <div class="py-2"><strong>ชื่อ-นามสกุล / ฉายา:</strong> <span id="sumName"></span></div>
@@ -752,12 +807,7 @@
             <div class="py-2"><strong>เวลาที่ทำรายการ:</strong> <span id="sumTimestamp"></span></div>
           </div>
           </details>
-          <div class="pt-2">
-            <button type="button" id="btnNewRegistration"
-              class="btn-action bg-white hover:bg-gray-50 border border-forest-dark text-forest-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
-              ลงทะเบียนเพิ่มอีกคน
-            </button>
-          </div>
+          <button type="button" id="btnNewRegistration" class="rc-form">ลงทะเบียนเพิ่มอีกคน</button>
         </div>
       </section>
     </div>
@@ -787,7 +837,7 @@
 
       <!-- Reports by purpose -->
       <div class="bg-forest-soft border border-emerald-200 rounded-2xl p-4 space-y-2.5">
-        <label for="reportSelect" class="block font-display font-bold text-sm sm:text-base text-forest-dark">พิมพ์รายงาน</label>
+        <label for="reportSelect" class="block font-display font-bold text-sm sm:text-base text-forest-dark">รายงาน (บันทึก PDF หรือพิมพ์)</label>
         <div class="flex flex-col sm:flex-row gap-2.5">
           <select id="reportSelect" aria-describedby="reportNote"
             class="w-full sm:flex-1 min-w-0 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
@@ -812,16 +862,12 @@
           </select>
           <div class="flex gap-2.5">
             <button type="button" id="btnReportPreview" disabled
-              class="btn-action flex-1 sm:flex-none bg-white border border-forest-dark text-forest-dark font-display font-bold text-sm px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
-              ดูก่อน
-            </button>
-            <button type="button" id="btnReportQuickPrint" disabled
               class="btn-action flex-1 sm:flex-none bg-reunion-gold text-gray-900 font-display font-bold text-sm px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
-              พิมพ์ / บันทึก PDF
+              เปิดรายงาน
             </button>
           </div>
         </div>
-        <p id="reportNote" class="text-xs sm:text-sm text-gray-700" aria-live="polite">มี 11 รายงาน เลือกแล้วกดพิมพ์ได้เลย</p>
+        <p id="reportNote" class="text-xs sm:text-sm text-gray-700" aria-live="polite">มี 11 รายงาน เลือกแล้วกดเปิดรายงาน</p>
       </div>
 
       <!-- Read-only Connection Status Banner -->
@@ -952,8 +998,11 @@
   <div id="reportView">
     <div class="rp-bar">
       <button type="button" id="btnReportBack">&lt; กลับหน้าทีมงาน</button>
-      <button type="button" id="btnReportPrint" class="main">พิมพ์ / บันทึก PDF</button>
+      <button type="button" id="btnReportSave" class="main">บันทึก PDF ลงเครื่อง</button>
+      <button type="button" id="btnReportPrint">พิมพ์</button>
+      <div id="reportStatus" class="rp-status" aria-live="polite"></div>
     </div>
+    <div id="reportPages" aria-hidden="true"></div>
     <article class="rp" id="reportSheet"></article>
   </div>
 
@@ -1498,10 +1547,10 @@
             .concat(CARD_SESSIONS.filter((x) => c.keys.indexOf(x.key) !== -1)
               .map((x) => x.part + " " + x.time + " " + x.what + " " + x.place + " " + x.where.join(" ") + " การแต่งกาย: " + x.dress))
             .filter(Boolean).join(" | ");
-          img.src = made.canvas.toDataURL("image/png");
+          img.src = made.canvas.toDataURL("image/jpeg", 0.93);
           const hint = document.createElement("p");
           hint.className = "rc-hint";
-          hint.textContent = "กดปุ่มด้านล่าง หรือกดค้างที่ภาพ เพื่อบันทึก";
+          hint.textContent = "หรือกดค้างที่ภาพ แล้วเลือกบันทึกรูปภาพ";
           $(target).replaceChildren(img, hint);
           cardMade = made;
         }).catch(() => { if (cardNow === c) $(target).innerHTML = cardHtml(c); });
@@ -1649,7 +1698,7 @@
         cv.height = Math.ceil(paint());
         paint();
 
-        const blob = await new Promise((done) => cv.toBlob(done, "image/png"));
+        const blob = await new Promise((done) => cv.toBlob(done, "image/jpeg", 0.93));
         if (!blob) throw new Error("no image");
         return { blob: blob, canvas: cv };
       }
@@ -1667,6 +1716,27 @@
         $("reminderWrap").classList.remove("hidden");
       }
 
+      const IS_IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+      const IN_APP = /\bLine\/|FBAN|FBAV|Instagram|; wv\)/i.test(navigator.userAgent);
+
+      // Must be called straight from a tap: iPhone / iPad only open the share sheet then. Resolves to how it went
+      async function saveToDevice(blob, name, doneText) {
+        let file = null;
+        try { file = new File([blob], name, { type: blob.type }); } catch (err) {}
+        // iPhone / iPad: the share sheet is the way into Photos, Files and the printer
+        if (IS_IOS && file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file] }); return "shared"; } catch (err) { if (err && err.name === "AbortError") return "shared"; }
+        }
+        if (IN_APP) return "blocked";
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        if (navigator.maxTouchPoints > 0) showNotice(doneText);
+        return "downloaded";
+      }
+
       async function saveReminderCard(btn) {
         if (!cardNow) return;
         const label = btn.textContent;
@@ -1674,25 +1744,10 @@
         btn.textContent = "กำลังสร้างรูป...";
         try {
           const made = cardMade || await drawReminderCard(cardNow);
-          let file = null;
-          try { file = new File([made.blob], "reunion2570.png", { type: "image/png" }); } catch (err) {}
-          const touch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
-          let done = false;
-          if (touch && file && navigator.canShare && navigator.canShare({ files: [file] })) {
-            try { await navigator.share({ files: [file] }); done = true; } catch (err) { done = !!err && err.name === "AbortError"; }
-          }
-          if (!done && !/\bLine\//i.test(navigator.userAgent)) {
-            const url = URL.createObjectURL(made.blob);
-            const a = document.createElement("a");
-            a.href = url; a.download = "reunion2570.png";
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 60000);
-          }
-          if (!done && /\bLine\//i.test(navigator.userAgent)) {
-            // LINE cannot download: take the person to the picture to press and hold
-            const shot = $(document.body.classList.contains("card-open") ? "pageCard" : "reminderCard");
-            shot.scrollIntoView({ behavior: "smooth", block: "start" });
-            showNotice("ในไลน์ ให้กดค้างที่ภาพการ์ด แล้วเลือกบันทึกรูปภาพครับ");
+          const how = await saveToDevice(made.blob, "reunion2570.jpg", "บันทึกการ์ดแล้ว ถ้าหาไม่พบ ให้กดค้างที่ภาพการ์ด แล้วเลือกบันทึกรูปภาพครับ");
+          if (how === "blocked") {
+            $(document.body.classList.contains("card-open") ? "pageCard" : "reminderCard").scrollIntoView({ behavior: "smooth", block: "start" });
+            showNotice("แอปนี้บันทึกจากปุ่มไม่ได้ ให้กดค้างที่ภาพการ์ดแล้วเลือกบันทึกรูปภาพ หรือเปิดหน้านี้ใน Safari / Chrome ครับ");
           }
         } catch (err) {
           showNotice("สร้างรูปไม่สำเร็จ กรุณาแคปหน้าจอการ์ดแทนครับ");
@@ -1716,13 +1771,14 @@
         }
         const nowText = new Date().toLocaleString("th-TH", { dateStyle: "medium", timeStyle: "short" });
 
+        $("confirmationCard").classList.toggle("cf-warn", !!statusResult.slipFailed || (Number(payload.elderDonation) > 0 && !statusResult.elderSaved));
         if (statusResult.mode === "readable_ok") {
           if (statusResult.slipFailed) {
             $("confirmHeading").textContent = "บันทึกข้อมูลแล้ว — แต่ยังไม่ได้รับสลิป";
-            $("confirmStatusNote").textContent = statusResult.message + " • แคปหน้าจอนี้เก็บไว้ได้เลยครับ";
+            $("confirmStatusNote").textContent = statusResult.message;
           } else {
-            $("confirmHeading").textContent = "ลงทะเบียนสำเร็จแล้ว — ส่งข้อมูลเรียบร้อย";
-            $("confirmStatusNote").textContent = statusResult.message + " • บันทึกการ์ดด้านล่างไว้เตือนความจำได้เลยครับ";
+            $("confirmHeading").textContent = "ลงทะเบียนสำเร็จ";
+            $("confirmStatusNote").textContent = "บันทึกการ์ดนี้ไว้ แล้วแสดงที่จุดลงทะเบียนในวันงาน";
           }
         } else if (statusResult.mode === "readable_error") {
           $("confirmHeading").textContent = "แจ้งเตือนจากระบบ — กรุณาตรวจสอบข้อมูล";
@@ -2141,25 +2197,243 @@
         const sel = $("reportSelect");
         const opt = sel.options[sel.selectedIndex];
         $("btnReportPreview").disabled = !sel.value;
-        $("btnReportQuickPrint").disabled = !sel.value;
-        $("reportNote").textContent = sel.value ? opt.getAttribute("data-note") : "มี 11 รายงาน เลือกแล้วกดพิมพ์ได้เลย";
+        $("reportNote").textContent = sel.value ? opt.getAttribute("data-note") : "มี 11 รายงาน เลือกแล้วกดเปิดรายงาน";
       }
 
       const PAGE_TITLE = document.title;
       let reportScroll = 0;
-      function openReport(key) {
+      let reportFile = null; // { blob, name } of the report on screen
+      let reportRun = 0;
+
+      // Cut one report into A4 pages: letterhead on every page, table heads repeated, no row split in two
+      function layoutReport(html) {
+        const host = $("reportSheet");
+        host.innerHTML = '<div class="a4" style="height:auto"><div class="in">' + html + '</div></div>';
+        const whole = host.querySelector(".in");
+        const sections = whole.querySelector("section.page") ? Array.from(whole.querySelectorAll("section.page")) : [whole];
+        const LIMIT = 1123 - 44 - 66; // room above the page-number line
+        const pages = [];
+        sections.forEach((sec) => {
+          const head = sec.querySelector("header");
+          const blocks = Array.from(sec.children).filter((el) => el !== head).map((el) => {
+            const table = el.querySelector("table");
+            return table ? {
+              el: el, table: table,
+              cols: Array.from(table.tHead.rows[0].cells).map((c) => c.getBoundingClientRect().width),
+              heads: table.tHead.getBoundingClientRect().height,
+              rows: Array.from(table.tBodies[0].rows).map((tr) => ({ tr: tr, h: tr.getBoundingClientRect().height }))
+            } : { el: el };
+          });
+          let inner = null, used = 0;
+          const newPage = () => {
+            const pg = document.createElement("div");
+            pg.className = "a4";
+            inner = document.createElement("div");
+            inner.className = "in";
+            inner.appendChild(head.cloneNode(true));
+            pg.appendChild(inner);
+            host.appendChild(pg);
+            pages.push(pg);
+          };
+          const height = () => inner.getBoundingClientRect().height;
+          newPage();
+          let last = null;
+          blocks.forEach((b) => {
+            if (!b.table) {
+              const el = b.el.cloneNode(true);
+              inner.appendChild(el);
+              if (height() > LIMIT && inner.children.length > 2) { el.remove(); newPage(); inner.appendChild(el); }
+              last = el;
+              return;
+            }
+            let k = 0;
+            while (k < b.rows.length) {
+              const wrap = b.el.cloneNode(false);
+              const table = b.table.cloneNode(false);
+              table.style.tableLayout = "fixed";
+              const cg = document.createElement("colgroup");
+              b.cols.forEach((w) => { const c = document.createElement("col"); c.style.width = w + "px"; cg.appendChild(c); });
+              const thead = b.table.tHead.cloneNode(true);
+              const body = document.createElement("tbody");
+              table.append(cg, thead, body);
+              wrap.appendChild(table);
+              inner.appendChild(wrap);
+              used = height();
+              let n = 0;
+              while (k < b.rows.length && used + b.rows[k].h <= LIMIT) {
+                const tr = b.rows[k].tr.cloneNode(true);
+                if (k % 2 && !tr.className) tr.className = "alt";
+                body.appendChild(tr);
+                used += b.rows[k].h; k += 1; n += 1;
+              }
+              if (!n) {
+                wrap.remove();
+                const heading = last && last.tagName === "H2" && last.parentNode === inner ? last : null;
+                const empty = inner.children.length <= (heading ? 2 : 1);
+                if (empty) { // one row taller than a page: let it run over rather than loop
+                  body.appendChild(b.rows[k].tr.cloneNode(true)); k += 1; inner.appendChild(wrap);
+                } else {
+                  if (heading) heading.remove();
+                  newPage();
+                  if (heading) inner.appendChild(heading);
+                }
+              } else {
+                last = wrap;
+                if (k < b.rows.length) newPage();
+              }
+            }
+          });
+        });
+        host.firstElementChild.remove();
+        pages.forEach((pg, i) => {
+          const foot = document.createElement("div");
+          foot.className = "pg";
+          foot.innerHTML = "<span>คืนสู่เหย้า ชพจ.มจร. 2570</span><span>หน้า " + (i + 1) + " / " + pages.length + "</span>";
+          pg.appendChild(foot);
+        });
+        return pages;
+      }
+
+      // Draw a laid-out page on a canvas from what the browser itself measured, so Thai text sits exactly where it should
+      function paintPage(pg, cv, scale) {
+        const ctx = cv.getContext("2d");
+        const o = pg.getBoundingClientRect();
+        cv.width = Math.round(794 * scale); cv.height = Math.round(1123 * scale);
+        ctx.setTransform(scale, 0, 0, scale, 0, 0);
+        ctx.textBaseline = "alphabetic";
+        const clear = (c) => !c || c === "transparent" || /, 0\)$/.test(c);
+        const shape = (x, y, w, h, rad) => {
+          const q = Math.min(rad, w / 2, h / 2);
+          ctx.beginPath();
+          ctx.moveTo(x + q, y); ctx.arcTo(x + w, y, x + w, y + h, q); ctx.arcTo(x + w, y + h, x, y + h, q);
+          ctx.arcTo(x, y + h, x, y, q); ctx.arcTo(x, y, x + w, y, q); ctx.closePath();
+        };
+        const words = (node, st) => {
+          const t = node.data;
+          if (!t.trim()) return;
+          const range = document.createRange();
+          const lines = [];
+          let pos = 0;
+          Array.from(t).forEach((ch) => {
+            range.setStart(node, pos); range.setEnd(node, pos + ch.length); pos += ch.length;
+            const box = range.getClientRects()[0];
+            const cur = lines[lines.length - 1];
+            if (!box || (!box.width && !box.height)) { if (cur) cur.t += ch; return; }
+            if (!cur || Math.abs(box.top - cur.top) > box.height * 0.6) lines.push({ t: ch, top: box.top, h: box.height, x: box.left });
+            else cur.t += ch;
+          });
+          ctx.font = st.fontStyle + " " + st.fontWeight + " " + st.fontSize + " " + st.fontFamily;
+          ctx.fillStyle = st.color;
+          const m = ctx.measureText("กAg");
+          const up = m.fontBoundingBoxAscent || parseFloat(st.fontSize), down = m.fontBoundingBoxDescent || parseFloat(st.fontSize) * 0.3;
+          lines.forEach((l) => ctx.fillText(l.t.replace(/\s+/g, " ").replace(/ $/, ""), l.x - o.left, l.top - o.top + (l.h - up - down) / 2 + up));
+        };
+        const walk = (el) => {
+          const st = getComputedStyle(el), b = el.getBoundingClientRect();
+          const x = b.left - o.left, y = b.top - o.top;
+          if (!clear(st.backgroundColor)) { shape(x, y, b.width + (/^T[HD]$/.test(el.tagName) && el.nextElementSibling ? 0.6 : 0), b.height, parseFloat(st.borderTopLeftRadius) || 0); ctx.fillStyle = st.backgroundColor; ctx.fill(); }
+          const side = (k) => st["border" + k + "Style"] === "none" ? 0 : parseFloat(st["border" + k + "Width"]) || 0;
+          const bt = side("Top"), bb = side("Bottom");
+          if (bt && bb && side("Left")) { shape(x + bt / 2, y + bt / 2, b.width - bt, b.height - bt, parseFloat(st.borderTopLeftRadius) || 0); ctx.strokeStyle = st.borderTopColor; ctx.lineWidth = bt; ctx.stroke(); }
+          else {
+            if (bt) { ctx.fillStyle = st.borderTopColor; ctx.fillRect(x, y, b.width, bt); }
+            if (bb) { ctx.fillStyle = st.borderBottomColor; ctx.fillRect(x, y + b.height - bb, b.width, bb); }
+          }
+          if (el.tagName === "IMG") { try { ctx.drawImage(el, x, y, b.width, b.height); } catch (err) {} return; }
+          el.childNodes.forEach((n) => { if (n.nodeType === 3) words(n, st); else if (n.nodeType === 1) walk(n); });
+        };
+        walk(pg);
+      }
+
+      // A plain PDF holding one full-page JPEG per page
+      async function makePdf(jpegs, w, h, title) {
+        const enc = new TextEncoder(), parts = [], at = [];
+        let size = 0;
+        const put = (x) => { const d = typeof x === "string" ? enc.encode(x) : x; parts.push(d); size += d.length; };
+        const obj = (n, body) => { at[n] = size; put(n + " 0 obj\n"); (Array.isArray(body) ? body : [body]).forEach(put); put("\nendobj\n"); };
+        const hex = "FEFF" + Array.from({ length: title.length }, (_, i) => title.charCodeAt(i).toString(16).padStart(4, "0")).join("");
+        put("%PDF-1.4\n"); put(new Uint8Array([37, 226, 227, 207, 211, 10]));
+        obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+        obj(2, "<< /Type /Pages /Count " + jpegs.length + " /Kids [" + jpegs.map((_, i) => (4 + i * 3) + " 0 R").join(" ") + "] >>");
+        obj(3, "<< /Title <" + hex + "> >>");
+        for (let i = 0; i < jpegs.length; i++) {
+          const n = 4 + i * 3, data = new Uint8Array(await jpegs[i].arrayBuffer());
+          const draw = "q 595.28 0 0 841.89 0 0 cm /P Do Q";
+          obj(n, "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /P " + (n + 2) + " 0 R >> >> /Contents " + (n + 1) + " 0 R >>");
+          obj(n + 1, "<< /Length " + draw.length + " >>\nstream\n" + draw + "\nendstream");
+          obj(n + 2, ["<< /Type /XObject /Subtype /Image /Width " + w + " /Height " + h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + data.length + " >>\nstream\n", data, "\nendstream"]);
+        }
+        const xref = size, total = 4 + jpegs.length * 3;
+        put("xref\n0 " + total + "\n0000000000 65535 f \n");
+        for (let n = 1; n < total; n++) put(String(at[n]).padStart(10, "0") + " 00000 n \n");
+        put("trailer\n<< /Size " + total + " /Root 1 0 R /Info 3 0 R >>\nstartxref\n" + xref + "\n%%EOF");
+        return new Blob(parts, { type: "application/pdf" });
+      }
+
+      function dropReport() {
+        $("reportPages").querySelectorAll("img").forEach((im) => URL.revokeObjectURL(im.src));
+        $("reportPages").innerHTML = "";
+        $("reportSheet").innerHTML = "";
+        reportFile = null;
+      }
+
+      async function openReport(key) {
         const rep = REPORTS[key];
         if (!rep || !isStaffUnlocked) return;
+        const run = ++reportRun;
+        const busy = (on, text) => { $("btnReportSave").disabled = $("btnReportPrint").disabled = on; $("reportStatus").textContent = text; };
         reportScroll = window.scrollY;
-        $("reportSheet").innerHTML = rep[1]();
-        document.title = rep[0] + " - คืนสู่เหย้า 2570"; // becomes the PDF file name
+        dropReport();
+        document.title = rep[0] + " - คืนสู่เหย้า 2570";
         document.body.classList.add("report-open");
         window.scrollTo(0, 0);
+        busy(true, "กำลังจัดหน้ารายงาน...");
+        try {
+          const html = rep[1]();
+          $("reportSheet").innerHTML = html;
+          if (document.fonts && document.fonts.load) {
+            await Promise.race([
+              Promise.all(["400 15px Sarabun", "700 15px Sarabun", "600 15px Prompt", "700 15px Prompt"].map((f) => document.fonts.load(f, "ก1a"))),
+              new Promise((done) => setTimeout(done, 4000))
+            ]).catch(() => {});
+          }
+          await Promise.all(Array.from($("reportSheet").querySelectorAll("img")).map((im) => im.decode ? im.decode().catch(() => {}) : null));
+          if (run !== reportRun) return;
+          const pages = layoutReport(html);
+          await Promise.all(Array.from($("reportSheet").querySelectorAll("img")).map((im) => im.decode ? im.decode().catch(() => {}) : null));
+          const cv = document.createElement("canvas"), jpegs = [];
+          for (let i = 0; i < pages.length; i++) {
+            if (run !== reportRun) return;
+            $("reportStatus").textContent = "กำลังสร้างหน้า " + (i + 1) + " / " + pages.length;
+            paintPage(pages[i], cv, 2);
+            const jpg = await new Promise((done) => cv.toBlob(done, "image/jpeg", 0.9));
+            if (!jpg) throw new Error("no page");
+            if (run !== reportRun) return;
+            jpegs.push(jpg);
+            const im = new Image();
+            im.src = URL.createObjectURL(jpg);
+            $("reportPages").appendChild(im);
+          }
+          const pdf = await makePdf(jpegs, cv.width, cv.height, document.title);
+          if (run !== reportRun) return;
+          reportFile = { blob: pdf, name: rep[0] + "-คืนสู่เหย้า2570.pdf" };
+          busy(false, "A4 " + pages.length + " หน้า" + (IS_IOS ? " • กดบันทึก แล้วเลือก “บันทึกไปยังไฟล์” หรือ “พิมพ์”" : ""));
+        } catch (err) {
+          console.error(err);
+          if (run === reportRun) busy(true, "สร้างรายงานไม่สำเร็จ กรุณากลับหน้าทีมงานแล้วลองอีกครั้ง");
+        }
       }
+
+      function saveReportPdf() {
+        if (reportFile) saveToDevice(reportFile.blob, reportFile.name, "บันทึกรายงานแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลดค่ะ")
+          .then((how) => { if (how === "blocked") showNotice("เปิดในไลน์หรือแอปอื่นจะบันทึกไฟล์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome ค่ะ"); });
+      }
+
       function closeReport() {
         if (!document.body.classList.contains("report-open")) return;
+        reportRun += 1;
         document.body.classList.remove("report-open");
-        $("reportSheet").innerHTML = "";
+        dropReport();
         document.title = PAGE_TITLE;
         window.scrollTo(0, reportScroll);
       }
@@ -2536,9 +2810,7 @@
         });
         $("btnAddItem").addEventListener("click", addItemRow);
         document.querySelectorAll("[data-card-save]").forEach((b) => b.addEventListener("click", () => saveReminderCard(b)));
-        document.querySelectorAll("[data-card-link]").forEach((b) => b.addEventListener("click", () => {
-          if (cardNow) copyText(cardLink(cardNow.keys), "คัดลอกลิงก์การ์ดแล้ว เปิดอ่านอีกครั้งได้ทุกเมื่อครับ");
-        }));
+        document.querySelectorAll(".rc-how").forEach((el) => { el.textContent = IS_IOS ? "แตะปุ่ม แล้วเลือก “บันทึกภาพ” (Save Image)" : ""; el.hidden = !IS_IOS; });
         window.addEventListener("hashchange", routeCard);
         routeCard();
         $("staffFilters").addEventListener("click", (e) => {
@@ -2550,12 +2822,12 @@
         });
         $("reportSelect").addEventListener("change", syncReportPicker);
         $("btnReportPreview").addEventListener("click", () => openReport($("reportSelect").value));
-        $("btnReportQuickPrint").addEventListener("click", () => {
-          openReport($("reportSelect").value);
-          if (document.body.classList.contains("report-open")) window.print();
-        });
         $("btnReportBack").addEventListener("click", closeReport);
-        $("btnReportPrint").addEventListener("click", () => window.print());
+        $("btnReportSave").addEventListener("click", saveReportPdf);
+        $("btnReportPrint").addEventListener("click", () => {
+          if (IN_APP) { showNotice("เปิดในไลน์หรือแอปอื่นจะพิมพ์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome ค่ะ"); return; }
+          window.print();
+        });
         $("btnCopyDinner").addEventListener("click", () => copyText(getDinnerText(), "คัดลอกสรุปอาหารงานเย็นแล้วค่ะ"));
         $("staffTableBody").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-verify-ref]");
