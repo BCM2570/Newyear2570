@@ -708,13 +708,13 @@
             <tr>
               <th class="px-3 py-3 font-display font-semibold">#</th>
               <th class="sticky left-0 z-10 bg-forest-dark px-3 py-3 font-display font-semibold shadow-[2px_0_5px_-2px_rgba(0,0,0,0.2)]">ชื่อ-นามสกุล</th>
+              <th class="px-3 py-3 font-display font-semibold">ตรวจสลิป</th>
               <th class="px-3 py-3 font-display font-semibold">รุ่น/สถานะ</th>
               <th class="px-3 py-3 font-display font-semibold">โทรศัพท์</th>
               <th class="px-3 py-3 font-display font-semibold">ไอดีไลน์</th>
               <th class="px-3 py-3 font-display font-semibold">ช่วงเวลา</th>
               <th class="px-3 py-3 font-display font-semibold">อาหารที่แพ้</th>
               <th class="px-3 py-3 font-display font-semibold">สถานะโอน</th>
-              <th class="px-3 py-3 font-display font-semibold">ตรวจสลิป</th>
               <th class="px-3 py-3 font-display font-semibold">วันที่โอน</th>
               <th class="px-3 py-3 font-display font-semibold">เวลาโอน</th>
               <th class="px-3 py-3 font-display font-semibold">เลข 4 ตัวท้าย</th>
@@ -1333,7 +1333,8 @@
           mealDonation: Number(String(r.mealDonation || "0").replace(/[^0-9.-]/g, "")) || 0,
           itemDonation: String(r.itemDonation || "").trim(),
           ref: String(r.ref || "").trim(),
-          slipVerified: r.slipVerified === true
+          slipVerified: r.slipVerified === true,
+          slipUrl: r.slipUrl === undefined ? null : String(r.slipUrl).trim()
         };
       }
 
@@ -1367,6 +1368,19 @@
       function slipStatusText(item) {
         if (claimedTotal(item) <= 0) return "ไม่มียอดโอน";
         return item.slipVerified ? "ตรวจสลิปแล้ว" : "ยังไม่ตรวจ";
+      }
+
+      // Amount to look for in the bank statement, with a link to the uploaded slip
+      function slipInfoHtml(item) {
+        const total = claimedTotal(item);
+        if (total <= 0) return "";
+        let link = "";
+        if (/^https:\/\/(drive|docs)\.google\.com\//.test(item.slipUrl || "")) {
+          link = '<a href="' + escapeHtml(item.slipUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 font-semibold text-forest-dark underline">เปิดสลิป</a>';
+        } else if (item.slipUrl !== null) {
+          link = '<span class="inline-block py-1.5 text-gray-600">' + (item.slipUrl ? "แนบสลิปไม่สำเร็จ" : "ไม่ได้แนบสลิป") + '</span>';
+        }
+        return '<div class="font-semibold text-gray-900 whitespace-nowrap">' + total.toLocaleString("th-TH") + ' บาท</div>' + (link ? '<div class="whitespace-nowrap">' + link + '</div>' : '');
       }
 
       function slipCellHtml(item) {
@@ -1492,13 +1506,13 @@
           return '<tr class="' + rowClass + '">' +
             '<td class="px-3 py-2.5 text-gray-600">' + (idx + 1) + '</td>' +
             '<td class="sticky left-0 z-10 ' + stickyBg + ' px-3 py-2.5 font-semibold text-gray-900 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">' + escapeHtml(item.fullName) + dupBadge + (item.ref ? '<div class="text-[11px] font-normal text-gray-500">รหัส ' + escapeHtml(item.ref) + '</div>' : '') + '</td>' +
+            '<td class="px-3 py-2.5">' + slipInfoHtml(item) + slipCellHtml(item) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.cohort) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.phone) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.sessions) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.foodAllergy) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-800">' + escapeHtml(feeStatusLabel(item.regFeeStatus)) + '</td>' +
-            '<td class="px-3 py-2.5">' + slipCellHtml(item) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferDate) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferTime) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferLast4) + '</td>' +
