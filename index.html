@@ -127,6 +127,8 @@
     .plan-time { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; font-size: calc(15px * var(--k, 1)); color: var(--c); }
     .plan-time b { margin-left: 6px; font-weight: 700; white-space: nowrap; }
     .plan-what { font-weight: 700; font-size: calc(16px * var(--k, 1)); line-height: 1.5; color: #14452f; text-wrap: balance; }
+    .plan-for { font-weight: 600; color: #14452f; }
+    .nb { display: inline-block; }
     .plan-place { font-weight: 700; color: #1f3d2f; }
     .plan-dress { font-weight: 600; color: var(--c); }
     .plan-fee { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
@@ -135,28 +137,27 @@
     .ses-note { display: inline-block; font-weight: 400; font-size: calc(14px * var(--k, 1)); color: #4b5563; }
     @media (max-width: 385px) { .hd-mark { display: none !important; } .hd-sub.text-xs { font-size: calc(11.5px * var(--k, 1)) !important; } #btnOpenStaff { padding: 7px 10px; } }
     .hd-sub span { display: inline-block; } /* breaks between the two names, not inside one */
-    .ss-grid { display: grid; gap: 12px; }
+    .ss-table { border: 1px solid #d5e0d9; border-radius: 12px; overflow: hidden; background: #fff; }
+    .ss-head, .ss { display: grid; grid-template-columns: 24px 10.5em minmax(0, 1fr); column-gap: 12px; padding: 13px 16px; font-size: calc(16px * var(--k, 1)); line-height: 1.6; }
+    .ss-head { padding-block: 9px; background: #14452f; color: #fff; font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; }
+    .ss-head span:first-child { grid-column: 1 / 3; }
+    .ss { color: #1f2937; cursor: pointer; border-top: 1px solid #d5e0d9; }
+    .ss:nth-child(odd) { background: #f3f8f5; }
+    .ss input { width: 24px; height: 24px; margin: 1px 0 0; }
+    .ss-time { white-space: nowrap; }
+    .ss-at { display: inline-block; }
+    .ss-fee { display: block; font-weight: 600; color: #6b4200; }
+    .ss:has(input:checked) { background: #dcefe3; }
+    .ss:focus-within { outline: 3px solid rgba(37,102,72,.35); outline-offset: -3px; }
+    @media (max-width: 599px) { .ss-head, .ss { grid-template-columns: 24px 6.6em minmax(0, 1fr); column-gap: 10px; padding-inline: 12px; font-size: calc(15px * var(--k, 1)); } .ss-time span { display: block; } }
+    @media (max-width: 359px) { .ss-head span:last-child { display: none; } .ss > :last-child { grid-column: 2 / -1; } .ss-time { grid-column: 2 / -1; } .ss-time span { display: inline; } }
     /* Tablets and computers */
     @media (min-width: 640px) {
       .text-xs.sm\:text-sm { font-size: calc(15px * var(--k, 1)); }
       label.text-sm, .choice-card .text-sm { font-size: calc(16px * var(--k, 1)); }
       .btn-action.w-full { font-size: calc(16px * var(--k, 1)); }
     }
-    @media (min-width: 1000px) { .plan, .ss-grid { grid-template-columns: repeat(3, 1fr); } .plan { gap: 20px; } .ss-top { padding: 12px 14px; } }
-    .ss { --c: #256648; --t: #e6f2ea; display: block; border: 2px solid var(--t); border-radius: 18px; background: #fff; overflow: hidden; cursor: pointer; }
-    .ss-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--t); color: var(--c); font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; font-size: calc(16px * var(--k, 1)); line-height: 1.4; flex-wrap: wrap; }
-    .ss-top input { width: 24px; height: 24px; flex: none; }
-    .ss-top b { margin-left: auto; font-weight: 700; font-size: calc(17px * var(--k, 1)); white-space: nowrap; }
-    .ss-body { display: block; padding: 12px 16px 15px; font-size: calc(14.5px * var(--k, 1)); line-height: 1.65; color: #3d4b44; }
-    .ss-body > * { display: block; }
-    .ss-what { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 700; font-size: calc(18px * var(--k, 1)); line-height: 1.45; color: var(--c); text-wrap: balance; }
-    .ss-place { margin-top: 2px; font-weight: 700; font-size: calc(15.5px * var(--k, 1)); color: #1f3d2f; }
-    .ss-dress { margin-top: 4px; font-weight: 700; color: var(--c); }
-    .ss-fee { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
-    .ss:has(input:checked) { border-color: var(--c); }
-    .ss:has(input:checked) .ss-top { background: var(--c); color: #fff; }
-    .ss:focus-within { outline: 3px solid rgba(37,102,72,.3); outline-offset: 2px; }
-    @media (max-width: 359px) { .ss-top { gap: 8px; padding: 11px 12px; font-size: calc(15px * var(--k, 1)); white-space: nowrap; } .ss-top b { font-size: calc(16px * var(--k, 1)); } }
+    @media (min-width: 1000px) { .plan { grid-template-columns: repeat(3, 1fr); } .plan { gap: 20px; } }
     .items13 summary { padding: 10px 14px; border-radius: 12px; border: 1px solid #a7d7bd; background: #fff; font-weight: 700; color: #14452f; cursor: pointer; }
     .items13 ol { margin-top: 10px; }
     .choice-card {
@@ -390,7 +391,7 @@
             </span>
           </div>
           <ol class="plan">
-            <li style="--c:#9a5a00"><div class="plan-time"><span>ช่วงเช้า</span> <b>09.00-12.00 น.</b></div><div class="plan-what">ถวายภัตตาหารพระภิกษุสงฆ์</div><div class="plan-place">อาคารหอฉัน ชั้น 2 มจร.</div><div>มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย 79 หมู่ 1 ต.ลำไทร อ.วังน้อย จ.พระนครศรีอยุธยา 13170</div><div class="plan-dress">การแต่งกาย: สีสุภาพ</div></li>
+            <li style="--c:#9a5a00"><div class="plan-time"><span>ช่วงเช้า</span> <b>09.00-12.00 น.</b></div><div class="plan-what">ถวายภัตตาหารพระภิกษุสงฆ์</div><div class="plan-for"><span class="nb">อุทิศถวายพระกุศลแด่</span> <span class="nb">สมเด็จพระเจ้าลูกเธอ</span> <span class="nb">เจ้าฟ้าพัชรกิติยาภา</span> <span class="nb">นเรนทิราเทพยวดี</span> <span class="nb">กรมหลวงราชสาริณีสิริพัชร</span> <span class="nb">มหาวัชรราชธิดา</span></div><div class="plan-place">อาคารหอฉัน ชั้น 2 มจร.</div><div>มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย 79 หมู่ 1 ต.ลำไทร อ.วังน้อย จ.พระนครศรีอยุธยา 13170</div><div class="plan-dress">การแต่งกาย: สีสุภาพ</div></li>
             <li style="--c:#256648"><div class="plan-time"><span>ช่วงบ่าย</span> <b>14.00-16.00 น.</b></div><div class="plan-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</div><div class="plan-place">ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์</div><div>200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260</div><div class="plan-dress">การแต่งกาย: สีสุภาพ</div></li>
             <li style="--c:#6d2d72"><div class="plan-time"><span>ช่วงเย็น</span> <b>18.00-23.30 น.</b></div><div class="plan-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</div><div class="plan-place">สวนอาหารภูตะวัน</div><div>ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</div><div class="plan-dress">การแต่งกาย: ฟรีสไตล์</div><div class="plan-fee">ค่าร่วมงาน 700 บาท<br>ไม่เก็บเงิน: พระภิกษุ สามเณร แม่ชี คณาจารย์ และเจ้าหน้าที่</div></li>
           </ol>
@@ -451,18 +452,22 @@
             <label class="block text-sm font-semibold text-gray-800">
               <span class="ses-title">เลือกช่วงที่จะมาร่วมงาน <span class="text-red-600">*</span></span> <span class="ses-note">เลือกได้หลายช่วง</span>
             </label>
-            <div class="ss-grid">
-              <label class="ss" style="--c:#9a5a00;--t:#fdf1da">
-                <span class="ss-top"><input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." />ช่วงเช้า<b>09.00-12.00 น.</b></span>
-                <span class="ss-body"><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span></span>
+            <div class="ss-table">
+              <div class="ss-head" aria-hidden="true"><span>ช่วงเวลา</span><span>กิจกรรม</span></div>
+              <label class="ss">
+                <input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." />
+                <span class="ss-time"><span>ช่วงเช้า</span> <span>09.00-12.00 น.</span></span>
+                <span>ถวายภัตตาหารพระภิกษุสงฆ์ <span class="ss-at">ณ อาคารหอฉัน ชั้น 2 มจร.</span></span>
               </label>
-              <label class="ss" style="--c:#256648;--t:#e6f2ea">
-                <span class="ss-top"><input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" />ช่วงบ่าย<b>14.00-16.00 น.</b></span>
-                <span class="ss-body"><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span class="ss-place">ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์</span></span>
+              <label class="ss">
+                <input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" />
+                <span class="ss-time"><span>ช่วงบ่าย</span> <span>14.00-16.00 น.</span></span>
+                <span>ร่วมทำกิจกรรมและมอบสิ่งของบริจาค <span class="ss-at">ณ ศูนย์ฯ วาสนะเวศม์</span></span>
               </label>
-              <label class="ss" style="--c:#6d2d72;--t:#f4e8f5">
-                <span class="ss-top"><input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" />ช่วงเย็น<b>18.00-23.30 น.</b></span>
-                <span class="ss-body"><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span class="ss-place">สวนอาหารภูตะวัน</span><span class="ss-fee">ค่าร่วมงาน 700 บาท</span></span>
+              <label class="ss">
+                <input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" />
+                <span class="ss-time"><span>ช่วงเย็น</span> <span>18.00-23.30 น.</span></span>
+                <span>รับประทานอาหารและกิจกรรมสานสัมพันธ์ <span class="ss-at">ณ สวนอาหารภูตะวัน</span><span class="ss-fee">ค่าร่วมงาน 700 บาท</span></span>
               </label>
             </div>
           </div>
@@ -506,7 +511,7 @@
           <div class="border border-[#d9e2dc] rounded-2xl p-4 space-y-3">
             <div>
               <div id="mealTitle" class="font-display font-bold text-sm sm:text-base text-forest-dark">2. เงินทำบุญช่วงเช้า</div>
-              <div class="text-xs sm:text-sm text-gray-600">ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร.</div>
+              <div class="text-xs sm:text-sm text-gray-600">ถวายภัตตาหารพระภิกษุสงฆ์ <span class="nb">อุทิศถวายพระกุศลแด่</span> <span class="nb">สมเด็จพระเจ้าลูกเธอ</span> <span class="nb">เจ้าฟ้าพัชรกิติยาภา</span> <span class="nb">นเรนทิราเทพยวดี</span> <span class="nb">กรมหลวงราชสาริณีสิริพัชร</span> <span class="nb">มหาวัชรราชธิดา</span> <span class="nb">ณ อาคารหอฉัน ชั้น 2 มจร.</span></div>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" role="radiogroup" aria-labelledby="mealTitle">
               <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
@@ -2108,11 +2113,13 @@
             '<h2>สิ่งของที่ศูนย์ฯ ต้องการแต่ยังไม่มีผู้แจ้ง</h2><p>' + (missing.length ? missing.join(" • ") : "มีผู้แจ้งครบทั้ง 13 รายการแล้ว") + '</p>' + rpNote("");
         }],
         sign: ["ใบเซ็นชื่อหน้างาน", () => REPORT_SESSIONS.map((x) => {
-          const rows = inSession(x[0]).sort(byNumber).map((it) => ['<strong>' + (numberText(it.number) || "-") + '</strong>', escapeHtml(it.fullName), escapeHtml(it.cohort), it.photoConsent === "ยินยอม" ? "ได้" : "ไม่ถ่าย", ""]);
+          const people = inSession(x[0]).sort(byNumber);
+          const photo = people.some((it) => it.photoConsent !== "ยินยอม"); // the photo column only appears when someone must not be photographed
+          const rows = people.map((it) => ['<strong>' + (numberText(it.number) || "-") + '</strong>', escapeHtml(it.fullName), escapeHtml(it.cohort)].concat(photo ? [it.photoConsent === "ยินยอม" ? "ได้" : "ไม่ถ่าย"] : [], ""));
           const count = rows.length;
-          for (let i = 1; i <= 5; i++) rows.push(["", "", "", "", ""]);
+          for (let i = 1; i <= 5; i++) rows.push(photo ? ["", "", "", "", ""] : ["", "", "", ""]);
           return '<section class="page">' + rpHead("ใบเซ็นชื่อ " + x[1], x[2] + " • ลงทะเบียน " + num(count) + " คน") + '<h2>รายชื่อผู้เข้าร่วม</h2>' +
-            rpTable([["ลำดับที่", "", "11%"], ["ชื่อ-นามสกุล / ฉายา", "", "31%"], ["รุ่น / สถานะ", "", "22%"], ["ถ่ายภาพ", "", "11%"], ["ลายเซ็น", "", "25%"]], rows, { cls: "sign" }) + rpNote("“ไม่ถ่าย” คือผู้ที่ไม่ได้ให้ความยินยอม หรือไม่มีข้อมูล • แถวว่างท้ายตารางสำหรับผู้ที่มาเพิ่มหน้างาน") + '</section>';
+            rpTable(photo ? [["ลำดับที่", "", "11%"], ["ชื่อ-นามสกุล / ฉายา", "", "31%"], ["รุ่น / สถานะ", "", "22%"], ["ถ่ายภาพ", "", "11%"], ["ลายเซ็น", "", "25%"]] : [["ลำดับที่", "", "11%"], ["ชื่อ-นามสกุล / ฉายา", "", "33%"], ["รุ่น / สถานะ", "", "28%"], ["ลายเซ็น", "", "28%"]], rows, { cls: "sign" }) + rpNote((photo ? "“ไม่ถ่าย” คือผู้ที่ไม่ได้ให้ความยินยอม หรือไม่มีข้อมูล • " : "") + "แถวว่างท้ายตารางสำหรับผู้ที่มาเพิ่มหน้างาน") + '</section>';
         }).join("")],
         dinner: ["อาหารงานเย็น", () => {
           const evening = recordsCache.filter(isEveningRow);
@@ -2188,7 +2195,7 @@
         morning: ["ถวายภัตตาหาร", () => {
           const people = inSession("morning");
           const donors = recordsCache.filter((it) => it.mealDonation > 0);
-          return rpSections("ถวายภัตตาหารพระภิกษุสงฆ์", "อาคารหอฉัน ชั้น 2 มจร. • เวลา 09.00-12.00 น. • เอกสารภายในทีมงาน", "",
+          return rpSections("ถวายภัตตาหารพระภิกษุสงฆ์", "อุทิศถวายพระกุศลแด่<br>สมเด็จพระเจ้าลูกเธอ เจ้าฟ้าพัชรกิติยาภา นเรนทิราเทพยวดี<br>กรมหลวงราชสาริณีสิริพัชร มหาวัชรราชธิดา<br>อาคารหอฉัน ชั้น 2 มจร. • เวลา 09.00-12.00 น. • เอกสารภายในทีมงาน", "",
             [["ผู้บริจาคภัตตาหาร", rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา"], ["รุ่น / สถานะ"], ["บริจาค (บาท)", "n"], ["ตรวจสลิป"]],
               donors.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort), num(it.mealDonation), slipStatusText(it)]),
               { empty: "ยังไม่มีผู้บริจาค", total: ["", "รวม", "", num(sumOf(donors, (x) => x.mealDonation)), ""] }), donors.length],
@@ -2263,6 +2270,10 @@
             if (!b.table) {
               const el = b.el.cloneNode(true);
               inner.appendChild(el);
+              // give up spare empty rows before sending a footnote to a page of its own
+              const body = last && last.parentNode === inner && last.querySelector("tbody");
+              const spare = (tr) => tr && !tr.textContent.trim();
+              while (height() > LIMIT && body && spare(body.lastElementChild) && spare(body.lastElementChild.previousElementSibling)) body.lastElementChild.remove();
               if (height() > LIMIT && inner.children.length > 2) { el.remove(); newPage(); inner.appendChild(el); }
               last = el;
               return;
