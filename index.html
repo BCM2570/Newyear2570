@@ -4,6 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ฟอร์มลงทะเบียนงานคืนสู่เหย้า ชพจ.มจร. 2570</title>
+  <!-- Link preview for LINE / Facebook -->
+  <meta name="description" content="ขอเชิญศิษย์เก่าและนิสิตปัจจุบันร่วมงาน วันเสาร์ที่ 23 มกราคม 2570 • ลงทะเบียนภายใน 15 มกราคม 2570" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="th_TH" />
+  <meta property="og:url" content="https://bcm2570.github.io/Newyear2570/" />
+  <meta property="og:title" content="คืนสู่เหย้า ชพจ.มจร. 2570 — ลงทะเบียนร่วมงาน" />
+  <meta property="og:description" content="ขอเชิญศิษย์เก่าและนิสิตปัจจุบันร่วมงาน วันเสาร์ที่ 23 มกราคม 2570 • ลงทะเบียนภายใน 15 มกราคม 2570" />
+  <meta property="og:image" content="https://bcm2570.github.io/Newyear2570/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="คืนสู่เหย้า ชพจ.มจร. 2570 วันเสาร์ที่ 23 มกราคม 2570" />
+  <meta name="twitter:card" content="summary_large_image" />
   <!-- Tailwind CSS CDN for responsive layout -->
   <meta name="referrer" content="no-referrer" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
@@ -132,6 +144,12 @@
         </div>
       </section>
 
+      <!-- Shown instead of the form after the deadline -->
+      <section id="closedNotice" class="hidden bg-reunion-goldSoft border-2 border-reunion-gold rounded-3xl p-5 sm:p-7 text-center space-y-1">
+        <div class="font-display font-extrabold text-lg sm:text-xl text-amber-950">ปิดรับลงทะเบียนแล้ว</div>
+        <div class="text-sm text-amber-950">ปิดรับเมื่อวันศุกร์ที่ 15 มกราคม 2570 ขอบคุณทุกท่านที่ให้ความสนใจครับ</div>
+      </section>
+
       <!-- Step Progress Card -->
       <section id="progressSection" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#d9e2dc] space-y-3">
         <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
@@ -170,6 +188,9 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="inline-flex items-center bg-forest-pale text-forest-dark text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
               วันเสาร์ที่ 23 มกราคม 2570
+            </span>
+            <span class="inline-flex items-center bg-reunion-goldSoft border border-reunion-goldBorder text-amber-950 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
+              ลงทะเบียนภายในวันศุกร์ที่ 15 มกราคม 2570
             </span>
           </div>
           <div class="space-y-2 pt-1 text-xs sm:text-sm text-gray-800">
@@ -305,6 +326,9 @@
             คัดลอกเลขบัญชี
           </button>
         </div>
+        <div class="rounded-2xl border border-reunion-goldBorder bg-reunion-goldSoft px-4 py-3 text-xs sm:text-sm font-semibold text-amber-950">
+          โปรดทราบ: เมื่อโอนเงินแล้ว ไม่มีการคืนเงิน
+        </div>
 
         <!-- Mandatory Registration Fee Status (only required for evening session) -->
         <div id="regFeeStatusSection" class="space-y-2">
@@ -317,11 +341,11 @@
           <div class="space-y-2">
             <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
               <input type="radio" name="regFeeStatus" value="โอนแล้ว" class="w-4 h-4 shrink-0" />
-              <span class="text-sm font-medium text-gray-800">โอนแล้ว</span>
+              <span class="text-sm font-medium text-gray-800">โอนแล้ว เฉพาะค่าลงทะเบียน 700 บาท</span>
             </label>
             <label class="choice-card flex items-center gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
               <input type="radio" name="regFeeStatus" value="โอนพร้อมเงินบริจาค" class="w-4 h-4 shrink-0" />
-              <span class="text-sm font-medium text-gray-800">โอนพร้อมเงินบริจาค</span>
+              <span class="text-sm font-medium text-gray-800">โอนแล้ว รวมเงินบริจาค</span>
             </label>
           </div>
 
@@ -476,6 +500,16 @@
           </div>
         </div>
 
+        <!-- What is being donated -->
+        <div id="itemDetailSection" class="hidden space-y-2.5">
+          <div class="text-sm font-semibold text-gray-800">สิ่งของที่จะบริจาคและจำนวน <span class="text-red-600">*</span></div>
+          <div id="itemRows" class="space-y-2.5"></div>
+          <button type="button" id="btnAddItem"
+            class="btn-action bg-white hover:bg-gray-50 border border-forest-dark text-forest-dark font-display font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+            + เพิ่มรายการ
+          </button>
+        </div>
+
         <!-- Advance Shipping Address Box -->
         <div class="bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -522,7 +556,7 @@
           <label class="flex items-start gap-3 cursor-pointer">
             <input type="checkbox" id="pdpaConsent" class="mt-0.5 w-4 h-4 shrink-0" />
             <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">
-              ข้าพเจ้ายินยอมให้ชมรมพุทธจิตวิทยา มจร. เก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลที่กรอกในแบบฟอร์มนี้ เพื่อวัตถุประสงค์ในการลงทะเบียนเข้าร่วมงาน การประสานงาน การตรวจสอบยอดเงิน และการสรุปสถิติสำหรับงานคืนสู่เหย้า ชพจ.มจร. 2570 เท่านั้น ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) <span class="text-red-600 font-bold">*</span>
+              ข้าพเจ้ายินยอมให้ชมรมพุทธจิตวิทยา มจร. เก็บรวบรวม ใช้ และเปิดเผยข้อมูลส่วนบุคคลที่กรอกในแบบฟอร์มนี้ เพื่อวัตถุประสงค์ในการลงทะเบียนเข้าร่วมงาน การประสานงาน การตรวจสอบยอดเงิน และการสรุปสถิติสำหรับงานคืนสู่เหย้า ชพจ.มจร. 2570 เท่านั้น ทั้งนี้ ข้าพเจ้ายินยอมโดยชัดแจ้งให้ใช้ข้อมูลอาหารที่แพ้หรือไม่รับประทาน ซึ่งอาจเป็นข้อมูลสุขภาพ เพื่อจัดเตรียมอาหารในงานนี้ ตามพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) <span class="text-red-600 font-bold">*</span>
             </span>
           </label>
         </div>
@@ -618,19 +652,27 @@
       <div id="staffSyncMessage" class="text-xs sm:text-sm text-gray-600"></div>
 
       <!-- Primary Summary Stat Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
           <div id="statTotalCount" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
           <div class="text-xs text-gray-500 mt-0.5">จำนวนผู้ลงทะเบียน</div>
         </div>
         <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
           <div id="statRegSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
-          <div class="text-xs text-gray-500 mt-0.5">ยอดค่าลงทะเบียนรวม (บาท)</div>
+          <div class="text-xs text-gray-500 mt-0.5">ค่าลงทะเบียนตามที่แจ้ง (บาท)</div>
         </div>
         <div class="bg-[#fafbfa] border border-[#d9e2dc] rounded-2xl p-4 text-center">
           <div id="statDonationSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
-          <div class="text-xs text-gray-500 mt-0.5">ยอดบริจาครวม (บาท)</div>
+          <div class="text-xs text-gray-500 mt-0.5">ยอดบริจาคตามที่แจ้ง (บาท)</div>
         </div>
+        <div class="bg-forest-soft border border-forest-dark rounded-2xl p-4 text-center">
+          <div id="statVerifiedSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
+          <div class="text-xs text-gray-600 mt-0.5">ยอดที่ตรวจสลิปแล้ว (บาท)</div>
+        </div>
+      </div>
+
+      <div id="verifySetupNote" class="hidden rounded-xl bg-reunion-goldSoft border border-reunion-goldBorder px-4 py-3 text-xs sm:text-sm text-amber-950">
+        ปุ่ม “ตรวจสลิปแล้ว” ยังไม่เปิดใช้ ต้องเพิ่มโค้ดส่วนตรวจสลิปใน Google Apps Script ก่อน
       </div>
 
       <!-- Session & Food Allergy / Special Diet Sub-stats -->
@@ -659,7 +701,7 @@
           class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
       </div>
 
-      <!-- 13-Column Registrations Table (with sticky Name column for mobile) -->
+      <!-- 14-Column Registrations Table (with sticky Name column for mobile) -->
       <div class="overflow-x-auto border border-[#d9e2dc] rounded-2xl">
         <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[1300px]">
           <thead class="bg-forest-dark text-white">
@@ -672,6 +714,7 @@
               <th class="px-3 py-3 font-display font-semibold">ช่วงเวลา</th>
               <th class="px-3 py-3 font-display font-semibold">อาหารที่แพ้</th>
               <th class="px-3 py-3 font-display font-semibold">สถานะโอน</th>
+              <th class="px-3 py-3 font-display font-semibold">ตรวจสลิป</th>
               <th class="px-3 py-3 font-display font-semibold">วันที่โอน</th>
               <th class="px-3 py-3 font-display font-semibold">เวลาโอน</th>
               <th class="px-3 py-3 font-display font-semibold">เลข 4 ตัวท้าย</th>
@@ -681,7 +724,7 @@
           </thead>
           <tbody id="staffTableBody" class="divide-y divide-gray-200 bg-white">
             <tr>
-              <td colspan="13" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td>
+              <td colspan="14" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td>
             </tr>
           </tbody>
         </table>
@@ -735,9 +778,79 @@
       "use strict";
 
       // Configuration constants
-      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzZpyJIVcx3wwth75QSGhzaTkGJh6u49vTkIXWyuVfmxrrJhao3vz6V7DCyamn9DNOCWg/exec";
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz2DbEYVhtEGyGVy5C3ZasXI-Z5D2Gen2ypbUdqUKfUE_YQjpdt95_oYaEgxl04ozCqCg/exec";
       const BASE_FEE = 700;
       const EVENING_SESSION_VALUE = "17.00-21.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา";
+
+      const REG_DEADLINE = new Date("2027-01-15T23:59:59+07:00"); // 15 ม.ค. 2570
+      const MAX_ITEM_ROWS = 10;
+
+      function isRegistrationClosed() {
+        return Date.now() > REG_DEADLINE.getTime();
+      }
+
+      function showClosedState() {
+        ["progressSection", "step1", "step2", "step3"].forEach((id) => $(id).classList.add("hidden"));
+        $("closedNotice").classList.remove("hidden");
+      }
+
+      // Stored value stays "โอนพร้อมเงินบริจาค"; people see the clearer wording
+      function feeStatusLabel(value) {
+        return value === "โอนพร้อมเงินบริจาค" ? "โอนแล้ว รวมเงินบริจาค" : value;
+      }
+
+      // True only when this registration includes money to transfer
+      function needsTransferNow() {
+        return isEveningSessionSelected() || isDonationChoiceYes();
+      }
+
+      function isDonatingItems() {
+        const v = document.querySelector('input[name="itemDonation"]:checked')?.value || "";
+        return v !== "" && v !== "ไม่ร่วมบริจาคสิ่งของ";
+      }
+
+      function addItemRow() {
+        const wrap = $("itemRows");
+        if (wrap.children.length >= MAX_ITEM_ROWS) return;
+        const inputCls = "min-w-0 rounded-xl border border-gray-300 px-3 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark";
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2";
+        row.innerHTML =
+          '<input type="text" data-item="name" maxlength="80" aria-label="สิ่งของ" placeholder="เช่น พัดลมติดผนัง" class="flex-1 ' + inputCls + '" />' +
+          '<input type="text" data-item="qty" maxlength="20" aria-label="จำนวน" placeholder="เช่น 2 ตัว" class="w-24 sm:w-32 ' + inputCls + '" />' +
+          '<button type="button" aria-label="ลบรายการนี้" class="shrink-0 w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold cursor-pointer">×</button>';
+        row.querySelector("button").addEventListener("click", () => {
+          row.remove();
+          if (!wrap.children.length) addItemRow();
+          syncItemSection();
+          updatePreReviewBox();
+        });
+        row.addEventListener("input", updatePreReviewBox);
+        wrap.appendChild(row);
+        syncItemSection();
+      }
+
+      function syncItemSection() {
+        const show = isDonatingItems();
+        $("itemDetailSection").classList.toggle("hidden", !show);
+        if (show && !$("itemRows").children.length) addItemRow();
+        $("btnAddItem").classList.toggle("hidden", $("itemRows").children.length >= MAX_ITEM_ROWS);
+      }
+
+      function getItemRows() {
+        return Array.from($("itemRows").children).map((row) => ({
+          name: row.querySelector('[data-item="name"]').value.trim(),
+          qty: row.querySelector('[data-item="qty"]').value.trim()
+        })).filter((it) => it.name || it.qty);
+      }
+
+      // Items go in the existing "บริจาคสิ่งของ" column, so the sheet needs no new column
+      function getItemDonationText() {
+        const choice = document.querySelector('input[name="itemDonation"]:checked')?.value || "ไม่ร่วมบริจาคสิ่งของ";
+        if (!isDonatingItems()) return choice;
+        const items = getItemRows().map((it) => (it.name + " " + it.qty).trim()).join(", ");
+        return items ? choice + " | รายการ: " + items : choice;
+      }
 
       function isEveningSessionSelected() {
         return Array.from(document.querySelectorAll('input[name="session"]:checked'))
@@ -750,6 +863,7 @@
 
       // State
       let recordsCache = [];
+      let verifySupported = false; // set by the server once the slip-check add-on is installed
       let isStaffUnlocked = false;
       let currentStep = 1;
       let staffPin = "";
@@ -857,6 +971,10 @@
       // Step navigation
       function goToStep(stepNumber) {
         currentStep = stepNumber;
+        // Recalculate on every step change, however the person got here
+        updateFeeSummary();
+        updatePaymentGuidance();
+        if (stepNumber === 3) updatePreReviewBox();
         [1, 2, 3].forEach((n) => {
           $("step" + n).classList.toggle("hidden", n !== stepNumber);
           const btn = $("tabBtn" + n);
@@ -902,8 +1020,7 @@
 
       function syncStep2EveningState() {
         const hasEvening = isEveningSessionSelected();
-        const donationYes = isDonationChoiceYes();
-        const needsTransfer = hasEvening || donationYes;
+        const needsTransfer = needsTransferNow();
 
         $("eveningExemptNotice").classList.toggle("hidden", hasEvening);
         $("eveningRequiredNotice").classList.toggle("hidden", !hasEvening);
@@ -925,7 +1042,7 @@
         if (hasEvening && status === "โอนพร้อมเงินบริจาค") {
           box.className = "rounded-2xl border border-emerald-200 bg-forest-soft px-4 py-3 text-xs sm:text-sm text-forest-dark leading-relaxed mt-2";
           box.innerHTML =
-            "<strong>คำแนะนำสำหรับผู้เลือก “โอนพร้อมเงินบริจาค”:</strong> กรุณาโอนยอดรวม (ค่าลงทะเบียน 700 บาท + ยอดร่วมบริจาคถวายภัตตาหารตามศรัทธา) เข้าบัญชี <strong>216-2-37906-5</strong> ในรายการเดียว และกรอกวันที่ เวลา และเลข 4 ตัวท้ายบัญชีที่โอนด้านล่าง พร้อมเก็บสลิปไว้ยืนยันกับทีมงานครับ";
+            "<strong>คำแนะนำสำหรับผู้เลือก “โอนแล้ว รวมเงินบริจาค”:</strong> กรุณาโอนยอดรวม (ค่าลงทะเบียน 700 บาท + ยอดร่วมบริจาคถวายภัตตาหารตามศรัทธา) เข้าบัญชี <strong>216-2-37906-5</strong> ในรายการเดียว และกรอกวันที่ เวลา และเลข 4 ตัวท้ายบัญชีที่โอนด้านล่าง พร้อมเก็บสลิปไว้ยืนยันกับทีมงานครับ";
           box.classList.remove("hidden");
         } else {
           box.classList.add("hidden");
@@ -979,12 +1096,11 @@
         const regFeeStatus = document.querySelector('input[name="regFeeStatus"]:checked')?.value || "";
         const hasEvening = isEveningSessionSelected();
         const donation = getMealDonationAmount();
-        const hasAnyTransferInput = Boolean($("transferDate").value || $("transferTime").value || $("transferLast4").value.trim() || selectedSlipBase64);
-        const requiresPayment = hasEvening || regFeeStatus !== "" || donation > 0 || hasAnyTransferInput;
+        const requiresPayment = needsTransferNow();
         const errEl = $("step2Error");
 
         if (hasEvening && !regFeeStatus) {
-          errEl.textContent = "ผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) จำเป็นต้องเลือก “สถานะการโอนค่าลงทะเบียน 700 บาท” (โอนแล้ว หรือ โอนพร้อมเงินบริจาค) ก่อนดำเนินการต่อครับ";
+          errEl.textContent = "ผู้ที่เลือกเข้าร่วมงานกลางคืน (ช่วง 3: 17.00-21.30 น.) จำเป็นต้องเลือก “สถานะการโอนค่าลงทะเบียน 700 บาท” (โอนแล้ว เฉพาะค่าลงทะเบียน หรือ โอนแล้ว รวมเงินบริจาค) ก่อนดำเนินการต่อครับ";
           errEl.classList.remove("hidden");
           return false;
         }
@@ -997,7 +1113,7 @@
         }
 
         if (regFeeStatus === "โอนพร้อมเงินบริจาค" && donation <= 0) {
-          errEl.textContent = "คุณเลือก “โอนพร้อมเงินบริจาค” กรุณาเลือก “ร่วมบริจาคตามศรัทธา” และระบุยอดเงินครับ";
+          errEl.textContent = "คุณเลือก “โอนแล้ว รวมเงินบริจาค” กรุณาเลือก “ร่วมบริจาคตามศรัทธา” และระบุยอดเงินครับ";
           errEl.classList.remove("hidden");
           return false;
         }
@@ -1021,6 +1137,8 @@
       }
 
       function getTransferParts() {
+        // Ignore anything typed before the person dropped the evening session or the donation
+        if (!needsTransferNow()) return { date: "", time: "", last4: "" };
         const d = $("transferDate").value;
         const t = $("transferTime").value;
         let thaiDate = "";
@@ -1045,6 +1163,7 @@
           .join(" | ");
         const donation = getMealDonationAmount();
         const tp = getTransferParts();
+        const sendSlip = needsTransferNow();
 
         return {
           timestamp: new Date().toISOString(),
@@ -1060,10 +1179,10 @@
           transferTime: tp.time || "-",
           transferLast4: tp.last4 || "-",
           mealDonation: String(donation),
-          itemDonation: document.querySelector('input[name="itemDonation"]:checked')?.value || "ไม่ร่วมบริจาคสิ่งของ",
-          slipBase64: selectedSlipBase64 || "",
-          slipMimeType: selectedSlipMimeType || "",
-          slipFileName: selectedSlipName || ""
+          itemDonation: getItemDonationText(),
+          slipBase64: (sendSlip && selectedSlipBase64) || "",
+          slipMimeType: (sendSlip && selectedSlipMimeType) || "",
+          slipFileName: (sendSlip && selectedSlipName) || ""
         };
       }
 
@@ -1080,11 +1199,11 @@
         $("revSessions").textContent = p.sessions || "-";
         $("revAllergy").textContent = p.foodAllergy || "-";
         $("revPayment").textContent =
-          (p.regFeeStatus || "-") +
+          (feeStatusLabel(p.regFeeStatus) || "-") +
           " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน " + baseFeeNum.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
           (p.transferInfo && p.transferInfo !== "-" ? " • ข้อมูลโอน: " + p.transferInfo : "");
         $("revItemDonation").textContent = p.itemDonation || "-";
-        $("revSlip").textContent = selectedSlipName ? "แนบแล้ว (" + selectedSlipName + ")" : "ไม่ได้แนบ";
+        $("revSlip").textContent = p.slipFileName ? "แนบแล้ว (" + p.slipFileName + ")" : "ไม่ได้แนบ";
       }
 
       // Send once only; success is reported only when the server confirms it
@@ -1145,7 +1264,7 @@
         $("sumContact").textContent = payload.phone + " / " + payload.lineId;
         $("sumSessions").textContent = payload.sessions;
         $("sumPayment").textContent =
-          payload.regFeeStatus +
+          feeStatusLabel(payload.regFeeStatus) +
           " (รวม " + totalNum.toLocaleString("th-TH") + " บาท: ค่าลงทะเบียน " + baseFeeNum.toLocaleString("th-TH") + " บาท + บริจาคภัตตาหาร " + donationNum.toLocaleString("th-TH") + " บาท)" +
           (payload.transferInfo && payload.transferInfo !== "-" ? " • ข้อมูลโอน: " + payload.transferInfo : "");
         $("sumItemDonation").textContent = payload.itemDonation;
@@ -1178,6 +1297,8 @@
         $("transferLast4").value = "";
         const rItem = document.querySelector('input[name="itemDonation"][value="ไม่ร่วมบริจาคสิ่งของ"]');
         if (rItem) rItem.checked = true;
+        $("itemRows").innerHTML = "";
+        syncItemSection();
         $("pdpaConsent").checked = false;
         selectedSlipBase64 = "";
         selectedSlipMimeType = "";
@@ -1194,6 +1315,7 @@
         $("progressSection").classList.remove("hidden");
         pendingSubmissionId = "";
         goToStep(1);
+        if (isRegistrationClosed()) showClosedState();
       }
 
       function normalizeRow(r) {
@@ -1210,7 +1332,8 @@
           transferLast4: String(r.transferLast4 || "-").trim(),
           mealDonation: Number(String(r.mealDonation || "0").replace(/[^0-9.-]/g, "")) || 0,
           itemDonation: String(r.itemDonation || "").trim(),
-          ref: String(r.ref || "").trim()
+          ref: String(r.ref || "").trim(),
+          slipVerified: r.slipVerified === true
         };
       }
 
@@ -1232,6 +1355,59 @@
         return true;
       }
 
+      // Money this person said they transferred
+      function claimedFee(item) {
+        const evening = item.sessions.indexOf("17.00-21.30") !== -1;
+        return evening && /โอนแล้ว|โอนพร้อม/.test(item.regFeeStatus) ? BASE_FEE : 0;
+      }
+      function claimedTotal(item) {
+        return claimedFee(item) + (Number(item.mealDonation) || 0);
+      }
+
+      function slipStatusText(item) {
+        if (claimedTotal(item) <= 0) return "ไม่มียอดโอน";
+        return item.slipVerified ? "ตรวจสลิปแล้ว" : "ยังไม่ตรวจ";
+      }
+
+      function slipCellHtml(item) {
+        const text = slipStatusText(item);
+        if (claimedTotal(item) <= 0) return '<span class="text-gray-500">' + text + '</span>';
+        const cls = item.slipVerified ? "bg-forest-dark text-white border-forest-dark" : "bg-white text-amber-900 border-amber-400";
+        if (!verifySupported || !item.ref) return '<span class="text-gray-700">' + text + '</span>';
+        return '<button type="button" data-verify-ref="' + escapeHtml(item.ref) + '" aria-pressed="' + item.slipVerified + '" class="whitespace-nowrap border rounded-lg px-3 py-2 font-semibold cursor-pointer ' + cls + '">' +
+          (item.slipVerified ? "✓ " : "") + text + '</button>';
+      }
+
+      function applyStaffData(data) {
+        verifySupported = data.verifySupported === true;
+        $("verifySetupNote").classList.toggle("hidden", verifySupported);
+        recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
+        updateStaffBadgeCount(recordsCache.length);
+        renderStaffTable();
+      }
+
+      async function toggleSlipVerified(btn) {
+        const ref = btn.getAttribute("data-verify-ref");
+        const item = recordsCache.find((x) => x.ref === ref);
+        if (!item || !verifySupported) return;
+        const next = !item.slipVerified;
+        btn.disabled = true;
+        btn.textContent = "กำลังบันทึก...";
+        try {
+          const res = await fetch(getScriptUrl(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({ action: "verifySlip", pin: staffPin, ref: ref, verified: next })
+          });
+          const data = await res.json();
+          if (data.status !== "success") throw new Error(data.message || "");
+          item.slipVerified = next;
+        } catch (err) {
+          showNotice("บันทึกสถานะตรวจสลิปไม่สำเร็จ กรุณาลองใหม่อีกครั้ง");
+        }
+        renderStaffTable();
+      }
+
       function renderStaffTable() {
         const q = ($("staffSearch").value || "").trim().toLowerCase();
         const filtered = recordsCache.filter((row) => {
@@ -1243,7 +1419,7 @@
             row.lineId,
             row.sessions,
             row.foodAllergy,
-            row.regFeeStatus,
+            feeStatusLabel(row.regFeeStatus),
             row.transferDate,
             row.transferTime,
             row.transferLast4,
@@ -1264,13 +1440,9 @@
 
         $("statTotalCount").textContent = filtered.length.toLocaleString("th-TH");
 
-        const regSum = filtered.reduce((sum, item) => {
-          const hasEveningRow = String(item.sessions || "").indexOf("17.00-21.30") !== -1;
-          if (hasEveningRow && (item.regFeeStatus.indexOf("โอนแล้ว") !== -1 || item.regFeeStatus.indexOf("โอนพร้อม") !== -1)) {
-            return sum + BASE_FEE;
-          }
-          return sum;
-        }, 0);
+        const regSum = filtered.reduce((sum, item) => sum + claimedFee(item), 0);
+        const verifiedSum = filtered.reduce((sum, item) => sum + (item.slipVerified ? claimedTotal(item) : 0), 0);
+        $("statVerifiedSum").textContent = verifySupported ? verifiedSum.toLocaleString("th-TH") : "-";
 
         const donationSum = filtered.reduce((sum, item) => sum + (Number(item.mealDonation) || 0), 0);
 
@@ -1293,7 +1465,7 @@
 
         const tbody = $("staffTableBody");
         if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="13" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="14" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td></tr>';
           return;
         }
 
@@ -1325,7 +1497,8 @@
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.sessions) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.foodAllergy) + '</td>' +
-            '<td class="px-3 py-2.5 text-gray-800">' + escapeHtml(item.regFeeStatus) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-800">' + escapeHtml(feeStatusLabel(item.regFeeStatus)) + '</td>' +
+            '<td class="px-3 py-2.5">' + slipCellHtml(item) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferDate) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferTime) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferLast4) + '</td>' +
@@ -1350,9 +1523,7 @@
             msgEl.textContent = data.message || "ดึงข้อมูลไม่สำเร็จ";
             return;
           }
-          recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
-          updateStaffBadgeCount(recordsCache.length);
-          renderStaffTable();
+          applyStaffData(data);
           msgEl.textContent = "อัปเดตข้อมูลล่าสุดแล้ว (" + recordsCache.length + " รายการ)";
         } catch (err) {
           msgEl.textContent = "ติดต่อเซิร์ฟเวอร์ไม่ได้ กรุณาลองใหม่อีกครั้ง";
@@ -1368,6 +1539,7 @@
 
         const headers = [
           "ลำดับ",
+          "รหัสอ้างอิง",
           "ชื่อ-นามสกุล",
           "รุ่น/สถานะ",
           "โทรศัพท์",
@@ -1375,6 +1547,7 @@
           "ช่วงเวลา",
           "อาหารที่แพ้",
           "สถานะโอน",
+          "ตรวจสลิป",
           "วันที่โอน",
           "เวลาที่โอน",
           "เลข 4 ตัวท้ายบัญชี",
@@ -1386,13 +1559,15 @@
         list.forEach((row, idx) => {
           const cells = [
             idx + 1,
+            row.ref ? "'" + row.ref : "",
             row.fullName,
             row.cohort,
             "'" + row.phone,
             row.lineId,
             row.sessions,
             row.foodAllergy,
-            row.regFeeStatus,
+            feeStatusLabel(row.regFeeStatus),
+            verifySupported ? slipStatusText(row) : "",
             row.transferDate,
             row.transferTime,
             "'" + row.transferLast4,
@@ -1444,12 +1619,10 @@
             isStaffUnlocked = true;
             staffPin = entered;
             resetStaffIdle();
-            recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
+            applyStaffData(data);
             $("pinModal").classList.add("hidden");
             $("registrationView").classList.add("hidden");
             $("staffView").classList.remove("hidden");
-            updateStaffBadgeCount(recordsCache.length);
-            renderStaffTable();
             $("staffSyncMessage").textContent = "อัปเดตข้อมูลล่าสุดแล้ว (" + recordsCache.length + " รายการ)";
             window.scrollTo({ top: 0, behavior: "smooth" });
           } else {
@@ -1474,6 +1647,8 @@
         updateFeeSummary();
         updatePaymentGuidance();
         syncStep2EveningState();
+        syncItemSection();
+        if (isRegistrationClosed()) showClosedState();
 
         $("btnCloseNotice").addEventListener("click", hideNotice);
         $("noticeModal").addEventListener("click", (e) => {
@@ -1486,10 +1661,9 @@
           goToStep(2);
         });
         $("tabBtn3").addEventListener("click", () => {
-          if (currentStep === 1 && !validateStep1()) return;
-          if (currentStep === 2 && !validateStep2()) return;
-          updateFeeSummary();
-          updatePreReviewBox();
+          if (currentStep === 3) return;
+          if (!validateStep1()) { goToStep(1); return; }
+          if (!validateStep2()) { goToStep(2); return; }
           goToStep(3);
         });
 
@@ -1520,7 +1694,12 @@
         });
         $("mealDonationAmount").addEventListener("input", updateFeeSummary);
         document.querySelectorAll('input[name="itemDonation"]').forEach((radio) => {
-          radio.addEventListener("change", updatePreReviewBox);
+          radio.addEventListener("change", () => { syncItemSection(); updatePreReviewBox(); });
+        });
+        $("btnAddItem").addEventListener("click", addItemRow);
+        $("staffTableBody").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-verify-ref]");
+          if (btn) toggleSlipVerified(btn);
         });
 
         $("slipFile").addEventListener("change", (e) => {
@@ -1599,6 +1778,11 @@
 
         $("btnSubmitForm").addEventListener("click", async function () {
           const errEl = $("step3Error");
+          if (isRegistrationClosed()) {
+            showClosedState();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            return;
+          }
           if (!validateStep1()) {
             goToStep(1);
             return;
@@ -1606,6 +1790,14 @@
           if (!validateStep2()) {
             goToStep(2);
             return;
+          }
+          if (isDonatingItems()) {
+            const items = getItemRows();
+            if (!items.length || items.some((it) => !it.name || !it.qty)) {
+              errEl.textContent = "กรุณาระบุสิ่งของที่จะบริจาคและจำนวนให้ครบทุกรายการครับ";
+              errEl.classList.remove("hidden");
+              return;
+            }
           }
           if (!$("pdpaConsent").checked) {
             errEl.textContent = "กรุณาเลือกยินยอมการคุ้มครองข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียนครับ";
