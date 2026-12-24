@@ -681,6 +681,44 @@
         </div>
       </div>
 
+      <!-- Reports by purpose -->
+      <div class="bg-forest-soft border border-emerald-200 rounded-2xl p-4 space-y-2.5">
+        <label for="reportSelect" class="block font-display font-bold text-sm sm:text-base text-forest-dark">พิมพ์รายงาน</label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <select id="reportSelect" aria-describedby="reportNote"
+            class="w-full sm:flex-1 min-w-0 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
+            <option value="">-- เลือกรายงาน --</option>
+            <optgroup label="ทีมงาน">
+              <option value="overview" data-note="สำหรับประชุมทีมงาน">ภาพรวมงาน</option>
+              <option value="follow" data-note="สลิปขาด รายการซ้ำ ข้อมูลไม่ตรงกัน">รายชื่อที่ต้องติดตาม</option>
+              <option value="sign" data-note="แยกหน้าเช้า บ่าย เย็น">ใบเซ็นชื่อหน้างาน</option>
+              <option value="finance" data-note="สำหรับเหรัญญิก">การเงินและการตรวจสลิป</option>
+            </optgroup>
+            <optgroup label="แต่ละฝ่าย">
+              <option value="morning" data-note="สำหรับฝ่ายช่วงเช้า มีชื่อและยอดบริจาค">ถวายภัตตาหาร</option>
+              <option value="elder" data-note="สำหรับฝ่ายช่วงบ่าย มีชื่อและเบอร์">กิจกรรมผู้สูงอายุ</option>
+              <option value="receive" data-note="สำหรับทีมรับของ มีชื่อและเบอร์">เช็กรับสิ่งของ</option>
+              <option value="thanks" data-note="สำหรับกล่าวขอบคุณ ไม่แสดงยอดเงิน">รายชื่อผู้ร่วมบริจาค</option>
+            </optgroup>
+            <optgroup label="ส่งให้ภายนอก">
+              <option value="dinner" data-note="สำหรับส่งร้าน ไม่มีชื่อผู้แจ้ง">อาหารงานเย็น</option>
+              <option value="centre" data-note="สำหรับศูนย์ฯ วาสนะเวศม์ ไม่มีชื่อผู้บริจาค">สิ่งของบริจาค</option>
+            </optgroup>
+          </select>
+          <div class="flex gap-2.5">
+            <button type="button" id="btnReportPreview" disabled
+              class="btn-action flex-1 sm:flex-none bg-white border border-forest-dark text-forest-dark font-display font-bold text-sm px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+              ดูก่อน
+            </button>
+            <button type="button" id="btnReportQuickPrint" disabled
+              class="btn-action flex-1 sm:flex-none bg-reunion-gold text-gray-900 font-display font-bold text-sm px-4 py-3 rounded-xl cursor-pointer whitespace-nowrap disabled:opacity-50 disabled:cursor-not-allowed">
+              พิมพ์ / บันทึก PDF
+            </button>
+          </div>
+        </div>
+        <p id="reportNote" class="text-xs sm:text-sm text-gray-700" aria-live="polite">มี 10 รายงาน เลือกแล้วกดพิมพ์ได้เลย</p>
+      </div>
+
       <!-- Read-only Connection Status Banner -->
       <div class="bg-[#f8faf9] border border-[#d9e2dc] rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <span class="font-display font-bold text-xs sm:text-sm text-gray-800">สถานะการเชื่อมต่อ Google Sheets</span>
@@ -752,53 +790,6 @@
           <summary id="itemsSummary" class="px-4 py-3.5 font-display font-bold text-sm text-forest-dark cursor-pointer">สิ่งของบริจาค</summary>
           <div id="itemsList" class="px-4 pb-4 text-xs sm:text-sm text-gray-800"></div>
         </details>
-      </div>
-
-      <!-- Reports by purpose -->
-      <div class="space-y-2.5">
-        <div class="font-display font-bold text-sm sm:text-base text-gray-900">เอกสารสรุป พร้อมพิมพ์หรือบันทึก PDF</div>
-        <div id="reportButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-          <button type="button" data-report="overview" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">ภาพรวมงาน</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับประชุมทีมงาน</span>
-          </button>
-          <button type="button" data-report="sign" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">ใบเซ็นชื่อหน้างาน</span>
-            <span class="block text-xs sm:text-sm text-gray-600">แยกหน้าเช้า บ่าย เย็น</span>
-          </button>
-          <button type="button" data-report="dinner" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">อาหารงานเย็น</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับส่งร้าน ไม่มีชื่อผู้แจ้ง</span>
-          </button>
-          <button type="button" data-report="finance" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">การเงินและการตรวจสลิป</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับเหรัญญิก</span>
-          </button>
-          <button type="button" data-report="centre" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">สิ่งของบริจาค</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับศูนย์ฯ วาสนะเวศม์ ไม่มีชื่อผู้บริจาค</span>
-          </button>
-          <button type="button" data-report="receive" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">เช็กรับสิ่งของ</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับทีมรับของ มีชื่อและเบอร์</span>
-          </button>
-          <button type="button" data-report="follow" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">รายชื่อที่ต้องติดตาม</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สลิปขาด รายการซ้ำ ข้อมูลไม่ตรงกัน</span>
-          </button>
-          <button type="button" data-report="morning" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">ถวายภัตตาหาร</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับฝ่ายช่วงเช้า มีชื่อและยอดบริจาค</span>
-          </button>
-          <button type="button" data-report="elder" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">กิจกรรมผู้สูงอายุ</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับฝ่ายช่วงบ่าย มีชื่อและเบอร์</span>
-          </button>
-          <button type="button" data-report="thanks" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
-            <span class="block font-display font-bold text-sm text-forest-dark">รายชื่อผู้ร่วมบริจาค</span>
-            <span class="block text-xs sm:text-sm text-gray-600">สำหรับกล่าวขอบคุณ ไม่แสดงยอดเงิน</span>
-          </button>
-        </div>
       </div>
 
       <!-- Quick filters -->
@@ -1029,6 +1020,8 @@
         recordsCache = [];
         staffFilter = "all";
         closeReport();
+        $("reportSelect").value = "";
+        syncReportPicker();
         $("staffSearch").value = "";
         renderStaffTable(); // clear personal data from the page
         updateStaffBadgeCount(0);
@@ -1739,6 +1732,14 @@
         }]
       };
 
+      function syncReportPicker() {
+        const sel = $("reportSelect");
+        const opt = sel.options[sel.selectedIndex];
+        $("btnReportPreview").disabled = !sel.value;
+        $("btnReportQuickPrint").disabled = !sel.value;
+        $("reportNote").textContent = sel.value ? opt.getAttribute("data-note") : "มี 10 รายงาน เลือกแล้วกดพิมพ์ได้เลย";
+      }
+
       const PAGE_TITLE = document.title;
       let reportScroll = 0;
       function openReport(key) {
@@ -2135,9 +2136,11 @@
           renderStaffTable();
           $("staffFilters").querySelector('[data-staff-filter="' + staffFilter + '"]').focus();
         });
-        $("reportButtons").addEventListener("click", (e) => {
-          const btn = e.target.closest("[data-report]");
-          if (btn) openReport(btn.getAttribute("data-report"));
+        $("reportSelect").addEventListener("change", syncReportPicker);
+        $("btnReportPreview").addEventListener("click", () => openReport($("reportSelect").value));
+        $("btnReportQuickPrint").addEventListener("click", () => {
+          openReport($("reportSelect").value);
+          if (document.body.classList.contains("report-open")) window.print();
         });
         $("btnReportBack").addEventListener("click", closeReport);
         $("btnReportPrint").addEventListener("click", () => window.print());
