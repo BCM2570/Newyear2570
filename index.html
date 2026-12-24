@@ -668,6 +668,7 @@
         <div class="bg-forest-soft border border-forest-dark rounded-2xl p-4 text-center">
           <div id="statVerifiedSum" class="font-display text-2xl font-extrabold text-forest-dark">0</div>
           <div class="text-xs text-gray-600 mt-0.5">ยอดที่ตรวจสลิปแล้ว (บาท)</div>
+          <div id="statPending" class="text-xs font-semibold text-amber-900 mt-1"></div>
         </div>
       </div>
 
@@ -695,13 +696,36 @@
         </div>
       </div>
 
+      <!-- Summaries to act on -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-start">
+        <details class="border border-[#d9e2dc] rounded-2xl bg-white">
+          <summary id="dinnerSummary" class="px-4 py-3.5 font-display font-bold text-sm text-forest-dark cursor-pointer">อาหารงานเย็น</summary>
+          <div class="px-4 pb-4 space-y-3">
+            <div id="dinnerList" class="text-xs sm:text-sm text-gray-800"></div>
+            <button type="button" id="btnCopyDinner"
+              class="btn-action bg-gray-100 hover:bg-gray-200 text-gray-800 font-display font-semibold text-xs sm:text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+              คัดลอกส่งร้าน (ไม่มีชื่อ)
+            </button>
+          </div>
+        </details>
+        <details class="border border-[#d9e2dc] rounded-2xl bg-white">
+          <summary id="itemsSummary" class="px-4 py-3.5 font-display font-bold text-sm text-forest-dark cursor-pointer">สิ่งของบริจาค</summary>
+          <div id="itemsList" class="px-4 pb-4 text-xs sm:text-sm text-gray-800"></div>
+        </details>
+      </div>
+
+      <!-- Quick filters -->
+      <div id="staffFilters" class="flex flex-wrap gap-2" role="group" aria-label="กรองรายชื่อ"></div>
+
       <!-- Live Filter Input -->
       <div>
         <input type="text" id="staffSearch" placeholder="ค้นหา/กรองรายชื่อ เบอร์โทร ไอดีไลน์ รุ่น หรืออาหาร..."
           class="w-full rounded-xl border border-gray-300 px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
       </div>
 
-      <!-- 14-Column Registrations Table (with sticky Name column for mobile) -->
+      <div id="staffShown" class="text-xs sm:text-sm text-gray-600" aria-live="polite"></div>
+
+      <!-- 15-Column Registrations Table (with sticky Name column for mobile) -->
       <div class="overflow-x-auto border border-[#d9e2dc] rounded-2xl">
         <table class="w-full text-left border-collapse text-xs sm:text-sm min-w-[1300px]">
           <thead class="bg-forest-dark text-white">
@@ -720,11 +744,12 @@
               <th class="px-3 py-3 font-display font-semibold">เลข 4 ตัวท้าย</th>
               <th class="px-3 py-3 font-display font-semibold">ยอดบริจาค</th>
               <th class="px-3 py-3 font-display font-semibold">บริจาคสิ่งของ</th>
+              <th class="px-3 py-3 font-display font-semibold">ลงทะเบียนเมื่อ</th>
             </tr>
           </thead>
           <tbody id="staffTableBody" class="divide-y divide-gray-200 bg-white">
             <tr>
-              <td colspan="14" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td>
+              <td colspan="15" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td>
             </tr>
           </tbody>
         </table>
@@ -906,6 +931,9 @@
         isStaffUnlocked = false;
         staffPin = "";
         recordsCache = [];
+        staffFilter = "all";
+        $("staffSearch").value = "";
+        renderStaffTable(); // clear personal data from the page
         updateStaffBadgeCount(0);
         $("staffView").classList.add("hidden");
         $("registrationView").classList.remove("hidden");
@@ -1333,6 +1361,7 @@
           mealDonation: Number(String(r.mealDonation || "0").replace(/[^0-9.-]/g, "")) || 0,
           itemDonation: String(r.itemDonation || "").trim(),
           ref: String(r.ref || "").trim(),
+          registeredAt: formatRegisteredAt(r.timestamp),
           slipVerified: r.slipVerified === true,
           slipUrl: r.slipUrl === undefined ? null : String(r.slipUrl).trim()
         };
@@ -1356,6 +1385,116 @@
         return true;
       }
 
+      function formatRegisteredAt(value) {
+        const d = value ? new Date(value) : null;
+        if (!d || isNaN(d.getTime())) return "-";
+        return d.toLocaleString("th-TH", { dateStyle: "short", timeStyle: "short", timeZone: "Asia/Bangkok" });
+      }
+
+      function isEveningRow(item) {
+        return item.sessions.indexOf("17.00-21.30") !== -1;
+      }
+      function isPendingSlip(item) {
+        return claimedTotal(item) > 0 && !item.slipVerified;
+      }
+      function hasSlipLink(item) {
+        return /^https:\/\/(drive|docs)\.google\.com\//.test(item.slipUrl || "");
+      }
+      function isDonorRow(item) {
+        return item.itemDonation !== "" && item.itemDonation.indexOf("ไม่ร่วมบริจาค") !== 0;
+      }
+
+      let staffFilter = "all";
+      const STAFF_FILTERS = [
+        ["all", "ทั้งหมด", () => true],
+        ["pending", "ยังไม่ตรวจสลิป", isPendingSlip],
+        ["noslip", "ไม่ได้แนบสลิป", (it) => isPendingSlip(it) && it.slipUrl !== null && !hasSlipLink(it)],
+        ["evening", "มางานเย็น", isEveningRow],
+        ["food", "แพ้อาหาร / อาหารพิเศษ", (it) => hasFoodNote(it.foodAllergy)],
+        ["items", "บริจาคสิ่งของ", isDonorRow]
+      ];
+
+      function renderStaffFilters() {
+        $("staffFilters").innerHTML = STAFF_FILTERS.map(([key, label, test]) => {
+          const on = key === staffFilter;
+          return '<button type="button" data-staff-filter="' + key + '" aria-pressed="' + on + '" class="px-3.5 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold cursor-pointer ' +
+            (on ? "bg-forest-dark border-forest-dark text-white" : "bg-white border-[#d9e2dc] text-gray-800") + '">' +
+            label + " " + recordsCache.filter(test).length.toLocaleString("th-TH") + '</button>';
+        }).join("");
+      }
+
+      function sessionShortHtml(item) {
+        const parts = [["09.00-12.00", "เช้า"], ["13.30-15.00", "บ่าย"], ["17.00-21.30", "เย็น"]]
+          .filter((p) => item.sessions.indexOf(p[0]) !== -1).map((p) => p[1]);
+        return parts.length ? '<span class="whitespace-nowrap">' + parts.join(" • ") + '</span>' : escapeHtml(item.sessions || "-");
+      }
+
+      function phoneHtml(phone) {
+        if (!isValidPhone(phone)) return escapeHtml(phone);
+        return '<a href="tel:' + normalizePhoneDigits(phone) + '" class="inline-block py-1.5 whitespace-nowrap text-forest-dark underline">' + escapeHtml(phone) + '</a>';
+      }
+
+      function renderDinner() {
+        const evening = recordsCache.filter(isEveningRow);
+        const special = evening.filter((it) => hasFoodNote(it.foodAllergy));
+        $("dinnerSummary").textContent = "อาหารงานเย็น: " + evening.length + " คน • อาหารพิเศษ " + special.length + " คน";
+        $("dinnerList").innerHTML = special.length
+          ? '<ul class="divide-y divide-gray-200">' + special.map((it) =>
+              '<li class="py-2"><strong>' + escapeHtml(it.foodAllergy) + '</strong> <span class="text-gray-600">' + escapeHtml(it.fullName) + '</span></li>').join("") + '</ul>'
+          : "ยังไม่มีผู้แจ้งแพ้อาหารหรืออาหารพิเศษ";
+      }
+
+      function getDinnerText() {
+        const evening = recordsCache.filter(isEveningRow);
+        const special = evening.filter((it) => hasFoodNote(it.foodAllergy));
+        return ["งานเย็น วันเสาร์ที่ 23 มกราคม 2570", "ผู้ลงทะเบียน " + evening.length + " คน", "แพ้อาหาร / อาหารพิเศษ " + special.length + " คน"]
+          .concat(special.map((it, i) => (i + 1) + ") " + it.foodAllergy)).join("\n");
+      }
+
+      // The centre's 13 needs. Words decide where a donated item is listed; the rest go under "อื่น ๆ"
+      const CENTRE_NEEDS = [
+        ["พัดลม", /พัดลม/],
+        ["กล้องวงจรปิด", /กล้อง|วงจรปิด|cctv/i],
+        ["ไม้กวาด", /ไม้กวาด/],
+        ["น้ำยาถูพื้น น้ำยาล้างห้องน้ำ ไม้ถูพื้น", /ถูพื้น|ล้างห้องน้ำ|ม็อบ/],
+        ["สบู่ ยาสีฟัน แชมพู ผงซักฟอก", /สบู่|สีฟัน|แชมพู|ซักฟอก|ซักผ้า/],
+        ["เครื่องปรุงอาหาร", /เครื่องปรุง|น้ำมันพืช|น้ำปลา|ซอส|ซีอิ๊ว|น้ำตาล/],
+        ["ขนม นมกล่อง น้ำผลไม้", /ขนม|นม|น้ำผลไม้/],
+        ["เก้าอี้พลาสติกอาบน้ำ", /เก้าอี้/],
+        ["หลอดไฟ LED", /หลอด|led|นีออน/i],
+        ["อุปกรณ์ศิลปะ", /ศิลปะ|ดินน้ำมัน|ดินญี่ปุ่น|ปูนพลาสเตอร์|สีน้ำ|สีไม้|ดินสอ|กระดาษวาด/],
+        ["เสื้อผู้สูงอายุ", /เสื้อ/],
+        ["ชุดชั้นใน", /ชั้นใน|เสื้อใน|กางเกงใน/],
+        ["ยาสามัญประจำบ้าน", /ยาสามัญ|ยาลม|ยาดม|ยาหม่อง|ยาแก้|เชื้อรา|พารา/]
+      ];
+
+      function needIndex(text) {
+        if (CENTRE_NEEDS[11][1].test(text)) return 11; // underwear before "เสื้อ"
+        return CENTRE_NEEDS.findIndex((n) => n[1].test(text));
+      }
+
+      function renderItems() {
+        const donors = recordsCache.filter(isDonorRow);
+        const groups = CENTRE_NEEDS.map(() => []);
+        const other = [];
+        donors.forEach((it) => {
+          const how = it.itemDonation.indexOf("จัดส่ง") === 0 ? "ส่งล่วงหน้า" : "นำมาเอง";
+          const at = it.itemDonation.indexOf("รายการ: ");
+          const list = at === -1 ? ["ไม่ได้ระบุรายการ"] : it.itemDonation.slice(at + 8).split(", ");
+          list.forEach((text) => {
+            const i = needIndex(text);
+            (i === -1 ? other : groups[i]).push('<li><strong>' + escapeHtml(text) + '</strong> <span class="text-gray-600">' + escapeHtml(it.fullName) + " • " + how + '</span></li>');
+          });
+        });
+        const covered = groups.filter((g) => g.length).length;
+        $("itemsSummary").textContent = "สิ่งของบริจาค: " + donors.length + " คน • มีผู้แจ้งแล้ว " + covered + " จาก 13 รายการ";
+        const block = (title, rows) => '<div class="py-2"><div>' + title + '</div>' +
+          (rows.length ? '<ul class="pl-4 space-y-1 mt-1">' + rows.join("") + '</ul>' : '<div class="pl-4 text-amber-900">ยังไม่มีผู้แจ้ง</div>') + '</div>';
+        $("itemsList").innerHTML = '<div class="divide-y divide-gray-200">' +
+          CENTRE_NEEDS.map((n, i) => block((i + 1) + ". " + n[0], groups[i])).join("") +
+          (other.length ? block("อื่น ๆ", other) : "") + '</div>';
+      }
+
       // Money this person said they transferred
       function claimedFee(item) {
         const evening = item.sessions.indexOf("17.00-21.30") !== -1;
@@ -1375,7 +1514,7 @@
         const total = claimedTotal(item);
         if (total <= 0) return "";
         let link = "";
-        if (/^https:\/\/(drive|docs)\.google\.com\//.test(item.slipUrl || "")) {
+        if (hasSlipLink(item)) {
           link = '<a href="' + escapeHtml(item.slipUrl) + '" target="_blank" rel="noopener noreferrer" class="inline-block py-1.5 font-semibold text-forest-dark underline">เปิดสลิป</a>';
         } else if (item.slipUrl !== null) {
           link = '<span class="inline-block py-1.5 text-gray-600">' + (item.slipUrl ? "แนบสลิปไม่สำเร็จ" : "ไม่ได้แนบสลิป") + '</span>';
@@ -1424,7 +1563,9 @@
 
       function renderStaffTable() {
         const q = ($("staffSearch").value || "").trim().toLowerCase();
+        const inFilter = STAFF_FILTERS.find((f) => f[0] === staffFilter)[2];
         const filtered = recordsCache.filter((row) => {
+          if (!inFilter(row)) return false;
           if (!q) return true;
           return [
             row.fullName,
@@ -1452,20 +1593,29 @@
           if (nKey) nameCounts[nKey] = (nameCounts[nKey] || 0) + 1;
         });
 
-        $("statTotalCount").textContent = filtered.length.toLocaleString("th-TH");
+        // Totals always cover everyone; search and filters only change the table
+        renderStaffFilters();
+        renderDinner();
+        renderItems();
+        $("staffShown").textContent = "แสดง " + filtered.length + " จาก " + recordsCache.length + " รายการ";
+        const pending = recordsCache.filter(isPendingSlip);
+        $("statPending").textContent = !verifySupported ? "" : pending.length
+          ? "ยังไม่ตรวจ " + pending.length + " คน • " + pending.reduce((sum, it) => sum + claimedTotal(it), 0).toLocaleString("th-TH") + " บาท"
+          : "ไม่มีรายการค้างตรวจ";
+        $("statTotalCount").textContent = recordsCache.length.toLocaleString("th-TH");
 
-        const regSum = filtered.reduce((sum, item) => sum + claimedFee(item), 0);
-        const verifiedSum = filtered.reduce((sum, item) => sum + (item.slipVerified ? claimedTotal(item) : 0), 0);
+        const regSum = recordsCache.reduce((sum, item) => sum + claimedFee(item), 0);
+        const verifiedSum = recordsCache.reduce((sum, item) => sum + (item.slipVerified ? claimedTotal(item) : 0), 0);
         $("statVerifiedSum").textContent = verifySupported ? verifiedSum.toLocaleString("th-TH") : "-";
 
-        const donationSum = filtered.reduce((sum, item) => sum + (Number(item.mealDonation) || 0), 0);
+        const donationSum = recordsCache.reduce((sum, item) => sum + (Number(item.mealDonation) || 0), 0);
 
         $("statRegSum").textContent = regSum.toLocaleString("th-TH");
         $("statDonationSum").textContent = donationSum.toLocaleString("th-TH");
 
         // Session & food allergy sub-stats
         let s1 = 0, s2 = 0, s3 = 0, foodCount = 0;
-        filtered.forEach((item) => {
+        recordsCache.forEach((item) => {
           const sess = String(item.sessions || "");
           if (sess.indexOf("09.00-12.00") !== -1) s1 += 1;
           if (sess.indexOf("13.30-15.00") !== -1) s2 += 1;
@@ -1479,7 +1629,7 @@
 
         const tbody = $("staffTableBody");
         if (filtered.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="14" class="px-4 py-6 text-center text-gray-500">ไม่พบข้อมูลผู้ลงทะเบียน</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="15" class="px-4 py-6 text-center text-gray-500">' + (recordsCache.length ? 'ไม่มีรายการที่ตรงกับตัวกรอง' : 'ไม่พบข้อมูลผู้ลงทะเบียน') + '</td></tr>';
           return;
         }
 
@@ -1508,9 +1658,9 @@
             '<td class="sticky left-0 z-10 ' + stickyBg + ' px-3 py-2.5 font-semibold text-gray-900 shadow-[2px_0_5px_-2px_rgba(0,0,0,0.08)]">' + escapeHtml(item.fullName) + dupBadge + (item.ref ? '<div class="text-[11px] font-normal text-gray-500">รหัส ' + escapeHtml(item.ref) + '</div>' : '') + '</td>' +
             '<td class="px-3 py-2.5">' + slipInfoHtml(item) + slipCellHtml(item) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.cohort) + '</td>' +
-            '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.phone) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + phoneHtml(item.phone) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.lineId) + '</td>' +
-            '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.sessions) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700">' + sessionShortHtml(item) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.foodAllergy) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-800">' + escapeHtml(feeStatusLabel(item.regFeeStatus)) + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferDate) + '</td>' +
@@ -1518,6 +1668,7 @@
             '<td class="px-3 py-2.5 text-gray-700">' + escapeHtml(item.transferLast4) + '</td>' +
             '<td class="px-3 py-2.5 font-semibold text-forest-dark">' + Number(item.mealDonation || 0).toLocaleString("th-TH") + '</td>' +
             '<td class="px-3 py-2.5 text-gray-700 max-w-xs whitespace-normal">' + escapeHtml(item.itemDonation) + '</td>' +
+            '<td class="px-3 py-2.5 text-gray-700 whitespace-nowrap">' + escapeHtml(item.registeredAt) + '</td>' +
           '</tr>';
         }).join("");
       }
@@ -1566,7 +1717,8 @@
           "เวลาที่โอน",
           "เลข 4 ตัวท้ายบัญชี",
           "ยอดบริจาค",
-          "บริจาคสิ่งของ"
+          "บริจาคสิ่งของ",
+          "ลงทะเบียนเมื่อ"
         ];
 
         const lines = [headers.join(",")];
@@ -1586,7 +1738,8 @@
             row.transferTime,
             "'" + row.transferLast4,
             row.mealDonation,
-            row.itemDonation
+            row.itemDonation,
+            row.registeredAt
           ].map((val) => {
             let t = String(val ?? "");
             if (/^[=+@]/.test(t) || /^-./.test(t)) t = "'" + t;
@@ -1711,6 +1864,14 @@
           radio.addEventListener("change", () => { syncItemSection(); updatePreReviewBox(); });
         });
         $("btnAddItem").addEventListener("click", addItemRow);
+        $("staffFilters").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-staff-filter]");
+          if (!btn) return;
+          staffFilter = btn.getAttribute("data-staff-filter");
+          renderStaffTable();
+          $("staffFilters").querySelector('[data-staff-filter="' + staffFilter + '"]').focus();
+        });
+        $("btnCopyDinner").addEventListener("click", () => copyText(getDinnerText(), "คัดลอกสรุปอาหารงานเย็นแล้วค่ะ"));
         $("staffTableBody").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-verify-ref]");
           if (btn) toggleSlipVerified(btn);
