@@ -93,6 +93,46 @@
     .btn-action:active {
       transform: scale(0.99);
     }
+
+    /* Printable reports */
+    #reportView { display: none; }
+    body.report-open > header, body.report-open > main, body.report-open > footer { display: none; }
+    body.report-open #reportView { display: block; }
+    .rp-bar { position: sticky; top: 0; z-index: 20; background: #14452f; padding: 12px 16px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .rp-bar button { font: 700 15px 'Noto Sans Thai', 'Sarabun', sans-serif; padding: 11px 20px; border-radius: 12px; border: 0; cursor: pointer; background: #fff; color: #14452f; }
+    .rp-bar button.main { background: #d49b27; color: #1a1a1a; }
+    .rp { background: #fff; max-width: 820px; margin: 20px auto; padding: 44px 48px; color: #1f2933; font: 16px/1.55 'Sarabun', 'Noto Sans Thai', sans-serif; overflow-wrap: break-word; }
+    .rp header { display: flex; gap: 16px; align-items: center; padding-bottom: 16px; border-bottom: 3px solid #d49b27; }
+    .rp header svg { width: 52px; height: 52px; flex: none; color: #14452f; }
+    .rp h1 { font-size: 25px; line-height: 1.35; font-weight: 800; color: #14452f; margin: 0; }
+    .rp h2 { font-size: 18px; font-weight: 700; color: #14452f; margin: 26px 0 8px; break-after: avoid; }
+    .rp .sub { font-size: 14.5px; color: #46525c; }
+    .rp .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0 24px; margin-top: 20px; }
+    .rp .facts div { break-inside: avoid; padding: 4px 0; }
+    .rp .facts b { display: block; font: 800 29px/1.3 'Noto Sans Thai', 'Sarabun', sans-serif; color: #14452f; }
+    .rp .facts span { font-size: 14.5px; color: #46525c; }
+    .rp table { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .rp th { text-align: left; font-weight: 700; color: #14452f; border-bottom: 2px solid #14452f; padding: 7px 8px; vertical-align: bottom; }
+    .rp td { border-bottom: 1px solid #cfd8d2; padding: 8px; vertical-align: top; }
+    .rp tr { break-inside: avoid; }
+    .rp .n { text-align: right; white-space: nowrap; }
+    .rp tr.total td { font-weight: 700; border-top: 2px solid #14452f; border-bottom: 0; }
+    .rp .sign td { height: 46px; vertical-align: middle; }
+    .rp .box { display: inline-block; width: 17px; height: 17px; border: 1.5px solid #14452f; border-radius: 3px; }
+    .rp .none { color: #6b5a33; }
+    .rp .note { margin-top: 22px; font-size: 14px; color: #46525c; }
+    .rp .page { padding-top: 10px; }
+    .rp .page + .page { break-before: page; margin-top: 44px; }
+    @media (max-width: 640px) { .rp { margin: 0; padding: 24px 16px; } .rp .scroll { overflow-x: auto; } }
+    @page { size: A4; margin: 14mm; }
+    @media print {
+      body { background: #fff !important; display: block !important; }
+      .rp-bar, #noticeModal, #pinModal { display: none !important; }
+      .rp { margin: 0; padding: 0; max-width: none; font-size: 11.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .rp table { font-size: 11pt; }
+      .rp .scroll { overflow: visible; }
+      .rp .page + .page { margin-top: 0; }
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col bg-reunion-bg text-gray-800 antialiased">
@@ -714,6 +754,53 @@
         </details>
       </div>
 
+      <!-- Reports by purpose -->
+      <div class="space-y-2.5">
+        <div class="font-display font-bold text-sm sm:text-base text-gray-900">เอกสารสรุป พร้อมพิมพ์หรือบันทึก PDF</div>
+        <div id="reportButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" data-report="overview" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">ภาพรวมงาน</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับประชุมทีมงาน</span>
+          </button>
+          <button type="button" data-report="sign" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">ใบเซ็นชื่อหน้างาน</span>
+            <span class="block text-xs sm:text-sm text-gray-600">แยกหน้าเช้า บ่าย เย็น</span>
+          </button>
+          <button type="button" data-report="dinner" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">อาหารงานเย็น</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับส่งร้าน ไม่มีชื่อผู้แจ้ง</span>
+          </button>
+          <button type="button" data-report="finance" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">การเงินและการตรวจสลิป</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับเหรัญญิก</span>
+          </button>
+          <button type="button" data-report="centre" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">สิ่งของบริจาค</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับศูนย์ฯ วาสนะเวศม์ ไม่มีชื่อผู้บริจาค</span>
+          </button>
+          <button type="button" data-report="receive" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">เช็กรับสิ่งของ</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับทีมรับของ มีชื่อและเบอร์</span>
+          </button>
+          <button type="button" data-report="follow" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">รายชื่อที่ต้องติดตาม</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สลิปขาด รายการซ้ำ ข้อมูลไม่ตรงกัน</span>
+          </button>
+          <button type="button" data-report="morning" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">ถวายภัตตาหาร</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับฝ่ายช่วงเช้า มีชื่อและยอดบริจาค</span>
+          </button>
+          <button type="button" data-report="elder" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">กิจกรรมผู้สูงอายุ</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับฝ่ายช่วงบ่าย มีชื่อและเบอร์</span>
+          </button>
+          <button type="button" data-report="thanks" class="btn-action text-left bg-white hover:bg-forest-soft border border-[#d9e2dc] rounded-xl px-4 py-3 cursor-pointer">
+            <span class="block font-display font-bold text-sm text-forest-dark">รายชื่อผู้ร่วมบริจาค</span>
+            <span class="block text-xs sm:text-sm text-gray-600">สำหรับกล่าวขอบคุณ ไม่แสดงยอดเงิน</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Quick filters -->
       <div id="staffFilters" class="flex flex-wrap gap-2" role="group" aria-label="กรองรายชื่อ"></div>
 
@@ -761,6 +848,15 @@
   <footer class="py-6 px-4 text-center text-xs text-gray-500">
     ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา • งานคืนสู่เหย้า ชพจ.มจร. 2570 (วันเสาร์ที่ 23 มกราคม 2570)
   </footer>
+
+  <!-- Printable report -->
+  <div id="reportView">
+    <div class="rp-bar">
+      <button type="button" id="btnReportBack">&lt; กลับหน้าทีมงาน</button>
+      <button type="button" id="btnReportPrint" class="main">พิมพ์ / บันทึก PDF</button>
+    </div>
+    <article class="rp" id="reportSheet"></article>
+  </div>
 
   <!-- Notice Modal -->
   <div id="noticeModal" class="hidden fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
@@ -932,6 +1028,7 @@
         staffPin = "";
         recordsCache = [];
         staffFilter = "all";
+        closeReport();
         $("staffSearch").value = "";
         renderStaffTable(); // clear personal data from the page
         updateStaffBadgeCount(0);
@@ -1405,6 +1502,7 @@
       }
 
       let staffFilter = "all";
+      let staffSyncedAt = null;
       const STAFF_FILTERS = [
         ["all", "ทั้งหมด", () => true],
         ["pending", "ยังไม่ตรวจสลิป", isPendingSlip],
@@ -1473,18 +1571,24 @@
         return CENTRE_NEEDS.findIndex((n) => n[1].test(text));
       }
 
+      // One entry per donated item
+      function getItemEntries() {
+        const out = [];
+        recordsCache.filter(isDonorRow).forEach((it) => {
+          const how = it.itemDonation.indexOf("จัดส่ง") === 0 ? "ส่งล่วงหน้า" : "นำมาเอง";
+          const at = it.itemDonation.indexOf("รายการ: ");
+          const list = at === -1 ? [""] : it.itemDonation.slice(at + 8).split(", ");
+          list.forEach((text) => out.push({ text: text, need: text ? needIndex(text) : -1, how: how, name: it.fullName, phone: it.phone }));
+        });
+        return out;
+      }
+
       function renderItems() {
         const donors = recordsCache.filter(isDonorRow);
         const groups = CENTRE_NEEDS.map(() => []);
         const other = [];
-        donors.forEach((it) => {
-          const how = it.itemDonation.indexOf("จัดส่ง") === 0 ? "ส่งล่วงหน้า" : "นำมาเอง";
-          const at = it.itemDonation.indexOf("รายการ: ");
-          const list = at === -1 ? ["ไม่ได้ระบุรายการ"] : it.itemDonation.slice(at + 8).split(", ");
-          list.forEach((text) => {
-            const i = needIndex(text);
-            (i === -1 ? other : groups[i]).push('<li><strong>' + escapeHtml(text) + '</strong> <span class="text-gray-600">' + escapeHtml(it.fullName) + " • " + how + '</span></li>');
-          });
+        getItemEntries().forEach((en) => {
+          (en.need === -1 ? other : groups[en.need]).push('<li><strong>' + escapeHtml(en.text || "ไม่ได้ระบุรายการ") + '</strong> <span class="text-gray-600">' + escapeHtml(en.name) + " • " + en.how + '</span></li>');
         });
         const covered = groups.filter((g) => g.length).length;
         $("itemsSummary").textContent = "สิ่งของบริจาค: " + donors.length + " คน • มีผู้แจ้งแล้ว " + covered + " จาก 13 รายการ";
@@ -1493,6 +1597,165 @@
         $("itemsList").innerHTML = '<div class="divide-y divide-gray-200">' +
           CENTRE_NEEDS.map((n, i) => block((i + 1) + ". " + n[0], groups[i])).join("") +
           (other.length ? block("อื่น ๆ", other) : "") + '</div>';
+      }
+
+      // ===== Printable reports =====
+      const REPORT_SESSIONS = [
+        ["09.00-12.00", "ช่วงเช้า 09.00-12.00 น.", "ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร."],
+        ["13.30-15.00", "ช่วงบ่าย 13.30-15.00 น.", "กิจกรรมและมอบสิ่งของ ณ ศูนย์ฯ วาสนะเวศม์"],
+        ["17.00-21.30", "ช่วงเย็น 17.00-21.30 น.", "รับประทานอาหาร ณ สวนอาหารภูตะวัน"]
+      ];
+      const num = (n) => Number(n || 0).toLocaleString("th-TH");
+      const sumOf = (rows, fn) => rows.reduce((t, x) => t + fn(x), 0);
+      const inSession = (key) => recordsCache.filter((it) => it.sessions.indexOf(key) !== -1);
+
+      function rpHead(title, sub) {
+        return '<header><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c2.4 3.4 3.8 6.3 3.8 8.8a3.8 3.8 0 0 1-7.6 0c0-2.5 1.4-5.4 3.8-8.8z"/><path d="M5.2 10.5c2.1 0.8 3.6 2.3 4.3 4.6-2.3 0.6-4.5 0-6.1-1.7 0.4-1.1 1-2.1 1.8-2.9z"/><path d="M18.8 10.5c-2.1 0.8-3.6 2.3-4.3 4.6 2.3 0.6 4.5 0 6.1-1.7-0.4-1.1-1-2.1-1.8-2.9z"/><path d="M4.5 19c2.8-1.3 5.2-1.8 7.5-1.8s4.7 0.5 7.5 1.8"/></svg>' +
+          '<div><h1>' + title + '</h1><div class="sub">' + (sub ? sub + '<br>' : '') + 'คืนสู่เหย้า ชพจ.มจร. 2570 • วันเสาร์ที่ 23 มกราคม 2570</div></div></header>';
+      }
+      function rpFacts(list) {
+        return '<div class="facts">' + list.map((f) => '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join("") + '</div>';
+      }
+      // cols: [label, className]; rows: arrays of ready-made HTML
+      function rpTable(cols, rows, opt) {
+        const o = opt || {};
+        if (!rows.length) return '<p class="none">' + (o.empty || "ยังไม่มีข้อมูล") + '</p>';
+        const line = (cells, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '>' + cells.map((c, i) => '<td' + (cols[i][1] ? ' class="' + cols[i][1] + '"' : '') + '>' + c + '</td>').join("") + '</tr>';
+        return '<div class="scroll"><table' + (o.cls ? ' class="' + o.cls + '"' : '') + '><thead><tr>' + cols.map((c) => '<th' + (c[1] ? ' class="' + c[1] + '"' : '') + (c[2] ? ' style="width:' + c[2] + '"' : '') + '>' + c[0] + '</th>').join("") + '</tr></thead><tbody>' +
+          rows.map((x) => line(x)).join("") + (o.total ? line(o.total, "total") : "") + '</tbody></table></div>';
+      }
+      function rpNote(text) {
+        const at = staffSyncedAt ? staffSyncedAt.toLocaleString("th-TH", { dateStyle: "long", timeStyle: "short", timeZone: "Asia/Bangkok" }) : "-";
+        return '<div class="note">' + (text ? text + '<br>' : '') + 'ข้อมูล ณ ' + at + '</div>';
+      }
+
+      const REPORTS = {
+        overview: ["ภาพรวมงาน", () => {
+          const pending = recordsCache.filter(isPendingSlip);
+          const groups = {};
+          recordsCache.forEach((it) => { const k = it.cohort.split(" (")[0] || "ไม่ระบุ"; groups[k] = (groups[k] || 0) + 1; });
+          const covered = new Set(getItemEntries().filter((x) => x.need !== -1).map((x) => x.need));
+          const missing = CENTRE_NEEDS.filter((n, i) => !covered.has(i)).map((n) => n[0]);
+          return rpHead("ภาพรวมงาน", "สำหรับทีมงาน") +
+            rpFacts([[num(recordsCache.length), "ผู้ลงทะเบียน (คน)"], [num(sumOf(recordsCache, claimedTotal)), "ยอดโอนตามที่แจ้ง (บาท)"], [num(sumOf(recordsCache.filter((x) => x.slipVerified), claimedTotal)), "ตรวจสลิปแล้ว (บาท)"], [num(pending.length), "รอตรวจสลิป (คน)"]]) +
+            '<h2>ผู้เข้าร่วมแต่ละช่วง</h2>' + rpTable([["ช่วงเวลา"], ["กิจกรรม"], ["จำนวน (คน)", "n"]], REPORT_SESSIONS.map((x) => [x[1], x[2], num(inSession(x[0]).length)])) +
+            '<h2>ผู้ลงทะเบียนแยกตามสถานะ</h2>' + rpTable([["สถานะ"], ["จำนวน (คน)", "n"]], Object.keys(groups).sort((x, y) => groups[y] - groups[x]).map((k) => [escapeHtml(k), num(groups[k])])) +
+            '<h2>สิ่งของที่ศูนย์ฯ ต้องการแต่ยังไม่มีผู้แจ้ง</h2><p>' + (missing.length ? missing.join(" • ") : "มีผู้แจ้งครบทั้ง 13 รายการแล้ว") + '</p>' + rpNote("");
+        }],
+        sign: ["ใบเซ็นชื่อหน้างาน", () => REPORT_SESSIONS.map((x) => {
+          const rows = inSession(x[0]).sort((p, q) => p.fullName.localeCompare(q.fullName, "th")).map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort), ""]);
+          const count = rows.length;
+          for (let i = 1; i <= 5; i++) rows.push([count + i, "", "", ""]);
+          return '<section class="page">' + rpHead("ใบเซ็นชื่อ " + x[1], x[2] + " • ลงทะเบียน " + num(count) + " คน") + '<h2>รายชื่อผู้เข้าร่วม</h2>' +
+            rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา", "", "36%"], ["รุ่น / สถานะ", "", "27%"], ["ลายเซ็น", "", "30%"]], rows, { cls: "sign" }) + rpNote("แถวว่างท้ายตารางสำหรับผู้ที่มาเพิ่มหน้างาน") + '</section>';
+        }).join("")],
+        dinner: ["อาหารงานเย็น", () => {
+          const evening = recordsCache.filter(isEveningRow);
+          const special = evening.filter((it) => hasFoodNote(it.foodAllergy));
+          return rpHead("ข้อมูลอาหารงานเย็น", "สวนอาหารภูตะวัน • เวลา 17.00-21.30 น.") +
+            rpFacts([[num(evening.length), "ผู้ลงทะเบียน (คน)"], [num(special.length), "แพ้อาหาร / อาหารพิเศษ (คน)"], [num(evening.length - special.length), "อาหารทั่วไป (คน)"]]) +
+            '<h2>แพ้อาหาร / อาหารพิเศษ</h2>' + rpTable([["คนที่", "", "12%"], ["รายละเอียดตามที่แจ้ง"]], special.map((it, i) => [i + 1, escapeHtml(it.foodAllergy)]), { empty: "ยังไม่มีผู้แจ้ง" }) +
+            rpNote("จำนวนอาจเปลี่ยนแปลงจนกว่าจะปิดรับลงทะเบียนวันที่ 15 มกราคม 2570");
+        }],
+        finance: ["การเงินและการตรวจสลิป", () => {
+          const rows = recordsCache.filter((it) => claimedTotal(it) > 0);
+          const ok = rows.filter((it) => it.slipVerified);
+          const table = (list, empty) => rpTable([["ที่"], ["ชื่อ / รหัส"], ["ค่าลงทะเบียน", "n"], ["บริจาค", "n"], ["รวม", "n"], ["วันเวลาที่โอน"], ["เลขท้าย"]],
+            list.map((it, i) => [i + 1, escapeHtml(it.fullName) + '<div class="sub">' + escapeHtml(it.ref) + '</div>', num(claimedFee(it)), num(it.mealDonation), num(claimedTotal(it)), escapeHtml(it.transferDate) + "<br>" + escapeHtml(it.transferTime) + " น.", escapeHtml(it.transferLast4)]),
+            { empty: empty, total: ["", "รวม", num(sumOf(list, claimedFee)), num(sumOf(list, (x) => x.mealDonation)), num(sumOf(list, claimedTotal)), "", ""] });
+          const wait = rows.filter(isPendingSlip);
+          return rpHead("สรุปการเงินและการตรวจสลิป", "เอกสารภายในทีมงาน") +
+            rpFacts([[num(sumOf(rows, claimedTotal)), "ยอดตามที่แจ้ง (บาท)"], [num(sumOf(ok, claimedTotal)), "ตรวจสลิปแล้ว (บาท)"], [num(sumOf(wait, claimedTotal)), "รอตรวจ (บาท)"]]) +
+            '<h2>รอตรวจสลิป ' + num(wait.length) + ' คน</h2>' + table(wait, "ไม่มีรายการค้างตรวจ") +
+            '<h2>ตรวจสลิปแล้ว ' + num(ok.length) + ' คน</h2>' + table(ok, "ยังไม่มีรายการที่ตรวจแล้ว") +
+            rpNote("ยอดทั้งหมดเป็นยอดที่ผู้ลงทะเบียนแจ้ง ควรเทียบกับรายการเดินบัญชีก่อนปิดยอด");
+        }],
+        centre: ["สิ่งของบริจาค", () => {
+          const list = getItemEntries().filter((x) => x.text);
+          const names = (i) => list.filter((x) => x.need === i).map((x) => escapeHtml(x.text)).join("<br>");
+          const rows = CENTRE_NEEDS.map((n, i) => [i + 1, n[0], names(i) || '<span class="none">ยังไม่มีผู้แจ้ง</span>']);
+          if (names(-1)) rows.push(["", "อื่น ๆ", names(-1)]);
+          return rpHead("รายการสิ่งของบริจาค", "มอบแก่ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา") +
+            '<h2>สิ่งของที่มีผู้แจ้งบริจาค</h2>' + rpTable([["ที่", "", "8%"], ["รายการที่ศูนย์ฯ ต้องการ", "", "42%"], ["สิ่งของและจำนวนที่แจ้ง"]], rows) +
+            rpNote("เป็นรายการตามที่ผู้บริจาคแจ้ง จำนวนจริงอาจเปลี่ยนแปลงในวันงาน");
+        }],
+        receive: ["เช็กรับสิ่งของ", () => {
+          const list = getItemEntries();
+          const table = (how) => rpTable([["รับแล้ว", "", "10%"], ["สิ่งของและจำนวน", "", "38%"], ["ผู้บริจาค", "", "30%"], ["โทรศัพท์"]],
+            list.filter((x) => x.how === how).map((x) => ['<span class="box"></span>', escapeHtml(x.text || "ไม่ได้ระบุรายการ"), escapeHtml(x.name), escapeHtml(x.phone)]), { empty: "ยังไม่มีผู้แจ้ง" });
+          return rpHead("ใบเช็กรับสิ่งของบริจาค", "เอกสารภายในทีมงาน") +
+            '<h2>ส่งล่วงหน้า ถึงภายใน 22 มกราคม 2570</h2>' + table("ส่งล่วงหน้า") + '<h2>นำมามอบเองในวันงาน</h2>' + table("นำมาเอง") + rpNote("");
+        }],
+        follow: ["รายชื่อที่ต้องติดตาม", () => {
+          const phones = {}, names = {};
+          const nameKey = (it) => it.fullName.toLowerCase().replace(/\s+/g, " ");
+          recordsCache.forEach((it) => {
+            const p = normalizePhoneDigits(it.phone);
+            if (p) phones[p] = (phones[p] || 0) + 1;
+            if (nameKey(it)) names[nameKey(it)] = (names[nameKey(it)] || 0) + 1;
+          });
+          const slip = STAFF_FILTERS.find((f) => f[0] === "noslip")[2];
+          let nSlip = 0, nDup = 0, nItem = 0;
+          const rows = [];
+          recordsCache.forEach((it) => {
+            const why = [];
+            if (slip(it)) { nSlip += 1; why.push("ยังไม่ได้รับสลิป " + num(claimedTotal(it)) + " บาท"); }
+            const dupName = names[nameKey(it)] > 1, dupPhone = phones[normalizePhoneDigits(it.phone)] > 1;
+            if (dupName || dupPhone) { nDup += 1; why.push(dupName && dupPhone ? "ชื่อและเบอร์ซ้ำ" : dupName ? "ชื่อซ้ำ" : "เบอร์ซ้ำ"); }
+            if (it.itemDonation.indexOf("นำไปมอบด้วยตนเอง") === 0 && it.sessions.indexOf("13.30-15.00") === -1) { nItem += 1; why.push("แจ้งนำของมาเอง แต่ไม่ได้เลือกช่วงบ่าย"); }
+            if (why.length) rows.push([rows.length + 1, escapeHtml(it.fullName) + '<div class="sub">' + escapeHtml(it.ref) + '</div>', escapeHtml(it.phone) + '<div class="sub">ไลน์ ' + escapeHtml(it.lineId || "-") + '</div>', why.join("<br>"), ""]);
+          });
+          return rpHead("รายชื่อที่ต้องติดตาม", "เอกสารภายในทีมงาน") +
+            rpFacts([[num(rows.length), "ต้องติดตามทั้งหมด (คน)"], [num(nSlip), "ยังไม่ได้รับสลิป"], [num(nDup), "ชื่อหรือเบอร์ซ้ำ"], [num(nItem), "ช่วงเวลาไม่ตรงกับการนำของมา"]]) +
+            '<h2>รายชื่อและเรื่องที่ต้องถาม</h2>' + rpTable([["ที่", "", "6%"], ["ชื่อ / รหัส", "", "25%"], ["ติดต่อ", "", "20%"], ["เรื่องที่ต้องติดตาม", "", "29%"], ["ผลการติดตาม"]], rows, { empty: "ไม่มีรายการที่ต้องติดตาม" }) +
+            rpNote("เบอร์ซ้ำอาจเป็นคนเดียวกันที่ลงทะเบียนให้ผู้อื่น ควรสอบถามก่อนลบรายการ");
+        }],
+        morning: ["ถวายภัตตาหาร", () => {
+          const people = inSession("09.00-12.00");
+          const donors = recordsCache.filter((it) => it.mealDonation > 0);
+          return rpHead("ถวายภัตตาหารพระภิกษุสงฆ์", "อาคารหอฉัน ชั้น 2 มจร. • เวลา 09.00-12.00 น. • เอกสารภายในทีมงาน") +
+            rpFacts([[num(people.length), "ผู้เข้าร่วมช่วงเช้า (คน)"], [num(donors.length), "ผู้บริจาคภัตตาหาร (คน)"], [num(sumOf(donors, (x) => x.mealDonation)), "ยอดบริจาคตามที่แจ้ง (บาท)"], [num(sumOf(donors.filter((x) => x.slipVerified), (x) => x.mealDonation)), "ตรวจสลิปแล้ว (บาท)"]]) +
+            '<h2>ผู้บริจาคภัตตาหาร</h2>' + rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา"], ["รุ่น / สถานะ"], ["บริจาค (บาท)", "n"], ["ตรวจสลิป"]],
+              donors.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort), num(it.mealDonation), slipStatusText(it)]),
+              { empty: "ยังไม่มีผู้บริจาค", total: ["", "รวม", "", num(sumOf(donors, (x) => x.mealDonation)), ""] }) +
+            '<h2>ผู้เข้าร่วมช่วงเช้า</h2>' + rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา", "", "45%"], ["รุ่น / สถานะ"]], people.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort)])) + rpNote("");
+        }],
+        elder: ["กิจกรรมผู้สูงอายุ", () => {
+          const people = inSession("13.30-15.00");
+          const own = (it) => it.itemDonation.indexOf("นำไปมอบด้วยตนเอง") === 0;
+          const items = (it) => own(it) ? escapeHtml(it.itemDonation.split("รายการ: ")[1] || "ไม่ได้ระบุรายการ") : "-";
+          return rpHead("กิจกรรมผู้สูงอายุ", "ศูนย์ฯ วาสนะเวศม์ อ.นครหลวง • เวลา 13.30-15.00 น. • เอกสารภายในทีมงาน") +
+            rpFacts([[num(people.length), "ผู้เข้าร่วมช่วงบ่าย (คน)"], [num(people.filter(own).length), "นำสิ่งของมาเอง (คน)"]]) +
+            '<h2>รายชื่อและการแบ่งงาน</h2>' + rpTable([["ที่", "", "6%"], ["ชื่อ / รุ่น", "", "28%"], ["โทรศัพท์", "", "17%"], ["สิ่งของที่นำมา", "", "27%"], ["หน้าที่"]],
+              people.map((it, i) => [i + 1, escapeHtml(it.fullName) + '<div class="sub">' + escapeHtml(it.cohort) + '</div>', escapeHtml(it.phone), items(it), ""])) + rpNote("");
+        }],
+        thanks: ["รายชื่อผู้ร่วมบริจาค", () => {
+          const cols = [["ที่", "", "8%"], ["ชื่อ-นามสกุล / ฉายา", "", "47%"], ["รุ่น / สถานะ"]];
+          const list = (rows) => rpTable(cols, rows.slice().sort((x, y) => x.fullName.localeCompare(y.fullName, "th")).map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort)]), { empty: "ยังไม่มีผู้แจ้ง" });
+          return rpHead("รายชื่อผู้ร่วมบริจาค", "สำหรับกล่าวขอบคุณ เรียงตามตัวอักษร") +
+            '<h2>ร่วมบริจาคถวายภัตตาหาร</h2>' + list(recordsCache.filter((it) => it.mealDonation > 0)) +
+            '<h2>ร่วมบริจาคสิ่งของแก่ผู้สูงอายุ</h2>' + list(recordsCache.filter(isDonorRow)) +
+            rpNote("ควรถามความสมัครใจของผู้บริจาคก่อนประกาศชื่อหรือเผยแพร่ และตรวจว่าได้รับเงินหรือสิ่งของแล้ว");
+        }]
+      };
+
+      const PAGE_TITLE = document.title;
+      let reportScroll = 0;
+      function openReport(key) {
+        const rep = REPORTS[key];
+        if (!rep || !isStaffUnlocked) return;
+        reportScroll = window.scrollY;
+        $("reportSheet").innerHTML = rep[1]();
+        document.title = rep[0] + " - คืนสู่เหย้า 2570"; // becomes the PDF file name
+        document.body.classList.add("report-open");
+        window.scrollTo(0, 0);
+      }
+      function closeReport() {
+        if (!document.body.classList.contains("report-open")) return;
+        document.body.classList.remove("report-open");
+        $("reportSheet").innerHTML = "";
+        document.title = PAGE_TITLE;
+        window.scrollTo(0, reportScroll);
       }
 
       // Money this person said they transferred
@@ -1532,6 +1795,7 @@
       }
 
       function applyStaffData(data) {
+        staffSyncedAt = new Date();
         verifySupported = data.verifySupported === true;
         $("verifySetupNote").classList.toggle("hidden", verifySupported);
         recordsCache = (Array.isArray(data.rows) ? data.rows : []).map(normalizeRow);
@@ -1871,6 +2135,12 @@
           renderStaffTable();
           $("staffFilters").querySelector('[data-staff-filter="' + staffFilter + '"]').focus();
         });
+        $("reportButtons").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-report]");
+          if (btn) openReport(btn.getAttribute("data-report"));
+        });
+        $("btnReportBack").addEventListener("click", closeReport);
+        $("btnReportPrint").addEventListener("click", () => window.print());
         $("btnCopyDinner").addEventListener("click", () => copyText(getDinnerText(), "คัดลอกสรุปอาหารงานเย็นแล้วค่ะ"));
         $("staffTableBody").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-verify-ref]");
