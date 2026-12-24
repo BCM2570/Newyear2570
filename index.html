@@ -130,6 +130,9 @@
     .plan-place { font-weight: 700; color: #1f3d2f; }
     .plan-dress { font-weight: 600; color: var(--c); }
     .plan-fee { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
+    .hd-sub { line-height: 1.5; }
+    @media (max-width: 385px) { .hd-mark { display: none !important; } .hd-sub.text-xs { font-size: calc(11.5px * var(--k, 1)) !important; } #btnOpenStaff { padding: 7px 10px; } }
+    .hd-sub span { display: inline-block; } /* breaks between the two names, not inside one */
     .ss-grid { display: grid; gap: 12px; }
     /* Tablets and computers */
     @media (min-width: 640px) {
@@ -282,7 +285,7 @@
     <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3 min-w-0">
         <!-- Inline SVG emblem -->
-        <div class="w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
+        <div class="hd-mark w-10 h-10 rounded-full bg-white/15 border border-white/30 flex items-center justify-center shrink-0">
           <svg class="w-5 h-5 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 3c2.4 3.4 3.8 6.3 3.8 8.8a3.8 3.8 0 0 1-7.6 0c0-2.5 1.4-5.4 3.8-8.8z" />
             <path d="M5.2 10.5c2.1 0.8 3.6 2.3 4.3 4.6-2.3 0.6-4.5 0-6.1-1.7 0.4-1.1 1-2.1 1.8-2.9z" />
@@ -291,8 +294,8 @@
           </svg>
         </div>
         <div class="min-w-0">
-          <div class="font-display font-bold text-sm sm:text-base leading-tight truncate">คืนสู่เหย้า ชพจ.มจร. 2570</div>
-          <div class="text-xs text-emerald-100/90 truncate">ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา</div>
+          <div class="font-display font-bold text-sm sm:text-base leading-snug">คืนสู่เหย้า ชพจ.มจร. 2570</div>
+          <div class="hd-sub text-xs text-emerald-100/90"><span>หลักสูตรสาขาวิชาพุทธจิตวิทยา</span> <span>ร่วมกับชมรมพุทธจิตวิทยา</span></div>
         </div>
       </div>
 
@@ -1004,7 +1007,7 @@
 
   <!-- Footer -->
   <footer class="py-6 px-4 text-center text-xs text-gray-500">
-    ชมรมพุทธจิตวิทยา มจร. ร่วมกับหลักสูตรสาขาวิชาพุทธจิตวิทยา • งานคืนสู่เหย้า ชพจ.มจร. 2570 (วันเสาร์ที่ 23 มกราคม 2570)
+    หลักสูตรสาขาวิชาพุทธจิตวิทยา ร่วมกับชมรมพุทธจิตวิทยา • งานคืนสู่เหย้า ชพจ.มจร. 2570 (วันเสาร์ที่ 23 มกราคม 2570)
   </footer>
 
   <!-- Printable report -->
