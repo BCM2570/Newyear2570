@@ -77,6 +77,34 @@
       accent-color: #14452f;
     }
 
+    /* Phones: bigger text, 16px fields (iOS zooms in on anything smaller), one-row steps */
+    h2 { text-wrap: balance; }
+    @media (max-width: 639px) {
+      .text-xs.sm\:text-sm { font-size: 15px; line-height: 1.65; }
+      .text-sm.sm\:text-base { font-size: 16px; line-height: 1.55; }
+      label.text-sm, .choice-card .text-sm { font-size: 16px; line-height: 1.5; }
+      .btn-action.w-full { font-size: 17px; }
+      .step-tabs { font-size: 14px !important; line-height: 1.4 !important; }
+      .step-tabs button { padding: 9px 4px; }
+      .step-tabs .long { display: none; }
+      footer { font-size: 13px; }
+    }
+    .ss { --c: #256648; --t: #e6f2ea; display: block; border: 2px solid var(--t); border-radius: 18px; background: #fff; overflow: hidden; cursor: pointer; }
+    .ss-top { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--t); color: var(--c); font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 600; font-size: 17px; line-height: 1.4; }
+    .ss-top input { width: 24px; height: 24px; flex: none; }
+    .ss-top b { margin-left: auto; font-weight: 700; font-size: 18px; white-space: nowrap; }
+    .ss-body { display: block; padding: 12px 16px 15px; font-size: 15px; line-height: 1.65; color: #3d4b44; }
+    .ss-body > * { display: block; }
+    .ss-place { font-family: 'Prompt', 'Noto Sans Thai', sans-serif; font-weight: 700; font-size: 20px; line-height: 1.45; color: var(--c); }
+    .ss-what { font-weight: 700; font-size: 16px; color: #1f3d2f; }
+    .ss-dress { margin-top: 4px; font-weight: 700; color: var(--c); }
+    .ss-fee { margin-top: 8px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
+    .ss:has(input:checked) { border-color: var(--c); }
+    .ss:has(input:checked) .ss-top { background: var(--c); color: #fff; }
+    .ss:focus-within { outline: 3px solid rgba(37,102,72,.3); outline-offset: 2px; }
+    @media (max-width: 359px) { .ss-top { gap: 8px; padding: 11px 12px; font-size: 15px; white-space: nowrap; } .ss-top b { font-size: 16px; } }
+    .items13 summary { padding: 10px 14px; border-radius: 12px; border: 1px solid #a7d7bd; background: #fff; font-weight: 700; color: #14452f; cursor: pointer; }
+    .items13 ol { margin-top: 10px; }
     .choice-card {
       transition: border-color 0.16s ease, background-color 0.16s ease;
     }
@@ -251,24 +279,24 @@
       <!-- Step Progress Card -->
       <section id="progressSection" class="bg-white rounded-3xl p-4 sm:p-5 shadow-sm border border-[#d9e2dc] space-y-3">
         <div class="flex items-center justify-between text-xs sm:text-sm gap-2">
-          <span id="progressLabel" class="font-display font-bold text-forest-dark">ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียนและช่วงเวลา</span>
+          <span id="progressLabel" class="font-display font-bold text-forest-dark">ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียน</span>
           <span id="progressPercent" class="font-display font-extrabold text-reunion-gold">33%</span>
         </div>
         <div class="w-full h-2.5 bg-forest-pale rounded-full overflow-hidden">
           <div id="progressBar" class="h-full bg-reunion-gold rounded-full transition-all duration-300" style="width: 33%;"></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+        <div class="step-tabs grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
           <button type="button" id="tabBtn1"
             class="py-2.5 px-3 rounded-2xl border border-forest-dark bg-forest-soft text-forest-dark font-display font-bold cursor-pointer">
-            1. ข้อมูลและช่วงเวลา
+            1. ข้อมูล<span class="long">และช่วงเวลา</span>
           </button>
           <button type="button" id="tabBtn2"
             class="py-2.5 px-3 rounded-2xl border border-[#d9e2dc] bg-white text-gray-500 font-display font-semibold cursor-pointer">
-            2. การโอนเงิน
+            2. <span class="long">การ</span>โอนเงิน
           </button>
           <button type="button" id="tabBtn3"
             class="py-2.5 px-3 rounded-2xl border border-[#d9e2dc] bg-white text-gray-500 font-display font-semibold cursor-pointer">
-            3. ร่วมบริจาคสิ่งของ
+            3. <span class="long">ร่วมบริจาค</span>สิ่งของ
           </button>
         </div>
       </section>
@@ -276,7 +304,7 @@
       <!-- STEP 1 -->
       <section id="step1" class="bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
         <div class="space-y-1">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 1: ข้อมูลผู้ลงทะเบียนและช่วงเวลาที่เข้าร่วม</h2>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 1: ข้อมูลผู้ลงทะเบียน</h2>
           <p class="text-xs sm:text-sm text-gray-500">ช่องที่มีเครื่องหมาย <span class="text-red-600 font-bold">*</span> จำเป็นต้องกรอกข้อมูล</p>
         </div>
 
@@ -287,26 +315,9 @@
             <span class="inline-flex items-center bg-forest-pale text-forest-dark text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
               วันเสาร์ที่ 23 มกราคม 2570
             </span>
-            <span class="inline-flex items-center bg-reunion-goldSoft border border-reunion-goldBorder text-amber-950 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl">
-              ลงทะเบียนภายในวันศุกร์ที่ 15 มกราคม 2570
+            <span class="inline-flex items-center bg-reunion-goldSoft border border-reunion-goldBorder text-amber-950 text-sm font-bold px-3 py-1 rounded-xl">
+              ลงทะเบียนภายใน 15 มกราคม 2570
             </span>
-          </div>
-          <div class="space-y-2 pt-1 text-xs sm:text-sm text-gray-800">
-            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
-              1) 09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร.
-              <div class="font-semibold text-forest-dark">การแต่งกาย: สีสุภาพ</div>
-            </div>
-            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed">
-              2) 14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ 200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260
-              <div class="font-semibold text-forest-dark">การแต่งกาย: สีสุภาพ</div>
-            </div>
-            <div class="bg-white border border-gray-200/90 rounded-xl px-4 py-3 leading-relaxed space-y-1.5">
-              <div>3) 18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</div>
-              <div class="font-semibold text-forest-dark">การแต่งกาย: ฟรีสไตล์</div>
-              <span class="inline-flex items-center bg-reunion-goldSoft text-amber-900 text-xs sm:text-sm font-bold px-3 py-1 rounded-xl border border-reunion-goldBorder">
-                ค่าร่วมงานช่วงเย็น 700 บาท (พระภิกษุ / สามเณร / แม่ชี คณาจารย์ และเจ้าหน้าที่ ไม่เก็บเงิน)
-              </span>
-            </div>
           </div>
         </div>
 
@@ -316,7 +327,7 @@
               ชื่อ-นามสกุล / ฉายา <span class="text-red-600">*</span>
             </label>
             <input type="text" id="fullName" placeholder="เช่น นายสมชาย ใจดี หรือ พระสมชาย จนฺทโชโต"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -325,14 +336,14 @@
                 โทรศัพท์ <span class="text-red-600">*</span>
               </label>
               <input type="tel" id="phone" placeholder="เช่น 081-234-5678"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
             <div>
               <label for="lineId" class="block text-sm font-semibold text-gray-800 mb-1.5">
                 ไอดีไลน์ <span class="text-xs font-normal text-gray-500">(หากไม่มีเว้นว่างหรือใส่ - ได้)</span>
               </label>
               <input type="text" id="lineId" placeholder="เช่น @somchai หรือเบอร์โทรที่ผูกไลน์"
-                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+                class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
           </div>
 
@@ -341,7 +352,7 @@
               รุ่นที่ศึกษา/สถานะ <span class="text-red-600">*</span>
             </label>
             <select id="cohort"
-              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
+              class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
               <option value="">-- เลือกรุ่นที่ศึกษาหรือสถานะ --</option>
               <option value="ศิษย์เก่า">ศิษย์เก่า</option>
               <option value="ศิษย์ปัจจุบัน">ศิษย์ปัจจุบัน</option>
@@ -355,28 +366,28 @@
 
           <div>
             <label for="cohortDetail" class="block text-sm font-semibold text-gray-800 mb-1.5">
-              รายละเอียดรุ่น (เช่น ปริญญาเอก รุ่น xx, ปริญญาโท รุ่น xx)
+              รายละเอียดรุ่น
             </label>
             <input type="text" id="cohortDetail" placeholder="เช่น ปริญญาเอก รุ่น xx, ปริญญาโท รุ่น xx"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
           </div>
 
           <div class="space-y-2">
             <label class="block text-sm font-semibold text-gray-800">
-              ช่วงเวลาที่เข้าร่วมงาน (เลือกได้หลายช่วง) <span class="text-red-600">*</span> <span class="ml-1.5 inline-block text-xs font-bold text-amber-900 bg-reunion-goldSoft border border-reunion-goldBorder px-2.5 py-0.5 rounded-full">เฉพาะช่วง 3 (18.00-23.30 น.) มีค่าร่วมงาน 700 บาท ยกเว้นพระภิกษุ / สามเณร / แม่ชี คณาจารย์ และเจ้าหน้าที่</span>
+              ช่วงเวลาที่เข้าร่วมงาน <span class="text-red-600">*</span> <span class="font-normal text-gray-600">แตะเลือกได้หลายช่วง</span>
             </label>
             <div class="space-y-2.5">
-              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-                <input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." class="mt-1 w-4 h-4 shrink-0" />
-                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร.</span>
+              <label class="ss" style="--c:#9a5a00;--t:#fdf1da">
+                <span class="ss-top"><input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." />ช่วงเช้า<b>09.00-12.00 น.</b></span>
+                <span class="ss-body"><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
               </label>
-              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-                <input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" class="mt-1 w-4 h-4 shrink-0" />
-                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</span>
+              <label class="ss" style="--c:#256648;--t:#e6f2ea">
+                <span class="ss-top"><input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" />ช่วงบ่าย<b>14.00-16.00 น.</b></span>
+                <span class="ss-body"><span class="ss-place">ศูนย์ฯ วาสนะเวศม์</span><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span>ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ 200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260</span><span class="ss-dress">การแต่งกาย: สีสุภาพ</span></span>
               </label>
-              <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-                <input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" class="mt-1 w-4 h-4 shrink-0" />
-                <span class="text-xs sm:text-sm text-gray-800 leading-relaxed">18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span>
+              <label class="ss" style="--c:#6d2d72;--t:#f4e8f5">
+                <span class="ss-top"><input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" />ช่วงเย็น<b>18.00-23.30 น.</b></span>
+                <span class="ss-body"><span class="ss-place">สวนอาหารภูตะวัน</span><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span>ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span><span class="ss-dress">การแต่งกาย: ฟรีสไตล์</span><span class="ss-fee">ค่าร่วมงาน 700 บาท<br>ไม่เก็บเงิน: พระภิกษุ สามเณร แม่ชี คณาจารย์ และเจ้าหน้าที่</span></span>
               </label>
             </div>
           </div>
@@ -386,7 +397,7 @@
               อาหารที่แพ้หรือไม่รับประทาน
             </label>
             <input type="text" id="foodAllergy" placeholder="เช่น แพ้อาหารทะเล, มังสวิรัติ, ไม่รับประทานเนื้อวัว (หากไม่มีเว้นว่างได้)"
-              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              class="w-full rounded-xl border border-gray-300 px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
           </div>
         </div>
 
@@ -500,15 +511,15 @@
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label for="transferDate" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">วันที่โอน</label>
-              <input type="date" id="transferDate" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              <input type="date" id="transferDate" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
             <div>
               <label for="transferTime" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">เวลาที่โอน</label>
-              <input type="time" id="transferTime" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              <input type="time" id="transferTime" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
             <div>
               <label for="transferLast4" class="block text-xs sm:text-sm font-semibold text-gray-700 mb-1.5">เลข 4 ตัวท้ายบัญชีที่โอนมา</label>
-              <input type="text" id="transferLast4" inputmode="numeric" maxlength="4" placeholder="เช่น 1234" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
+              <input type="text" id="transferLast4" inputmode="numeric" maxlength="4" placeholder="เช่น 1234" class="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark" />
             </div>
           </div>
           <!-- Optional Slip Upload -->
@@ -548,7 +559,7 @@
       <!-- STEP 3 -->
       <section id="step3" class="hidden bg-white rounded-3xl p-5 sm:p-7 shadow-sm border border-[#d9e2dc] space-y-5">
         <div class="space-y-1">
-          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 3: ร่วมบริจาคสิ่งของ (ศูนย์ฯ วาสนะเวศม์)</h2>
+          <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 3: ร่วมบริจาคสิ่งของ</h2>
           <p class="text-xs sm:text-sm text-gray-500">ร่วมแบ่งปันน้ำใจแก่ผู้สูงอายุ ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</p>
         </div>
 
@@ -561,8 +572,8 @@
           <div>
             <strong>ข้อมูลเบื้องต้น:</strong> ผู้สูงอายุในการดูแลในปัจจุบัน จำนวน 190 คน แบ่งเป็นชาย 69 คน หญิง 121 คน แบ่งผู้สูงอายุเป็น 3 กลุ่ม 1) ผู้ที่ดูแลตัวเองได้ 2) ต้องช่วยเหลือบางอย่าง และ 3) ติดเตียง
           </div>
-          <div class="space-y-1.5">
-            <div class="font-display font-bold text-gray-900">รายการความจำเป็น 13 รายการ</div>
+          <details class="items13">
+            <summary>สิ่งของที่ศูนย์ฯ ต้องการ 13 รายการ (แตะเพื่อดู)</summary>
             <ol class="list-decimal list-inside space-y-1.5 pl-1">
               <li>พัดลมโคจร (พัดลมติดฝาผนัง) ขนาด 15-18 นิ้ว สำหรับผู้สูงอายุติดเตียง จำนวน 5-10 ตัว หรือพัดลมตั้งพื้นทุกขนาด 5-10 ตัว</li>
               <li>กล้องวงจรปิด เพื่อติดตั้งในพื้นที่ส่วนกลาง (พื้นที่ผู้สูงอายุพักผ่อนหรือทำกิจกรรมร่วมกัน) เพื่อการช่วยเหลือได้ทันท่วงที หากเกิดเหตุการณ์ไม่คาดคิด เช่น การหกล้ม อาการโรคกำเริบแบบปัจจุบันทันด่วน เป็นต้น</li>
@@ -578,7 +589,7 @@
               <li>ชุดชั้นใน (เสื้อใน/กางเกงใน) คละขนาด ทั้งชาย/หญิง</li>
               <li>ยาสามัญประจำบ้าน โดยเฉพาะยาลม ยาดม ยาหม่อง ยาแก้เชื้อรา เป็นต้น</li>
             </ol>
-          </div>
+          </details>
           <div class="pt-1 font-bold text-orange-800">
             สิ่งที่มีแล้ว ไม่ขาดแคลน หรือได้งบประมาณจากรัฐในการจัดซื้อแล้ว เช่น แพมเพอร์ส เป็นต้น
           </div>
@@ -648,7 +659,7 @@
             <div class="py-1.5"><strong class="text-forest-dark">ชื่อ-นามสกุล / ฉายา:</strong> <span id="revName">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">รุ่นที่ศึกษา/สถานะ:</strong> <span id="revCohort">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">โทรศัพท์ / ไอดีไลน์:</strong> <span id="revContact">-</span></div>
-            <div class="py-1.5"><strong class="text-forest-dark">ช่วงเวลาที่เข้าร่วม:</strong> <span id="revSessions">-</span></div>
+            <div class="py-1.5"><strong class="text-forest-dark">ช่วงเวลาที่เข้าร่วม:</strong> <span id="revSessions" class="whitespace-pre-line">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">อาหารที่แพ้หรือไม่รับประทาน:</strong> <span id="revAllergy">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">ยอดโอน:</strong> <span id="revPayment">-</span></div>
             <div class="py-1.5"><strong class="text-forest-dark">รูปสลิปที่แนบ:</strong> <span id="revSlip">-</span></div>
@@ -732,7 +743,7 @@
             <div class="py-2"><strong>ชื่อ-นามสกุล / ฉายา:</strong> <span id="sumName"></span></div>
             <div class="py-2"><strong>รุ่นที่ศึกษา/สถานะ:</strong> <span id="sumCohort"></span></div>
             <div class="py-2"><strong>โทรศัพท์ / ไอดีไลน์:</strong> <span id="sumContact"></span></div>
-            <div class="py-2"><strong>ช่วงเวลาที่เข้าร่วม:</strong> <span id="sumSessions"></span></div>
+            <div class="py-2"><strong>ช่วงเวลาที่เข้าร่วม:</strong> <span id="sumSessions" class="whitespace-pre-line"></span></div>
             <div class="py-2"><strong>การแต่งกาย:</strong> <span id="sumDress"></span></div>
             <div class="py-2"><strong>ยอดโอน:</strong> <span id="sumPayment"></span></div>
             <div class="py-2"><strong>การร่วมบริจาคสิ่งของ:</strong> <span id="sumItemDonation"></span></div>
@@ -1222,9 +1233,9 @@
         });
 
         const meta = {
-          1: ["ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียนและช่วงเวลา", "33%"],
+          1: ["ขั้นตอนที่ 1 จาก 3: ข้อมูลผู้ลงทะเบียน", "33%"],
           2: ["ขั้นตอนที่ 2 จาก 3: การโอนเงิน", "66%"],
-          3: ["ขั้นตอนที่ 3 จาก 3: ร่วมบริจาคสิ่งของและยืนยันข้อมูล", "100%"]
+          3: ["ขั้นตอนที่ 3 จาก 3: สิ่งของและยืนยัน", "100%"]
         };
         $("progressLabel").textContent = meta[stepNumber][0];
         $("progressPercent").textContent = meta[stepNumber][1];
@@ -1407,7 +1418,7 @@
         $("revName").textContent = p.fullName || "-";
         $("revCohort").textContent = p.cohort || "-";
         $("revContact").textContent = (p.phone || "-") + " / " + (p.lineId || "-");
-        $("revSessions").textContent = p.sessions || "-";
+        $("revSessions").textContent = p.sessions ? "\n" + p.sessions.split(" | ").map((x) => "• " + x).join("\n") : "-";
         $("revAllergy").textContent = p.foodAllergy || "-";
         $("revPayment").textContent = paymentText(p);
         $("revItemDonation").textContent = p.itemDonation || "-";
@@ -1730,7 +1741,7 @@
         $("sumName").textContent = payload.fullName;
         $("sumCohort").textContent = payload.cohort;
         $("sumContact").textContent = payload.phone + " / " + payload.lineId;
-        $("sumSessions").textContent = payload.sessions;
+        $("sumSessions").textContent = "\n" + payload.sessions.split(" | ").map((x) => "• " + x).join("\n");
         $("sumPayment").textContent = paymentText(payload);
         $("sumPhoto").textContent = payload.photoConsent ? "ยินยอม" : "ไม่ยินยอม";
         $("sumDress").textContent = dressText(payload.sessions);
@@ -1857,7 +1868,7 @@
         ["pending", "ยังไม่ตรวจสลิป", isPendingSlip],
         ["noslip", "ไม่ได้แนบสลิป", (it) => isPendingSlip(it) && it.slipUrl !== null && !hasSlipLink(it)],
         ["evening", "มางานเย็น", isEveningRow],
-        ["monk", "พระ / แม่ชี งานเย็น (ไม่เก็บเงิน)", isMonkRow],
+        ["monk", "พระ / สามเณร / แม่ชี งานเย็น (ไม่เก็บเงิน)", isMonkRow],
         ["teacher", "คณาจารย์ / เจ้าหน้าที่ งานเย็น (ไม่เก็บเงิน)", (it) => it.regFeeStatus === TEACHER_FREE || it.regFeeStatus === OFFICER_FREE],
         ["food", "แพ้อาหาร / อาหารพิเศษ", (it) => hasFoodNote(it.foodAllergy)],
         ["items", "บริจาคสิ่งของ", isDonorRow]
