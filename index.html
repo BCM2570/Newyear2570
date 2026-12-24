@@ -342,7 +342,7 @@
       <!-- Shown instead of the form after the deadline -->
       <section id="closedNotice" class="hidden bg-reunion-goldSoft border-2 border-reunion-gold rounded-3xl p-5 sm:p-7 text-center space-y-1">
         <div class="font-display font-extrabold text-lg sm:text-xl text-amber-950">ปิดรับลงทะเบียนแล้ว</div>
-        <div class="text-sm text-amber-950">ปิดรับเมื่อวันศุกร์ที่ 15 มกราคม 2570 ขอบคุณทุกท่านที่ให้ความสนใจครับ</div>
+        <div class="text-sm text-amber-950">ปิดรับเมื่อวันศุกร์ที่ 15 มกราคม 2570 ขอบคุณทุกท่านที่ให้ความสนใจ</div>
       </section>
 
       <!-- Step Progress Card -->
@@ -599,7 +599,7 @@
           <!-- Optional Slip Upload -->
           <div class="pt-2 space-y-1.5">
             <label for="slipFile" class="block text-xs sm:text-sm font-semibold text-gray-800">
-              แนบรูปสลิปการโอนเงิน <span class="text-xs font-normal text-gray-500">(ไม่บังคับ — หากไม่สะดวกแนบสามารถข้ามได้ครับ)</span>
+              แนบรูปสลิปการโอนเงิน <span class="text-xs font-normal text-gray-500">(ไม่บังคับ — หากไม่สะดวกแนบสามารถข้ามได้)</span>
             </label>
             <input type="file" id="slipFile" accept="image/*"
               class="block w-full text-xs sm:text-sm text-gray-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs sm:file:text-sm file:font-semibold file:bg-forest-soft file:text-forest-dark hover:file:bg-forest-pale cursor-pointer border border-gray-300 rounded-xl bg-white p-1.5" />
@@ -611,7 +611,7 @@
               </div>
             </div>
             <p class="text-xs text-gray-500">
-              * รองรับไฟล์รูปภาพ (JPG, PNG) ขนาดไม่เกิน 10 MB (ระบบย่อรูปและลบข้อมูลพิกัดในรูปให้อัตโนมัติ) • หากไม่สะดวกแนบ สามารถกดข้ามหรือส่งรูปสลิปให้ทีมงานทางไลน์ชมรมแทนได้ครับ
+              * รองรับไฟล์รูปภาพ (JPG, PNG) ขนาดไม่เกิน 10 MB (ระบบย่อรูปและลบข้อมูลพิกัดในรูปให้อัตโนมัติ) • หากไม่สะดวกแนบ สามารถกดข้ามหรือส่งรูปสลิปให้ทีมงานทางไลน์ชมรมแทนได้
             </p>
           </div>
         </div>
@@ -776,7 +776,7 @@
           </svg>
           <div class="text-center sm:text-left">
             <div class="font-display font-bold text-sm sm:text-base">กำลังส่งข้อมูลลงทะเบียน...</div>
-            <div class="text-xs text-gray-600">กรุณารอสักครู่ และอย่าปิดหน้าต่างนี้ครับ</div>
+            <div class="text-xs text-gray-600">กรุณารอสักครู่ และอย่าปิดหน้าต่างนี้</div>
           </div>
         </div>
 
@@ -1258,7 +1258,7 @@
             document.body.removeChild(temp);
             showNotice(doneMessage);
           } catch (err) {
-            showNotice("ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเองครับ");
+            showNotice("ไม่สามารถคัดลอกได้ กรุณาคัดลอกข้อความด้วยตนเอง");
           }
         };
 
@@ -1385,13 +1385,13 @@
 
         const errEl = $("step1Error");
         if (!fullName || !phone || !cohort || sessions.length === 0) {
-          errEl.textContent = "กรุณากรอก ชื่อ-นามสกุล / ฉายา โทรศัพท์ เลือกรุ่นที่ศึกษา/สถานะ และเลือกช่วงเวลาที่เข้าร่วมงานอย่างน้อย 1 ช่วงครับ";
+          errEl.textContent = "กรุณากรอก ชื่อ-นามสกุล / ฉายา โทรศัพท์ เลือกรุ่นที่ศึกษา/สถานะ และเลือกช่วงเวลาที่เข้าร่วมงานอย่างน้อย 1 ช่วง";
           errEl.classList.remove("hidden");
           return false;
         }
 
         if (!isValidPhone(phone)) {
-          errEl.textContent = "กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง (ตัวเลข 9-10 หลัก เช่น 081-234-5678) ครับ";
+          errEl.textContent = "กรุณากรอกหมายเลขโทรศัพท์ให้ถูกต้อง (ตัวเลข 9-10 หลัก เช่น 081-234-5678)";
           errEl.classList.remove("hidden");
           return false;
         }
@@ -1405,20 +1405,20 @@
         const requiresPayment = needsTransferNow();
         const missing = DONATION_KINDS.find((k) => isDonationYes(k) && getDonationAmount(k) <= 0);
         if (missing) {
-          errEl.textContent = "กรุณาระบุ" + (missing === "meal" ? "ยอดเงินทำบุญช่วงเช้า" : "ยอดบริจาคแก่ผู้สูงอายุ") + " หรือเลือก “ไม่ร่วมบริจาค” ครับ";
+          errEl.textContent = "กรุณาระบุ" + (missing === "meal" ? "ยอดเงินทำบุญช่วงเช้า" : "ยอดบริจาคแก่ผู้สูงอายุ") + " หรือเลือก “ไม่ร่วมบริจาค”";
           errEl.classList.remove("hidden");
           return false;
         }
 
         if (requiresPayment) {
           if (!$("transferDate").value || !$("transferTime").value) {
-            errEl.textContent = "กรุณาเลือก วันที่โอน และ เวลาที่โอน ตามสลิปครับ";
+            errEl.textContent = "กรุณาเลือก วันที่โอน และ เวลาที่โอน ตามสลิป";
             errEl.classList.remove("hidden");
             return false;
           }
 
           if (!/^\d{4}$/.test($("transferLast4").value.trim())) {
-            errEl.textContent = "กรุณากรอกเลข 4 ตัวท้ายบัญชีที่โอนมา เป็นตัวเลข 4 หลักครับ";
+            errEl.textContent = "กรุณากรอกเลข 4 ตัวท้ายบัญชีที่โอนมา เป็นตัวเลข 4 หลัก";
             errEl.classList.remove("hidden");
             return false;
           }
@@ -1762,13 +1762,13 @@
         btn.textContent = "กำลังสร้างรูป...";
         try {
           const made = cardMade || await drawReminderCard(cardNow);
-          const how = await saveToDevice(made.blob, "reunion2570.jpg", "บันทึกการ์ดแล้ว ถ้าหาไม่พบ ให้กดค้างที่ภาพการ์ด แล้วเลือกบันทึกรูปภาพครับ");
+          const how = await saveToDevice(made.blob, "reunion2570.jpg", "บันทึกการ์ดแล้ว ถ้าหาไม่พบ ให้กดค้างที่ภาพการ์ด แล้วเลือกบันทึกรูปภาพ");
           if (how === "blocked") {
             $(document.body.classList.contains("card-open") ? "pageCard" : "reminderCard").scrollIntoView({ behavior: "smooth", block: "start" });
-            showNotice("แอปนี้บันทึกจากปุ่มไม่ได้ ให้กดค้างที่ภาพการ์ดแล้วเลือกบันทึกรูปภาพ หรือเปิดหน้านี้ใน Safari / Chrome ครับ");
+            showNotice("แอปนี้บันทึกจากปุ่มไม่ได้ ให้กดค้างที่ภาพการ์ดแล้วเลือกบันทึกรูปภาพ หรือเปิดหน้านี้ใน Safari / Chrome");
           }
         } catch (err) {
-          showNotice("สร้างรูปไม่สำเร็จ กรุณาแคปหน้าจอการ์ดแทนครับ");
+          showNotice("สร้างรูปไม่สำเร็จ กรุณาแคปหน้าจอการ์ดแทน");
         }
         btn.disabled = false;
         btn.textContent = label;
@@ -2082,13 +2082,14 @@
       }
 
       // Each topic starts on its own page with the letterhead. sections: [heading, html, rows]; empty topics are only named in the note
-      function rpSections(title, sub, intro, sections, note) {
+      function rpSections(title, sub, intro, sections, note, lead) {
         const full = sections.filter((x) => x[2] > 0);
         const none = sections.filter((x) => !(x[2] > 0)).map((x) => x[0]);
         const foot = [none.length ? "ยังไม่มีข้อมูล: " + none.join(" • ") : "", note || ""].filter(Boolean).join("<br>");
         const pages = full.map((x) => '<h2>' + x[0] + ' (' + num(x[2]) + ' รายการ)</h2>' + x[1]);
         if (intro) pages.unshift(intro);
         if (!pages.length) pages.push('<p class="none">ยังไม่มีข้อมูล</p>');
+        if (lead) pages[0] = lead + pages[0]; // figures above the first heading, same page
         return pages.map((html) => '<section class="page">' + rpHead(title, sub) + html + rpNote(foot) + '</section>').join("");
       }
 
@@ -2187,10 +2188,11 @@
           const people = inSession("morning");
           const donors = recordsCache.filter((it) => it.mealDonation > 0);
           return rpSections("ถวายภัตตาหารพระภิกษุสงฆ์", "อาคารหอฉัน ชั้น 2 มจร. • เวลา 09.00-12.00 น. • เอกสารภายในทีมงาน", "",
-            [["ผู้บริจาคภัตตาหาร", rpFacts([[num(people.length), "ผู้เข้าร่วมช่วงเช้า (คน)"], [num(donors.length), "ผู้บริจาคภัตตาหาร (คน)"], [num(sumOf(donors, (x) => x.mealDonation)), "ยอดบริจาคตามที่แจ้ง (บาท)"], [num(sumOf(donors.filter((x) => x.slipVerified), (x) => x.mealDonation)), "ตรวจสลิปแล้ว (บาท)"]]) +             rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา"], ["รุ่น / สถานะ"], ["บริจาค (บาท)", "n"], ["ตรวจสลิป"]],
+            [["ผู้บริจาคภัตตาหาร", rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา"], ["รุ่น / สถานะ"], ["บริจาค (บาท)", "n"], ["ตรวจสลิป"]],
               donors.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort), num(it.mealDonation), slipStatusText(it)]),
               { empty: "ยังไม่มีผู้บริจาค", total: ["", "รวม", "", num(sumOf(donors, (x) => x.mealDonation)), ""] }), donors.length],
-            ["ผู้เข้าร่วมช่วงเช้า", rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา", "", "45%"], ["รุ่น / สถานะ"]], people.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort)])), people.length]]);
+            ["ผู้เข้าร่วมช่วงเช้า", rpTable([["ที่", "", "7%"], ["ชื่อ-นามสกุล / ฉายา", "", "45%"], ["รุ่น / สถานะ"]], people.map((it, i) => [i + 1, escapeHtml(it.fullName), escapeHtml(it.cohort)])), people.length]], "",
+            rpFacts([[num(people.length), "ผู้เข้าร่วมช่วงเช้า (คน)"], [num(donors.length), "ผู้บริจาคภัตตาหาร (คน)"], [num(sumOf(donors, (x) => x.mealDonation)), "ยอดบริจาคตามที่แจ้ง (บาท)"], [num(sumOf(donors.filter((x) => x.slipVerified), (x) => x.mealDonation)), "ตรวจสลิปแล้ว (บาท)"]]));
         }],
         elder: ["กิจกรรมผู้สูงอายุ", () => {
           const people = inSession("afternoon");
@@ -2443,8 +2445,8 @@
       }
 
       function saveReportPdf() {
-        if (reportFile) saveToDevice(reportFile.blob, reportFile.name, "บันทึกรายงานแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลดค่ะ")
-          .then((how) => { if (how === "blocked") showNotice("เปิดในไลน์หรือแอปอื่นจะบันทึกไฟล์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome ค่ะ"); });
+        if (reportFile) saveToDevice(reportFile.blob, reportFile.name, "บันทึกรายงานแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด")
+          .then((how) => { if (how === "blocked") showNotice("เปิดในไลน์หรือแอปอื่นจะบันทึกไฟล์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome"); });
       }
 
       function closeReport() {
@@ -2664,7 +2666,7 @@
       function exportCsvUtf8Bom() {
         const list = recordsCache;
         if (list.length === 0) {
-          showNotice("ยังไม่มีข้อมูลสำหรับส่งออกไฟล์ CSV ครับ");
+          showNotice("ยังไม่มีข้อมูลสำหรับส่งออกไฟล์ CSV");
           return;
         }
 
@@ -2729,7 +2731,7 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showNotice("ส่งออกไฟล์ CSV (UTF-8 BOM) เรียบร้อยแล้วครับ");
+        showNotice("ส่งออกไฟล์ CSV (UTF-8 BOM) เรียบร้อยแล้ว");
       }
 
       function openStaffMode() {
@@ -2843,10 +2845,10 @@
         $("btnReportBack").addEventListener("click", closeReport);
         $("btnReportSave").addEventListener("click", saveReportPdf);
         $("btnReportPrint").addEventListener("click", () => {
-          if (IN_APP) { showNotice("เปิดในไลน์หรือแอปอื่นจะพิมพ์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome ค่ะ"); return; }
+          if (IN_APP) { showNotice("เปิดในไลน์หรือแอปอื่นจะพิมพ์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome"); return; }
           window.print();
         });
-        $("btnCopyDinner").addEventListener("click", () => copyText(getDinnerText(), "คัดลอกสรุปอาหารงานเย็นแล้วค่ะ"));
+        $("btnCopyDinner").addEventListener("click", () => copyText(getDinnerText(), "คัดลอกสรุปอาหารงานเย็นแล้ว"));
         $("staffTableBody").addEventListener("click", (e) => {
           const btn = e.target.closest("[data-verify-ref]");
           if (btn) toggleSlipVerified(btn);
@@ -2863,12 +2865,12 @@
             return;
           }
           if (!file.type.startsWith("image/")) {
-            showNotice("กรุณาเลือกไฟล์รูปภาพเท่านั้น (เช่น JPG, PNG) ครับ");
+            showNotice("กรุณาเลือกไฟล์รูปภาพเท่านั้น (เช่น JPG, PNG)");
             e.target.value = "";
             return;
           }
           if (file.size > 10 * 1024 * 1024) {
-            showNotice("ขนาดไฟล์รูปภาพต้องไม่เกิน 10 MB ครับ");
+            showNotice("ขนาดไฟล์รูปภาพต้องไม่เกิน 10 MB");
             e.target.value = "";
             return;
           }
@@ -2895,7 +2897,7 @@
               $("slipPreviewWrap").classList.remove("hidden");
             };
             img.onerror = function () {
-              showNotice("ไม่สามารถอ่านรูปนี้ได้ กรุณาใช้ไฟล์ JPG/PNG หรือส่งสลิปให้ทีมงานทางไลน์แทนครับ");
+              showNotice("ไม่สามารถอ่านรูปนี้ได้ กรุณาใช้ไฟล์ JPG/PNG หรือส่งสลิปให้ทีมงานทางไลน์แทน");
               e.target.value = "";
             };
             img.src = srcUrl;
@@ -2914,7 +2916,7 @@
 
         $("btnCopyAcct").addEventListener("click", () => {
           const acct = $("accountNumber").textContent.trim();
-          copyText(acct, "คัดลอกเลขที่บัญชี " + acct + " แล้วครับ");
+          copyText(acct, "คัดลอกเลขที่บัญชี " + acct + " แล้ว");
         });
 
         $("btnCopyAddr").addEventListener("click", () => {
@@ -2923,7 +2925,7 @@
             "ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170",
             "(ให้ถึงภายในวันพุธที่ 20 มกราคม 2570)"
           ].join("\n");
-          copyText(addr, "คัดลอกที่อยู่จัดส่งเรียบร้อยแล้วครับ");
+          copyText(addr, "คัดลอกที่อยู่จัดส่งเรียบร้อยแล้ว");
         });
 
         $("btnSubmitForm").addEventListener("click", async function () {
@@ -2944,18 +2946,18 @@
           if (isDonatingItems()) {
             const items = getItemRows();
             if (!items.length || items.some((it) => !it.name || !it.qty)) {
-              errEl.textContent = "กรุณาระบุสิ่งของที่จะบริจาคและจำนวนให้ครบทุกรายการครับ";
+              errEl.textContent = "กรุณาระบุสิ่งของที่จะบริจาคและจำนวนให้ครบทุกรายการ";
               errEl.classList.remove("hidden");
               return;
             }
           }
           if (!$("pdpaConsent").checked) {
-            errEl.textContent = "กรุณาติ๊กยินยอมให้ผู้จัดงานเก็บและใช้ข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียนครับ";
+            errEl.textContent = "กรุณาติ๊กยินยอมให้ผู้จัดงานเก็บและใช้ข้อมูลส่วนบุคคล (PDPA) ก่อนยืนยันการลงทะเบียน";
             errEl.classList.remove("hidden");
             return;
           }
           if (!document.querySelector('input[name="photoConsent"]:checked')) {
-            errEl.textContent = "กรุณาเลือก “ยินยอม” หรือ “ไม่ยินยอม” เรื่องการบันทึกภาพและเสียงภายในงานครับ";
+            errEl.textContent = "กรุณาเลือก “ยินยอม” หรือ “ไม่ยินยอม” เรื่องการบันทึกภาพและเสียงภายในงาน";
             errEl.classList.remove("hidden");
             return;
           }
