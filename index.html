@@ -375,6 +375,7 @@
         <div class="space-y-1">
           <h2 class="font-display text-xl sm:text-2xl font-bold text-forest-dark">ขั้นตอนที่ 1: ข้อมูลผู้ลงทะเบียน</h2>
           <p class="text-xs sm:text-sm text-gray-500">ช่องที่มีเครื่องหมาย <span class="text-red-600 font-bold">*</span> จำเป็นต้องกรอกข้อมูล</p>
+          <p class="text-xs sm:text-sm text-gray-600">มี 3 ขั้นตอน ถ้ามียอดโอน ให้เตรียมวันเวลาที่โอน และเลขท้ายบัญชี 4 ตัว ส่วนรูปสลิปส่งภายหลังได้</p>
         </div>
 
         <!-- Schedule Box -->
@@ -453,15 +454,15 @@
             <div class="ss-grid">
               <label class="ss" style="--c:#9a5a00;--t:#fdf1da">
                 <span class="ss-top"><input type="checkbox" name="session" value="09.00-12.00 น. ถวายภัตตาหารพระภิกษุสงฆ์ ณ อาคารหอฉัน ชั้น 2 มจร." />ช่วงเช้า<b>09.00-12.00 น.</b></span>
-                <span class="ss-body"><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span><span>มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย 79 หมู่ 1 ต.ลำไทร อ.วังน้อย จ.พระนครศรีอยุธยา 13170</span></span>
+                <span class="ss-body"><span class="ss-what">ถวายภัตตาหารพระภิกษุสงฆ์</span><span class="ss-place">อาคารหอฉัน ชั้น 2 มจร.</span></span>
               </label>
               <label class="ss" style="--c:#256648;--t:#e6f2ea">
                 <span class="ss-top"><input type="checkbox" name="session" value="14.00-16.00 น. ร่วมทำกิจกรรมและมอบสิ่งของบริจาค ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา" />ช่วงบ่าย<b>14.00-16.00 น.</b></span>
-                <span class="ss-body"><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span class="ss-place">ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์</span><span>200/11 หมู่ 2 ต.บ่อโพง อ.นครหลวง จ.พระนครศรีอยุธยา 13260</span></span>
+                <span class="ss-body"><span class="ss-what">ร่วมทำกิจกรรมและมอบสิ่งของบริจาค</span><span class="ss-place">ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์</span></span>
               </label>
               <label class="ss" style="--c:#6d2d72;--t:#f4e8f5">
                 <span class="ss-top"><input type="checkbox" name="session" value="18.00-23.30 น. รับประทานอาหารและกิจกรรมสานสัมพันธ์ ณ สวนอาหารภูตะวัน ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา" />ช่วงเย็น<b>18.00-23.30 น.</b></span>
-                <span class="ss-body"><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span class="ss-place">สวนอาหารภูตะวัน</span><span>ถนนเอเชีย ขาเข้ากรุงเทพฯ อ.บางปะอิน จ.พระนครศรีอยุธยา</span><span class="ss-fee">ค่าร่วมงาน 700 บาท</span></span>
+                <span class="ss-body"><span class="ss-what">รับประทานอาหารและกิจกรรมสานสัมพันธ์</span><span class="ss-place">สวนอาหารภูตะวัน</span><span class="ss-fee">ค่าร่วมงาน 700 บาท</span></span>
               </label>
             </div>
           </div>
@@ -637,8 +638,28 @@
           <p class="text-xs sm:text-sm text-gray-500">ร่วมแบ่งปันน้ำใจแก่ผู้สูงอายุ ณ ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จ.พระนครศรีอยุธยา</p>
         </div>
 
+        <!-- Item Donation Choices -->
+        <div class="space-y-2">
+          <label class="block text-sm font-semibold text-gray-800">ความประสงค์ในการร่วมบริจาคสิ่งของ</label>
+          <p id="itemHint" class="text-xs sm:text-sm text-gray-600">ศูนย์ฯ ต้องการสิ่งของ 13 รายการ เช่น สบู่ ขนม หลอดไฟ เลือกร่วมบริจาคเพื่อดูรายการทั้งหมด</p>
+          <div class="space-y-2">
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="ไม่ร่วมบริจาคสิ่งของ" checked class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">ไม่ร่วมบริจาคสิ่งของ</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
+            </label>
+            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
+              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
+            </label>
+          </div>
+        </div>
+
         <!-- Center Info & 13 Items -->
-        <div class="bg-[#f4f9f6] border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-gray-800 leading-relaxed">
+        <div id="centreInfo" class="hidden bg-[#f4f9f6] border border-emerald-200/90 rounded-2xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm text-gray-800 leading-relaxed">
           <div class="font-display font-bold text-sm sm:text-base text-forest-dark">
             ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุวาสนะเวศม์ จังหวัดพระนครศรีอยุธยา
           </div>
@@ -647,7 +668,7 @@
             <strong>ข้อมูลเบื้องต้น:</strong> ผู้สูงอายุในการดูแลในปัจจุบัน จำนวน 190 คน แบ่งเป็นชาย 69 คน หญิง 121 คน แบ่งผู้สูงอายุเป็น 3 กลุ่ม 1) ผู้ที่ดูแลตัวเองได้ 2) ต้องช่วยเหลือบางอย่าง และ 3) ติดเตียง
           </div>
           <details class="items13">
-            <summary>สิ่งของที่ศูนย์ฯ ต้องการ 13 รายการ (แตะเพื่อดู)</summary>
+            <summary>สิ่งของที่ศูนย์ฯ ต้องการ 13 รายการ (กดเพื่อดู)</summary>
             <ol class="list-decimal list-inside space-y-1.5 pl-1">
               <li>พัดลมโคจร (พัดลมติดฝาผนัง) ขนาด 15-18 นิ้ว สำหรับผู้สูงอายุติดเตียง จำนวน 5-10 ตัว หรือพัดลมตั้งพื้นทุกขนาด 5-10 ตัว</li>
               <li>กล้องวงจรปิด เพื่อติดตั้งในพื้นที่ส่วนกลาง (พื้นที่ผู้สูงอายุพักผ่อนหรือทำกิจกรรมร่วมกัน) เพื่อการช่วยเหลือได้ทันท่วงที หากเกิดเหตุการณ์ไม่คาดคิด เช่น การหกล้ม อาการโรคกำเริบแบบปัจจุบันทันด่วน เป็นต้น</li>
@@ -672,25 +693,6 @@
           </div>
         </div>
 
-        <!-- Item Donation Choices -->
-        <div class="space-y-2">
-          <label class="block text-sm font-semibold text-gray-800">ความประสงค์ในการร่วมบริจาคสิ่งของ</label>
-          <div class="space-y-2">
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="ไม่ร่วมบริจาคสิ่งของ" checked class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">ไม่ร่วมบริจาคสิ่งของ</span>
-            </label>
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
-            </label>
-            <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
-            </label>
-          </div>
-        </div>
-
         <!-- What is being donated -->
         <div id="itemDetailSection" class="hidden space-y-2.5">
           <div class="text-sm font-semibold text-gray-800">สิ่งของที่จะบริจาคและจำนวน <span class="text-red-600">*</span></div>
@@ -702,7 +704,7 @@
         </div>
 
         <!-- Advance Shipping Address Box -->
-        <div class="bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
+        <div id="shipBox" class="hidden bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span class="font-display font-bold text-xs sm:text-sm text-forest-dark">
               ที่อยู่จัดส่งล่วงหน้า (คุณกนกวรรณ / น้องเดียร์)
@@ -1125,6 +1127,9 @@
       function syncItemSection() {
         const show = isDonatingItems();
         $("itemDetailSection").classList.toggle("hidden", !show);
+        $("centreInfo").classList.toggle("hidden", !show);
+        $("itemHint").classList.toggle("hidden", show);
+        $("shipBox").classList.toggle("hidden", !document.querySelector('input[name="itemDonation"][value^="จัดส่ง"]:checked'));
         if (show && !$("itemRows").children.length) addItemRow();
         $("btnAddItem").classList.toggle("hidden", $("itemRows").children.length >= MAX_ITEM_ROWS);
       }
