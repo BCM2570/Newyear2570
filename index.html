@@ -131,6 +131,8 @@
     .plan-dress { font-weight: 600; color: var(--c); }
     .plan-fee { margin-top: 6px; padding: 8px 12px; border-radius: 10px; background: #fdecc4; color: #6b4200; font-weight: 700; }
     .hd-sub { line-height: 1.5; }
+    .ses-title { display: inline-block; margin-right: 6px; font-family: Prompt, 'Noto Sans Thai', sans-serif; font-weight: 700; font-size: calc(20px * var(--k, 1)); line-height: 1.5; color: #14452f; }
+    .ses-note { display: inline-block; font-weight: 400; font-size: calc(14px * var(--k, 1)); color: #4b5563; }
     @media (max-width: 385px) { .hd-mark { display: none !important; } .hd-sub.text-xs { font-size: calc(11.5px * var(--k, 1)) !important; } #btnOpenStaff { padding: 7px 10px; } }
     .hd-sub span { display: inline-block; } /* breaks between the two names, not inside one */
     .ss-grid { display: grid; gap: 12px; }
@@ -446,7 +448,7 @@
 
           <div class="space-y-2">
             <label class="block text-sm font-semibold text-gray-800">
-              เลือกช่วงที่จะมาร่วมงาน <span class="text-red-600">*</span> <span class="font-normal text-gray-600">แตะเลือกได้หลายช่วง</span>
+              <span class="ses-title">เลือกช่วงที่จะมาร่วมงาน <span class="text-red-600">*</span></span> <span class="ses-note">เลือกได้หลายช่วง</span>
             </label>
             <div class="ss-grid">
               <label class="ss" style="--c:#9a5a00;--t:#fdf1da">
@@ -561,7 +563,7 @@
           <div class="space-y-1.5 text-xs sm:text-sm text-gray-800">
             <div class="font-display font-bold text-forest-dark text-sm sm:text-base">● ธนาคารกสิกรไทย สาขาเซ็นทรัลลาดพร้าว</div>
             <div class="leading-relaxed">
-              <strong>ชื่อบัญชี:</strong> ชมรมพุทธจิตวิทยา (ชมรมพุทธจิตวิทยา มจร โดย นาง อภัทร เบ็ญจวรโชติ และ นาง ทิพย์วรินทร ศิริกุลธราสกุล และ น.ส. วิไล ถาวรสุวรรณ)
+              <strong>ชื่อบัญชี:</strong> ชมรมพุทธจิตวิทยา (ชมรมพุทธจิตวิทยา มจร โดย นาง อณัทร เบ็ญจวรโชติ และ นาง ทิพย์วรินทร ศิริกุลธราสกุล และ น.ส. วิไล ถาวรสุวรรณ)
             </div>
             <div class="pt-1">
               <div class="text-xs text-gray-500">เลขที่บัญชี</div>
