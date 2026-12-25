@@ -691,14 +691,14 @@
               <span class="text-xs sm:text-sm text-gray-800">นำไปมอบด้วยตนเองในวันเสาร์ที่ 23 มกราคม 2570</span>
             </label>
             <label class="choice-card flex items-start gap-3 p-3.5 rounded-2xl border border-[#d9e2dc] bg-white cursor-pointer">
-              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
-              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง คุณกนกวรรณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
+              <input type="radio" name="itemDonation" value="จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง นางสาวกนกวรรณ บุญคะเณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570" class="mt-0.5 w-4 h-4 shrink-0" />
+              <span class="text-xs sm:text-sm text-gray-800">จัดส่งล่วงหน้า / ส่งทางไปรษณีย์ถึง นางสาวกนกวรรณ บุญคะเณ (น้องเดียร์) ให้ถึงภายในวันพุธที่ 20 มกราคม 2570</span>
             </label>
         <!-- Advance Shipping Address Box -->
         <div id="shipBox" class="hidden bg-[#f8faf8] border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span class="font-display font-bold text-xs sm:text-sm text-forest-dark">
-              ที่อยู่จัดส่งล่วงหน้า (คุณกนกวรรณ / น้องเดียร์)
+              ที่อยู่จัดส่งล่วงหน้า
             </span>
             <button type="button" id="btnCopyAddr"
               class="btn-action bg-gray-100 hover:bg-gray-200 text-gray-800 font-display font-semibold text-xs px-3.5 py-2 rounded-xl cursor-pointer shrink-0">
@@ -706,7 +706,8 @@
             </button>
           </div>
           <div class="text-xs sm:text-sm text-gray-800 leading-relaxed space-y-1">
-            <div><strong>จัดส่งถึง: คุณกนกวรรณ (น้องเดียร์)</strong></div>
+            <div><strong>จัดส่งถึง: <span class="nb">นางสาวกนกวรรณ บุญคะเณ</span> <span class="nb">(น้องเดียร์)</span></strong></div>
+            <div>โทร. <a href="tel:0828699969" class="font-semibold underline">082-869-9969</a></div>
             <div>ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170</div>
             <div class="text-forest-dark font-semibold">(ให้ถึงภายในวันพุธที่ 20 มกราคม 2570)</div>
           </div>
@@ -815,6 +816,8 @@
             </div>
             <div id="reminderCard"></div>
           </div>
+          <!-- Filled from #shipBox for people who will send items ahead -->
+          <div id="confirmShip" class="hidden bg-white border border-[#d9e2dc] rounded-2xl p-4 sm:p-5 space-y-2.5 my-4 text-left"></div>
           <details class="cf-more">
             <summary class="font-display font-bold text-sm text-forest-dark cursor-pointer py-1">รายละเอียดการลงทะเบียน</summary>
           <div class="divide-y divide-emerald-200/80 text-xs sm:text-sm text-gray-800">
@@ -860,7 +863,7 @@
 
       <!-- Reports by purpose -->
       <div class="bg-forest-soft border border-emerald-200 rounded-2xl p-4 space-y-2.5">
-        <label for="reportSelect" class="block font-display font-bold text-sm sm:text-base text-forest-dark">รายงาน (บันทึก PDF หรือพิมพ์)</label>
+        <label for="reportSelect" class="block font-display font-bold text-sm sm:text-base text-forest-dark">รายงาน (บันทึก PDF, Word หรือพิมพ์)</label>
         <div class="flex flex-col sm:flex-row gap-2.5">
           <select id="reportSelect" aria-describedby="reportNote"
             class="w-full sm:flex-1 min-w-0 rounded-xl border border-gray-300 bg-white px-4 py-3 text-base focus:outline-none focus:ring-2 focus:ring-forest-mid/30 focus:border-forest-dark">
@@ -1022,6 +1025,7 @@
     <div class="rp-bar">
       <button type="button" id="btnReportBack">&lt; กลับหน้าทีมงาน</button>
       <button type="button" id="btnReportSave" class="main">บันทึก PDF ลงเครื่อง</button>
+      <button type="button" id="btnReportWord">บันทึก Word ลงเครื่อง</button>
       <button type="button" id="btnReportPrint">พิมพ์</button>
       <div id="reportStatus" class="rp-status" aria-live="polite"></div>
     </div>
@@ -1535,7 +1539,7 @@
         return location.origin + location.pathname + "#card" + (letters && letters.length < 3 ? "=" + letters : "");
       }
 
-      const CARD_SHOW = "กรุณาแสดงบัตรนี้ที่จุดลงทะเบียน";
+      const CARD_SHOW = "กรุณาแสดงการ์ดนี้ที่จุดลงทะเบียน";
       // Fixed number given by the sheet: same on the card, the staff table and the sign-in sheets
       function numberText(n) { return n ? String(n).padStart(3, "0") : ""; }
       function byNumber(x, y) { return (x.number || 1e9) - (y.number || 1e9) || x.fullName.localeCompare(y.fullName, "th"); }
@@ -1828,6 +1832,13 @@
         $("sumItemDonation").textContent = payload.itemDonation;
         $("sumTimestamp").textContent = nowText;
         $("sumRef").textContent = String(payload.submissionId || "").slice(0, 8).toUpperCase() || "-";
+
+        const ship = $("confirmShip");
+        ship.innerHTML = $("shipBox").innerHTML;
+        const copyBtn = ship.querySelector("#btnCopyAddr");
+        copyBtn.removeAttribute("id");
+        copyBtn.addEventListener("click", () => $("btnCopyAddr").click());
+        ship.classList.toggle("hidden", payload.itemDonation.indexOf("จัดส่ง") !== 0);
 
         showReminderCard(payload, statusResult.number);
 
@@ -2231,6 +2242,7 @@
       const PAGE_TITLE = document.title;
       let reportScroll = 0;
       let reportFile = null; // { blob, name } of the report on screen
+      let wordFile = null; // the same report as { blob, name } for Word
       let reportRun = 0;
 
       // Cut one report into A4 pages: letterhead on every page, table heads repeated, no row split in two
@@ -2402,18 +2414,160 @@
         return new Blob(parts, { type: "application/pdf" });
       }
 
+      // ---- Word (.docx): the same report as editable text and tables ----
+      const WORD_TYPE = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+      const WORD_WIDTH = 10206; // text width of A4 with 1.5 cm margins, in twentieths of a point
+
+      const CRC_TABLE = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
+      // files: [name, Uint8Array]; stored without compression, which every program can open
+      function makeZip(files) {
+        const le = (v, size) => Array.from({ length: size }, (_, i) => (v >>> (8 * i)) & 255);
+        const parts = [], dir = [];
+        let at = 0, dirSize = 0;
+        files.forEach((f) => {
+          const name = new TextEncoder().encode(f[0]), data = f[1];
+          let crc = 0xFFFFFFFF;
+          for (let i = 0; i < data.length; i++) crc = CRC_TABLE[(crc ^ data[i]) & 255] ^ (crc >>> 8);
+          const info = [].concat(le(20, 2), le(0x0800, 2), le(0, 2), le(0, 2), le(0x21, 2), le((crc ^ 0xFFFFFFFF) >>> 0, 4), le(data.length, 4), le(data.length, 4), le(name.length, 2), le(0, 2));
+          parts.push(new Uint8Array([80, 75, 3, 4].concat(info)), name, data);
+          const entry = new Uint8Array([80, 75, 1, 2, 20, 0].concat(info, le(0, 2), le(0, 2), le(0, 2), le(0, 4), le(at, 4)));
+          dir.push(entry, name);
+          dirSize += entry.length + name.length;
+          at += 30 + name.length + data.length;
+        });
+        const end = new Uint8Array([80, 75, 5, 6, 0, 0, 0, 0].concat(le(files.length, 2), le(files.length, 2), le(dirSize, 4), le(at, 4), le(0, 2)));
+        return new Blob(parts.concat(dir, [end]), { type: WORD_TYPE });
+      }
+
+      function pngBytes(img) {
+        const cv = document.createElement("canvas");
+        cv.width = img.naturalWidth; cv.height = img.naturalHeight;
+        cv.getContext("2d").drawImage(img, 0, 0);
+        return Uint8Array.from(atob(cv.toDataURL("image/png").split(",")[1]), (c) => c.charCodeAt(0));
+      }
+
+      function makeWord(html, title) {
+        const x = (t) => String(t).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const rPr = (o) => '<w:rPr>' + (o.sym ? '<w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:cs="Segoe UI Symbol"/>' : '') + (o.b ? '<w:b/><w:bCs/>' : '') + (o.color ? '<w:color w:val="' + o.color + '"/>' : '') + (o.size ? '<w:sz w:val="' + o.size + '"/><w:szCs w:val="' + o.size + '"/>' : '') + '</w:rPr>';
+        const run = (text, o) => '<w:r>' + rPr(o) + '<w:t xml:space="preserve">' + x(text) + '</w:t></w:r>';
+        const br = '<w:r><w:br/></w:r>';
+        // inline content of one node; block children (the small second lines) start on a new line
+        const runs = (node, o) => {
+          let out = "";
+          node.childNodes.forEach((n) => {
+            if (n.nodeType === 3) { if (n.data) out += run(n.data, o); return; }
+            if (n.nodeType !== 1) return;
+            if (n.tagName === "BR") out += br;
+            else if (n.classList.contains("box")) out += run("☐", { sym: true, size: 28 });
+            else if (n.tagName === "DIV") out += (out ? br : "") + runs(n, Object.assign({}, o, n.classList.contains("sub") ? { size: 22, color: o.color || "4B5563" } : {}));
+            else out += runs(n, /^(B|STRONG)$/.test(n.tagName) ? Object.assign({}, o, { b: true }) : o);
+          });
+          return out;
+        };
+        const para = (inner, p) => '<w:p><w:pPr>' + (p || "") + '</w:pPr>' + inner + '</w:p>';
+        const gap = (before) => '<w:p><w:pPr>' + (before ? '<w:pageBreakBefore/>' : '') + '<w:spacing w:before="0" w:after="0" w:line="' + (before ? 20 : 200) + '" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr></w:pPr></w:p>';
+        const cell = (width, inner, o) => '<w:tc><w:tcPr><w:tcW w:w="' + width + '" w:type="dxa"/>' + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + '<w:vAlign w:val="' + (o.v || "center") + '"/></w:tcPr>' + inner + '</w:tc>';
+        const table = (widths, rows, borders) => '<w:tbl><w:tblPr><w:tblW w:w="' + widths.reduce((a, b) => a + b, 0) + '" w:type="dxa"/>' + borders + '<w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="35" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="35" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>' +
+          widths.map((w) => '<w:gridCol w:w="' + w + '"/>').join("") + '</w:tblGrid>' + rows + '</w:tbl>';
+        const edge = (names, val, color, size) => names.map((n) => '<w:' + n + ' w:val="' + val + '" w:sz="' + size + '" w:space="0" w:color="' + color + '"/>').join("");
+        const share = (weights) => { const sum = weights.reduce((a, b) => a + b, 0); const w = weights.map((v) => Math.floor(v / sum * WORD_WIDTH)); w[w.length - 1] += WORD_WIDTH - w.reduce((a, b) => a + b, 0); return w; };
+        const picture = (n) => '<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="756000" cy="756000"/><wp:docPr id="' + (++picId) + '" name="Logo ' + picId + '" descr="' + (n === 1 ? "ตราหลักสูตร" : "ตราชมรม") + '"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="' + picId + '" name="logo' + n + '.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdLogo' + n + '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="756000" cy="756000"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>';
+        let picId = 0;
+        const center = '<w:jc w:val="center"/>';
+        const baseLength = (t) => t.replace(/[\u0E31\u0E34-\u0E3A\u0E47-\u0E4E]/g, "").length; // without vowels and tones above or below
+        const tight = '<w:spacing w:before="0" w:after="0" w:line="340" w:lineRule="exact"/>';
+
+        const block = (n) => {
+          if (n.tagName === "HEADER") {
+            const fill = "FBE9EF", w = [1400, WORD_WIDTH - 2800, 1400], h1 = n.querySelector("h1"), sub = n.querySelector(".sub").cloneNode(true);
+            // a subtitle too long for one line is cut at its last bullet, not in the middle of a word
+            sub.childNodes.forEach((t) => {
+              if (t.nodeType !== 3 || baseLength(t.data) < 56 || t.data.indexOf(" • ") < 0) return;
+              const at = t.data.lastIndexOf(" • ");
+              t.after(document.createElement("br"), t.data.slice(at + 3));
+              t.data = t.data.slice(0, at);
+            });
+            const mid = para(runs(h1, baseLength(h1.textContent) > 30 ? { size: 34 } : {}), '<w:pStyle w:val="Heading1"/>') + para(runs(sub, { size: 26, color: "4B3B42" }), '<w:spacing w:before="0" w:after="80" w:line="350" w:lineRule="exact"/>' + center);
+            return table(w, '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="1500" w:hRule="atLeast"/></w:trPr>' + cell(w[0], para(picture(1), center), { fill: fill }) + cell(w[1], mid, { fill: fill }) + cell(w[2], para(picture(2), center), { fill: fill }) + '</w:tr>',
+              '<w:tblBorders>' + edge(["top", "left"], "single", fill, 4) + edge(["bottom"], "single", "9A2A56", 12) + edge(["right", "insideH", "insideV"], "single", fill, 4) + '</w:tblBorders>') + gap();
+          }
+          if (n.classList.contains("facts")) {
+            const boxes = Array.from(n.children), w = share(boxes.map(() => 1));
+            return table(w, '<w:tr><w:trPr><w:cantSplit/></w:trPr>' + boxes.map((b, i) => cell(w[i], para(runs(b.querySelector("b"), { b: true, size: 44, color: "14452F" }), '<w:spacing w:before="60" w:after="0" w:line="480" w:lineRule="exact"/>' + center) + para(runs(b.querySelector("span"), { size: boxes.length > 3 ? 22 : 24, color: "4B5563" }), '<w:spacing w:before="0" w:after="60" w:line="310" w:lineRule="exact"/>' + center), { fill: "EBF5EF", v: "top" })).join("") + '</w:tr>',
+              '<w:tblBorders>' + edge(["top", "left", "bottom", "right", "insideH", "insideV"], "single", "FFFFFF", 36) + '</w:tblBorders>') + gap();
+          }
+          const tb = n.querySelector("table");
+          if (tb) {
+            const heads = Array.from(tb.querySelectorAll("th")), trs = Array.from(tb.querySelectorAll("tbody tr")), sign = tb.classList.contains("sign");
+            const longest = (c) => Math.max.apply(null, Array.from(c.childNodes).map((k) => baseLength(k.textContent)).concat(0));
+            // columns with a set width keep it; the others share what is left according to their longest text
+            const names = heads.map((h) => h.textContent), narrow = /^(ที่|ลำดับ|ลำดับที่|คนที่|รับแล้ว|ถ่ายภาพ|เลขท้าย)$/;
+            const signing = names.indexOf("ลายเซ็น") > 0;
+            const fixed = signing ? (heads.length === 5 ? [11, 27, 30, 11, 21] : [11, 28, 31, 30]) : heads.map((h) => parseFloat(h.style.width) || (h.textContent === "ที่" ? 5 : 0)), left = 100 - fixed.reduce((a, b) => a + b, 0);
+            const len = heads.map((h, i) => fixed[i] ? 0 : Math.min(46, Math.max(5, longest(h), Math.max.apply(null, trs.map((r) => longest(r.cells[i])).concat(0)))) + 3), lenSum = len.reduce((a, b) => a + b, 0) || 1;
+            const w = share(fixed.map((v, i) => v || len[i] / lenSum * left));
+            // dates, phone numbers and amounts must not break in the middle: widen those columns, taking from the widest one
+            heads.forEach((h, i) => {
+              const digits = Math.max.apply(null, trs.map((r) => Math.max.apply(null, (r.cells[i].textContent.match(/[\d\/,.\-]+/g) || [""]).map((t) => t.length))).concat(0));
+              const need = Math.min(1950, digits * 132 + 240) - w[i];
+              if (need > 0) { w[w.indexOf(Math.max.apply(null, w))] -= need; w[i] += need; }
+            });
+            const jc = (h) => h.classList.contains("n") ? '<w:jc w:val="right"/>' : narrow.test(h.textContent) ? center : "";
+            // "ศิษย์เก่า (ปริญญาโท รุ่น 5)": the class goes on a small second line
+            const content = (c, i, o) => {
+              const m = /^รุ่น( \/ สถานะ)?$/.test(names[i]) && /^(.+?) \((.+)\)$/.exec(c.textContent.trim());
+              return m ? run(m[1], o) + br + run(m[2], { size: 22, color: "4B5563" }) : runs(c, o);
+            };
+            return table(w, '<w:tr><w:trPr><w:cantSplit/><w:trHeight w:val="520" w:hRule="atLeast"/><w:tblHeader/></w:trPr>' + heads.map((h, i) => cell(w[i], para(runs(h, { b: true, color: "FFFFFF", size: 26 }), tight + jc(h)), { fill: "14452F" })).join("") + '</w:tr>' +
+              trs.map((r, k) => { const total = r.classList.contains("total"); return '<w:tr><w:trPr><w:cantSplit/>' + '<w:trHeight w:val="' + (sign ? 640 : 460) + '" w:hRule="atLeast"/>' + '</w:trPr>' + Array.from(r.cells).map((c, i) => cell(w[i], para(content(c, i, { b: total, size: 26 }), tight + jc(heads[i])), { fill: total ? "FDECC4" : k % 2 ? "F3F8F5" : "" })).join("") + '</w:tr>'; }).join(""),
+              '<w:tblBorders>' + edge(["top", "left", "bottom", "right", "insideH"], "single", "BFD0C6", 4) + edge(["insideV"], "single", signing ? "BFD0C6" : "E3ECE6", 4) + '</w:tblBorders>') + gap();
+          }
+          if (n.classList.contains("note")) return para(runs(n, { size: 23, color: "4B5563" }), '<w:spacing w:before="40" w:after="0" w:line="310" w:lineRule="exact"/>');
+          if (n.tagName === "H2") return para(runs(n, {}), '<w:pStyle w:val="Heading2"/>');
+          return para(runs(n, {}), "");
+        };
+
+        const root = document.createElement("template");
+        root.innerHTML = html;
+        const sections = Array.from(root.content.querySelectorAll("section.page"));
+        const body = (sections.length ? sections : [root.content]).map((sec, i) => (i ? gap(true) : "") + Array.from(sec.children).map(block).join("")).join("");
+
+        const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', R = 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+        const REL = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", PKG = "http://schemas.openxmlformats.org/package/2006";
+        const fonts = '<w:rFonts w:ascii="TH Sarabun New" w:hAnsi="TH Sarabun New" w:eastAsia="TH Sarabun New" w:cs="TH Sarabun New"/>';
+        const small = { size: 24, color: "4B5563" };
+        const field = (name) => '<w:r>' + rPr(small) + '<w:fldChar w:fldCharType="begin"/></w:r><w:r>' + rPr(small) + '<w:instrText xml:space="preserve"> ' + name + ' </w:instrText></w:r><w:r>' + rPr(small) + '<w:fldChar w:fldCharType="separate"/></w:r><w:r>' + rPr(small) + '<w:t>1</w:t></w:r><w:r>' + rPr(small) + '<w:fldChar w:fldCharType="end"/></w:r>';
+        const heading = (n, size, color, extra) => '<w:style w:type="paragraph" w:styleId="Heading' + n + '"><w:name w:val="heading ' + n + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/>' + extra + '<w:outlineLvl w:val="' + (n - 1) + '"/></w:pPr><w:rPr><w:b/><w:bCs/><w:color w:val="' + color + '"/><w:sz w:val="' + size + '"/><w:szCs w:val="' + size + '"/></w:rPr></w:style>';
+        const logos = document.querySelectorAll(".hero-logos img");
+        const xml = (t) => new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + t);
+        return makeZip([
+          ["[Content_Types].xml", xml('<Types xmlns="' + PKG + '/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/>' +
+            [["document", "document.main"], ["styles", "styles"], ["fontTable", "fontTable"], ["footer1", "footer"]].map((p) => '<Override PartName="/word/' + p[0] + '.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.' + p[1] + '+xml"/>').join("") + '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>')],
+          ["_rels/.rels", xml('<Relationships xmlns="' + PKG + '/relationships"><Relationship Id="rId1" Type="' + REL + '/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="' + PKG + '/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>')],
+          ["docProps/core.xml", xml('<cp:coreProperties xmlns:cp="' + PKG + '/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + x(title) + '</dc:title></cp:coreProperties>')],
+          ["word/document.xml", xml('<w:document ' + W + ' ' + R + ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>' + body + '<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="850" w:right="850" w:bottom="1000" w:left="850" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>')],
+          ["word/_rels/document.xml.rels", xml('<Relationships xmlns="' + PKG + '/relationships">' + [["rIdStyles", "styles", "styles.xml"], ["rIdFonts", "fontTable", "fontTable.xml"], ["rIdFooter", "footer", "footer1.xml"], ["rIdLogo1", "image", "media/logo1.png"], ["rIdLogo2", "image", "media/logo2.png"]].map((p) => '<Relationship Id="' + p[0] + '" Type="' + REL + '/' + p[1] + '" Target="' + p[2] + '"/>').join("") + '</Relationships>')],
+          ["word/styles.xml", xml('<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr>' + fonts + '<w:color w:val="1F2937"/><w:sz w:val="28"/><w:szCs w:val="28"/><w:lang w:val="en-US" w:eastAsia="en-US" w:bidi="th-TH"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:before="0" w:after="0"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>' +
+            heading(1, 44, "9A2A56", '<w:spacing w:before="80" w:after="20" w:line="520" w:lineRule="exact"/><w:jc w:val="center"/>') + heading(2, 32, "14452F", '<w:spacing w:before="100" w:after="80" w:line="400" w:lineRule="exact"/>') + '</w:styles>')],
+          ["word/fontTable.xml", xml('<w:fonts ' + W + '><w:font w:name="TH Sarabun New"><w:altName w:val="TH SarabunPSK"/><w:charset w:val="DE"/><w:family w:val="swiss"/><w:pitch w:val="variable"/></w:font></w:fonts>')],
+          ["word/footer1.xml", xml('<w:ftr ' + W + '><w:p><w:pPr><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="BFD0C6"/></w:pBdr><w:tabs><w:tab w:val="right" w:pos="' + WORD_WIDTH + '"/></w:tabs></w:pPr>' + run("คืนสู่เหย้า ชพจ.มจร. 2570", small) + '<w:r><w:tab/></w:r>' + run("หน้า ", small) + field("PAGE") + run(" / ", small) + field("NUMPAGES") + '</w:p></w:ftr>')],
+          ["word/media/logo1.png", pngBytes(logos[0])],
+          ["word/media/logo2.png", pngBytes(logos[1])]
+        ]);
+      }
+
       function dropReport() {
         $("reportPages").querySelectorAll("img").forEach((im) => URL.revokeObjectURL(im.src));
         $("reportPages").innerHTML = "";
         $("reportSheet").innerHTML = "";
-        reportFile = null;
+        reportFile = wordFile = null;
       }
 
       async function openReport(key) {
         const rep = REPORTS[key];
         if (!rep || !isStaffUnlocked) return;
         const run = ++reportRun;
-        const busy = (on, text) => { $("btnReportSave").disabled = $("btnReportPrint").disabled = on; $("reportStatus").textContent = text; };
+        const busy = (on, text) => { $("btnReportSave").disabled = $("btnReportPrint").disabled = on; $("btnReportWord").disabled = on || !wordFile; $("reportStatus").textContent = text; };
         reportScroll = window.scrollY;
         dropReport();
         document.title = rep[0] + " - คืนสู่เหย้า 2570";
@@ -2449,6 +2603,7 @@
           const pdf = await makePdf(jpegs, cv.width, cv.height, document.title);
           if (run !== reportRun) return;
           reportFile = { blob: pdf, name: rep[0] + "-คืนสู่เหย้า2570.pdf" };
+          try { wordFile = { blob: makeWord(html, document.title), name: rep[0] + "-คืนสู่เหย้า2570.docx" }; } catch (err) { console.error(err); }
           busy(false, "A4 " + pages.length + " หน้า" + (IS_IOS ? " • กดบันทึก แล้วเลือก “บันทึกไปยังไฟล์” หรือ “พิมพ์”" : ""));
         } catch (err) {
           console.error(err);
@@ -2456,8 +2611,8 @@
         }
       }
 
-      function saveReportPdf() {
-        if (reportFile) saveToDevice(reportFile.blob, reportFile.name, "บันทึกรายงานแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด")
+      function saveReportFile(made) {
+        if (made) saveToDevice(made.blob, made.name, "บันทึกรายงานแล้ว ดูได้ในโฟลเดอร์ดาวน์โหลด")
           .then((how) => { if (how === "blocked") showNotice("เปิดในไลน์หรือแอปอื่นจะบันทึกไฟล์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome"); });
       }
 
@@ -2791,7 +2946,28 @@
         }
       }
 
+      // Browsers keep an old copy of this page for a while. If the site has a newer one, load it,
+      // but only while nobody has started filling in the form or opened the staff pages.
+      let touched = false;
+      ["input", "change"].forEach((type) => document.addEventListener(type, () => { touched = true; }, true));
+      async function loadNewerPage() {
+        const idle = () => !touched && !$("step1").classList.contains("hidden") && $("staffView").classList.contains("hidden") && !$("fullName").value && !$("phone").value;
+        const mine = Date.parse(document.lastModified);
+        if (!idle() || !mine || !/^https?:$/.test(location.protocol)) return;
+        try {
+          const res = await fetch(location.pathname + "?check=" + Date.now(), { method: "HEAD", cache: "no-store" });
+          const live = Date.parse(res.headers.get("last-modified"));
+          if (!res.ok || !live || live - mine < 2000 || !idle()) return;
+          const url = new URL(location.href), stamp = String(live / 1000);
+          if (url.searchParams.get("v") === stamp) return; // already tried this version: never loop
+          url.searchParams.set("v", stamp);
+          location.replace(url.href);
+        } catch (e) { /* offline: keep the page as it is */ }
+      }
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) loadNewerPage(); });
+
       document.addEventListener("DOMContentLoaded", function () {
+        loadNewerPage();
         (function () {
           const now = new Date();
           const iso = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
@@ -2855,7 +3031,8 @@
         $("reportSelect").addEventListener("change", syncReportPicker);
         $("btnReportPreview").addEventListener("click", () => openReport($("reportSelect").value));
         $("btnReportBack").addEventListener("click", closeReport);
-        $("btnReportSave").addEventListener("click", saveReportPdf);
+        $("btnReportSave").addEventListener("click", () => saveReportFile(reportFile));
+        $("btnReportWord").addEventListener("click", () => saveReportFile(wordFile));
         $("btnReportPrint").addEventListener("click", () => {
           if (IN_APP) { showNotice("เปิดในไลน์หรือแอปอื่นจะพิมพ์ไม่ได้ กรุณาเปิดหน้านี้ใน Safari หรือ Chrome"); return; }
           window.print();
@@ -2933,7 +3110,7 @@
 
         $("btnCopyAddr").addEventListener("click", () => {
           const addr = [
-            "จัดส่งถึง: คุณกนกวรรณ (น้องเดียร์)",
+            "จัดส่งถึง: นางสาวกนกวรรณ บุญคะเณ (น้องเดียร์) โทร. 082-869-9969",
             "ภาควิชาจิตวิทยา คณะมนุษยศาสตร์ มหาวิทยาลัยมหาจุฬาลงกรณราชวิทยาลัย เลขที่ 79 หมู่ที่ 1 ถนนพหลโยธิน หลักกิโลเมตรที่ 55 ตำบลลำไทร อำเภอวังน้อย จังหวัดพระนครศรีอยุธยา 13170",
             "(ให้ถึงภายในวันพุธที่ 20 มกราคม 2570)"
           ].join("\n");
